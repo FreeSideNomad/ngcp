@@ -1,4 +1,4 @@
-using AccountServicing.Module;
+using AccountServicing.Registration;
 using NGCP.Api.Composition;
 using NGCP.Web.Composition;
 using NGCP.Worker.Composition;

@@ -17,7 +17,7 @@ COPY src/BoundedContexts/AccountServicing/AccountServicing.Domain/*.csproj src/B
 COPY src/BoundedContexts/AccountServicing/AccountServicing.Application/*.csproj src/BoundedContexts/AccountServicing/AccountServicing.Application/
 COPY src/BoundedContexts/AccountServicing/AccountServicing.Infrastructure/*.csproj src/BoundedContexts/AccountServicing/AccountServicing.Infrastructure/
 COPY src/BoundedContexts/AccountServicing/AccountServicing.Contracts/*.csproj src/BoundedContexts/AccountServicing/AccountServicing.Contracts/
-COPY src/BoundedContexts/AccountServicing/AccountServicing.Module/*.csproj src/BoundedContexts/AccountServicing/AccountServicing.Module/
+COPY src/BoundedContexts/AccountServicing/AccountServicing.Registration/*.csproj src/BoundedContexts/AccountServicing/AccountServicing.Registration/
 COPY src/Host/NGCP.Api/*.csproj src/Host/NGCP.Api/
 COPY src/Host/NGCP.Worker/*.csproj src/Host/NGCP.Worker/
 COPY src/Host/NGCP.Web/*.csproj src/Host/NGCP.Web/

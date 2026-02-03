@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
-namespace AccountServicing.Module;
+namespace AccountServicing.Registration;
 
 /// <summary>
 /// DI module for Account Servicing bounded context.

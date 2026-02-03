@@ -5,7 +5,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\BoundedContexts\AccountServicing\AccountServicing.Module\AccountServicing.Module.csproj" />
+    <ProjectReference Include="..\..\BoundedContexts\AccountServicing\AccountServicing.Registration\AccountServicing.Registration.csproj" />
     <ProjectReference Include="..\..\Shared\NGCP.SharedInfrastructure\NGCP.SharedInfrastructure.csproj" />
     <ProjectReference Include="..\..\Shared\NGCP.ServiceDefaults\NGCP.ServiceDefaults.csproj" />
   </ItemGroup>

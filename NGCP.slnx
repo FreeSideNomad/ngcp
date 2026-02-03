@@ -5,7 +5,7 @@
     <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Contracts/AccountServicing.Contracts.csproj" />
     <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Domain/AccountServicing.Domain.csproj" />
     <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Infrastructure/AccountServicing.Infrastructure.csproj" />
-    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Module/AccountServicing.Module.csproj" />
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Registration/AccountServicing.Registration.csproj" />
   </Folder>
   <Folder Name="/Host/">
     <Project Path="src/Host/NGCP.Api/NGCP.Api.csproj" />
