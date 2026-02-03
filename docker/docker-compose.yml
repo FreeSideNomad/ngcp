@@ -1,0 +1,111 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ngcp-postgres
+    environment:
+      POSTGRES_DB: ngcp
+      POSTGRES_USER: ngcp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ngcp_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-pgmq.sql:/docker-entrypoint-initdb.d/01-init-pgmq.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ngcp -d ngcp"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: ngcp-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@ngcp.local
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "5050:80"
+    depends_on:
+      - postgres
+    profiles:
+      - tools
+
+  # API Role - handles HTTP commands and queries
+  ngcp-api:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ngcp-api
+    command: ["--role", "api"]
+    ports:
+      - "5000:8080"
+    environment:
+      - ConnectionStrings__postgres=Host=postgres;Database=ngcp;Username=ngcp;Password=${POSTGRES_PASSWORD:-ngcp_dev_password}
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # Worker Role - processes PGMQ messages and scheduled tasks
+  ngcp-worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ngcp-worker
+    command: ["--role", "worker"]
+    environment:
+      - ConnectionStrings__postgres=Host=postgres;Database=ngcp;Username=ngcp;Password=${POSTGRES_PASSWORD:-ngcp_dev_password}
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    deploy:
+      replicas: 1
+
+  # UI Role - Admin interface
+  ngcp-ui:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ngcp-ui
+    command: ["--role", "ui"]
+    ports:
+      - "5001:8080"
+    environment:
+      - ConnectionStrings__postgres=Host=postgres;Database=ngcp;Username=ngcp;Password=${POSTGRES_PASSWORD:-ngcp_dev_password}
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ApiBaseUrl=http://ngcp-api:8080
+    depends_on:
+      - ngcp-api
+
+  # All-in-one for development
+  ngcp-dev:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: ngcp-dev
+    ports:
+      - "5000:8080"
+    environment:
+      - ConnectionStrings__postgres=Host=postgres;Database=ngcp;Username=ngcp;Password=${POSTGRES_PASSWORD:-ngcp_dev_password}
+      - ASPNETCORE_ENVIRONMENT=Development
+      - NGCP_ROLE=all
+    depends_on:
+      postgres:
+        condition: service_healthy
+    profiles:
+      - dev
+
+volumes:
+  postgres_data:
+
+networks:
+  default:
+    name: ngcp-network

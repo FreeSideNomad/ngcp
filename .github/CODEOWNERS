@@ -1,0 +1,26 @@
+# CODEOWNERS - Defines code ownership for automated review requests
+# https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default owners for everything
+* @FreeSideNomad
+
+# Domain layer - requires domain expert review
+src/BoundedContexts/*/Domain/ @FreeSideNomad
+
+# Infrastructure changes - requires architect review
+src/Shared/NGCP.SharedInfrastructure/ @FreeSideNomad
+src/BoundedContexts/*/Infrastructure/ @FreeSideNomad
+
+# API changes - requires API review
+src/Host/NGCP.Api/ @FreeSideNomad
+
+# CI/CD and DevOps
+.github/ @FreeSideNomad
+docker/ @FreeSideNomad
+
+# Architecture tests - critical for maintaining boundaries
+tests/Architecture/ @FreeSideNomad
+
+# Documentation
+docs/ @FreeSideNomad
+*.md @FreeSideNomad
