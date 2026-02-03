@@ -22,7 +22,7 @@
 
     <!-- Validation -->
     <PackageVersion Include="FluentValidation" Version="11.11.0" />
-    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="11.11.0" />
+    <PackageVersion Include="FluentValidation.DependencyInjectionExtensions" Version="12.1.1" />
 
     <!-- API -->
     <PackageVersion Include="Swashbuckle.AspNetCore" Version="7.2.0" />
