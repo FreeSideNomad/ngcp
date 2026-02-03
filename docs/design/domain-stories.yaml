@@ -1,0 +1,1776 @@
+version: 0.1.0
+
+# Domain Stories for Core Banking Platform
+# Based on research from analysis patterns, deposit products, credit products, and liquidity management
+
+domain_stories:
+
+  # =============================================================================
+  # Story 1: Account Opening
+  # =============================================================================
+  - domain_story_id: dst_account_opening
+    title: "Open New Account"
+    description: |
+      Customer opens a new deposit account through branch or digital channel.
+      The process includes KYC verification, product selection, initial deposit,
+      and account activation.
+
+    actors:
+      - actor_id: act_customer
+        name: "Customer"
+        kind: person
+        description: "Individual or business requesting a new account"
+
+      - actor_id: act_branch_officer
+        name: "Branch Officer"
+        kind: person
+        description: "Bank employee processing the account opening"
+
+      - actor_id: act_kyc_system
+        name: "KYC Verification System"
+        kind: system
+        description: "System performing identity and compliance verification"
+
+      - actor_id: act_core_banking
+        name: "Core Banking System"
+        kind: system
+        description: "Central system managing accounts and positions"
+
+      - actor_id: act_gl_system
+        name: "General Ledger System"
+        kind: system
+        description: "System recording accounting entries"
+
+    work_objects:
+      - work_object_id: wobj_account_application
+        name: "Account Application"
+        description: "Customer's request to open a new account"
+        attributes:
+          - customer_id
+          - product_type_id
+          - initial_deposit_amount
+          - customer_preferences
+          - kyc_documents
+
+      - work_object_id: wobj_deposit_account
+        name: "Deposit Account"
+        description: "The newly created deposit account"
+        attributes:
+          - account_id
+          - account_number
+          - product_type_ref
+          - customer_ref
+          - status
+          - opened_date
+          - positions
+
+      - work_object_id: wobj_position
+        name: "Account Position"
+        description: "Balance tracking position within the account"
+        attributes:
+          - position_type
+          - balance
+          - currency
+          - as_of_date
+
+      - work_object_id: wobj_transaction
+        name: "Initial Deposit Transaction"
+        description: "Transaction recording the initial deposit"
+        attributes:
+          - transaction_id
+          - amount
+          - entries
+          - when_charged
+          - when_booked
+
+    commands:
+      - command_id: cmd_submit_application
+        name: "Submit Account Application"
+        description: "Customer submits application for new account"
+        actor_ids:
+          - act_customer
+        emits_events:
+          - evt_application_submitted
+
+      - command_id: cmd_verify_kyc
+        name: "Verify KYC"
+        description: "Perform identity and compliance verification"
+        actor_ids:
+          - act_kyc_system
+        emits_events:
+          - evt_kyc_verified
+
+      - command_id: cmd_create_account
+        name: "Create Account"
+        description: "Create the account with initial positions"
+        actor_ids:
+          - act_core_banking
+        emits_events:
+          - evt_account_created
+
+      - command_id: cmd_process_initial_deposit
+        name: "Process Initial Deposit"
+        description: "Process the initial funding deposit"
+        actor_ids:
+          - act_core_banking
+        emits_events:
+          - evt_deposit_posted
+
+      - command_id: cmd_activate_account
+        name: "Activate Account"
+        description: "Transition account to active status"
+        actor_ids:
+          - act_core_banking
+        emits_events:
+          - evt_account_activated
+
+    activities:
+      - activity_id: actv_submit_application
+        name: "Submit Application"
+        description: "Customer provides required information and documents"
+        initiated_by_command_id: cmd_submit_application
+        results_in_event_ids:
+          - evt_application_submitted
+
+      - activity_id: actv_kyc_verification
+        name: "KYC Verification"
+        description: "System verifies customer identity and compliance"
+        initiated_by_command_id: cmd_verify_kyc
+        results_in_event_ids:
+          - evt_kyc_verified
+
+      - activity_id: actv_account_creation
+        name: "Account Creation"
+        description: "System creates account and initializes positions"
+        initiated_by_command_id: cmd_create_account
+        results_in_event_ids:
+          - evt_account_created
+
+      - activity_id: actv_initial_deposit
+        name: "Initial Deposit Processing"
+        description: "System processes initial funding and creates entries"
+        initiated_by_command_id: cmd_process_initial_deposit
+        results_in_event_ids:
+          - evt_deposit_posted
+
+      - activity_id: actv_activation
+        name: "Account Activation"
+        description: "System activates the account for transactions"
+        initiated_by_command_id: cmd_activate_account
+        results_in_event_ids:
+          - evt_account_activated
+
+    events:
+      - event_id: evt_application_submitted
+        name: "ApplicationSubmitted"
+        description: "Customer has submitted account application"
+        attributes:
+          - application_id
+          - customer_id
+          - product_type_id
+          - submitted_at
+        policies_triggered:
+          - pol_initiate_kyc
+
+      - event_id: evt_kyc_verified
+        name: "KYCVerified"
+        description: "Customer identity and compliance verified"
+        attributes:
+          - application_id
+          - verification_status
+          - risk_rating
+        policies_triggered:
+          - pol_create_account_if_approved
+
+      - event_id: evt_account_created
+        name: "AccountCreated"
+        description: "Account has been created with initial positions"
+        attributes:
+          - account_id
+          - account_number
+          - positions
+        policies_triggered:
+          - pol_await_initial_deposit
+
+      - event_id: evt_deposit_posted
+        name: "DepositPosted"
+        description: "Initial deposit has been credited to account"
+        attributes:
+          - account_id
+          - transaction_id
+          - amount
+        policies_triggered:
+          - pol_activate_after_deposit
+
+      - event_id: evt_account_activated
+        name: "AccountActivated"
+        description: "Account is now active and ready for transactions"
+        attributes:
+          - account_id
+          - activated_at
+        policies_triggered:
+          - pol_send_welcome_notification
+
+    policies:
+      - policy_id: pol_initiate_kyc
+        name: "Initiate KYC Verification"
+        description: "When application submitted, initiate KYC verification"
+        when_event_id: evt_application_submitted
+        issues_command_id: cmd_verify_kyc
+        conditions:
+          - "application is complete"
+
+      - policy_id: pol_create_account_if_approved
+        name: "Create Account If Approved"
+        description: "When KYC passes, create the account"
+        when_event_id: evt_kyc_verified
+        issues_command_id: cmd_create_account
+        conditions:
+          - "verification_status = APPROVED"
+
+      - policy_id: pol_await_initial_deposit
+        name: "Await Initial Deposit"
+        description: "Account awaits initial funding after creation"
+        when_event_id: evt_account_created
+        issues_command_id: cmd_process_initial_deposit
+        conditions:
+          - "initial_deposit_amount > 0"
+
+      - policy_id: pol_activate_after_deposit
+        name: "Activate After Deposit"
+        description: "When initial deposit received, activate account"
+        when_event_id: evt_deposit_posted
+        issues_command_id: cmd_activate_account
+        conditions:
+          - "deposit meets minimum opening balance"
+
+      - policy_id: pol_send_welcome_notification
+        name: "Send Welcome Notification"
+        description: "Send welcome package when account activated"
+        when_event_id: evt_account_activated
+        issues_command_id: null
+        external_action: "Notify customer via notification service"
+
+  # =============================================================================
+  # Story 2: Deposit Transaction
+  # =============================================================================
+  - domain_story_id: dst_deposit_transaction
+    title: "Process Deposit"
+    description: |
+      Processing a deposit into a customer's account, including validation,
+      hold determination, balance update, and posting rule execution.
+
+    actors:
+      - actor_id: act_depositor
+        name: "Depositor"
+        kind: person
+        description: "Person making the deposit (customer or third party)"
+
+      - actor_id: act_teller
+        name: "Teller"
+        kind: person
+        description: "Bank employee processing the deposit"
+
+      - actor_id: act_transaction_engine
+        name: "Transaction Engine"
+        kind: system
+        description: "System processing and validating transactions"
+
+      - actor_id: act_posting_rule_engine
+        name: "Posting Rule Engine"
+        kind: system
+        description: "System executing automated posting rules"
+
+      - actor_id: act_hold_service
+        name: "Hold Management Service"
+        kind: system
+        description: "System managing deposit holds"
+
+    work_objects:
+      - work_object_id: wobj_deposit_request
+        name: "Deposit Request"
+        description: "Request to deposit funds"
+        attributes:
+          - account_id
+          - amount
+          - deposit_type
+          - channel
+          - instrument_details
+
+      - work_object_id: wobj_deposit_transaction
+        name: "Deposit Transaction"
+        description: "The deposit transaction with entries"
+        attributes:
+          - transaction_id
+          - account_id
+          - amount
+          - entries
+          - status
+
+      - work_object_id: wobj_hold
+        name: "Deposit Hold"
+        description: "Hold placed on deposited funds"
+        attributes:
+          - hold_id
+          - amount
+          - hold_type
+          - release_date
+          - reason
+
+      - work_object_id: wobj_entry
+        name: "Accounting Entry"
+        description: "Individual debit or credit entry"
+        attributes:
+          - entry_id
+          - account_id
+          - amount
+          - position_type
+          - when_charged
+          - when_booked
+
+    commands:
+      - command_id: cmd_initiate_deposit
+        name: "Initiate Deposit"
+        description: "Start the deposit process"
+        actor_ids:
+          - act_teller
+          - act_depositor
+        emits_events:
+          - evt_deposit_initiated
+
+      - command_id: cmd_validate_deposit
+        name: "Validate Deposit"
+        description: "Validate deposit against account and product rules"
+        actor_ids:
+          - act_transaction_engine
+        emits_events:
+          - evt_deposit_validated
+
+      - command_id: cmd_determine_hold
+        name: "Determine Hold"
+        description: "Determine if hold is required based on deposit type"
+        actor_ids:
+          - act_hold_service
+        emits_events:
+          - evt_hold_determined
+
+      - command_id: cmd_post_deposit
+        name: "Post Deposit"
+        description: "Create transaction and entries for deposit"
+        actor_ids:
+          - act_transaction_engine
+        emits_events:
+          - evt_deposit_completed
+
+      - command_id: cmd_execute_posting_rules
+        name: "Execute Posting Rules"
+        description: "Fire posting rules triggered by deposit"
+        actor_ids:
+          - act_posting_rule_engine
+        emits_events:
+          - evt_posting_rules_executed
+
+    activities:
+      - activity_id: actv_initiate_deposit
+        name: "Initiate Deposit"
+        description: "Depositor presents funds for deposit"
+        initiated_by_command_id: cmd_initiate_deposit
+        results_in_event_ids:
+          - evt_deposit_initiated
+
+      - activity_id: actv_validate_deposit
+        name: "Validate Deposit"
+        description: "System validates account status and deposit limits"
+        initiated_by_command_id: cmd_validate_deposit
+        results_in_event_ids:
+          - evt_deposit_validated
+
+      - activity_id: actv_determine_hold
+        name: "Determine Hold Requirements"
+        description: "System determines if funds should be held"
+        initiated_by_command_id: cmd_determine_hold
+        results_in_event_ids:
+          - evt_hold_determined
+
+      - activity_id: actv_post_deposit
+        name: "Post Deposit"
+        description: "System creates transaction and updates positions"
+        initiated_by_command_id: cmd_post_deposit
+        results_in_event_ids:
+          - evt_deposit_completed
+
+      - activity_id: actv_execute_posting_rules
+        name: "Execute Posting Rules"
+        description: "System fires any triggered posting rules"
+        initiated_by_command_id: cmd_execute_posting_rules
+        results_in_event_ids:
+          - evt_posting_rules_executed
+
+    events:
+      - event_id: evt_deposit_initiated
+        name: "DepositInitiated"
+        description: "Deposit request has been received"
+        attributes:
+          - request_id
+          - account_id
+          - amount
+          - deposit_type
+        policies_triggered:
+          - pol_validate_deposit
+
+      - event_id: evt_deposit_validated
+        name: "DepositValidated"
+        description: "Deposit has been validated"
+        attributes:
+          - request_id
+          - validation_status
+        policies_triggered:
+          - pol_determine_hold_if_valid
+
+      - event_id: evt_hold_determined
+        name: "HoldDetermined"
+        description: "Hold requirements have been determined"
+        attributes:
+          - request_id
+          - hold_required
+          - hold_amount
+          - release_date
+        policies_triggered:
+          - pol_post_deposit
+
+      - event_id: evt_deposit_completed
+        name: "DepositCompleted"
+        description: "Deposit has been posted to account"
+        attributes:
+          - transaction_id
+          - account_id
+          - amount
+          - new_balance
+        policies_triggered:
+          - pol_execute_posting_rules
+          - pol_send_deposit_confirmation
+
+      - event_id: evt_posting_rules_executed
+        name: "PostingRulesExecuted"
+        description: "Automated posting rules have been executed"
+        attributes:
+          - transaction_id
+          - rules_executed
+          - derived_entries
+        policies_triggered: []
+
+    policies:
+      - policy_id: pol_validate_deposit
+        name: "Validate Deposit"
+        description: "When deposit initiated, validate against rules"
+        when_event_id: evt_deposit_initiated
+        issues_command_id: cmd_validate_deposit
+        conditions:
+          - "account exists and is active"
+
+      - policy_id: pol_determine_hold_if_valid
+        name: "Determine Hold If Valid"
+        description: "When deposit validated, determine hold requirements"
+        when_event_id: evt_deposit_validated
+        issues_command_id: cmd_determine_hold
+        conditions:
+          - "validation_status = VALID"
+
+      - policy_id: pol_post_deposit
+        name: "Post Deposit"
+        description: "Post the deposit after hold determination"
+        when_event_id: evt_hold_determined
+        issues_command_id: cmd_post_deposit
+        conditions: []
+
+      - policy_id: pol_execute_posting_rules
+        name: "Execute Posting Rules"
+        description: "Fire posting rules after deposit completion"
+        when_event_id: evt_deposit_completed
+        issues_command_id: cmd_execute_posting_rules
+        conditions:
+          - "account has active posting rules"
+
+      - policy_id: pol_send_deposit_confirmation
+        name: "Send Deposit Confirmation"
+        description: "Notify customer of successful deposit"
+        when_event_id: evt_deposit_completed
+        issues_command_id: null
+        external_action: "Send notification via notification service"
+
+  # =============================================================================
+  # Story 3: Interest Accrual
+  # =============================================================================
+  - domain_story_id: dst_interest_accrual
+    title: "Daily Interest Accrual"
+    description: |
+      End-of-day process to calculate and accrue interest on deposit accounts
+      based on product configuration, day count conventions, and tiered rates.
+
+    actors:
+      - actor_id: act_scheduler
+        name: "Job Scheduler"
+        kind: system
+        description: "System triggering scheduled batch processes"
+
+      - actor_id: act_interest_calculator
+        name: "Interest Calculator Service"
+        kind: system
+        description: "Service calculating daily interest"
+
+      - actor_id: act_accrual_processor
+        name: "Accrual Processor"
+        kind: system
+        description: "System posting accrual entries"
+
+      - actor_id: act_capitalization_service
+        name: "Capitalization Service"
+        kind: system
+        description: "Service capitalizing accrued interest"
+
+    work_objects:
+      - work_object_id: wobj_accrual_batch
+        name: "Accrual Batch"
+        description: "Batch of accounts for interest accrual"
+        attributes:
+          - batch_id
+          - accrual_date
+          - account_count
+          - status
+
+      - work_object_id: wobj_accrual_calculation
+        name: "Accrual Calculation"
+        description: "Interest calculation for single account"
+        attributes:
+          - account_id
+          - principal_balance
+          - applicable_rate
+          - day_count_convention
+          - daily_interest
+
+      - work_object_id: wobj_accrual_entry
+        name: "Accrual Entry"
+        description: "Entry recording accrued interest"
+        attributes:
+          - entry_id
+          - account_id
+          - amount
+          - accrual_date
+          - position_type
+
+      - work_object_id: wobj_capitalization_entry
+        name: "Capitalization Entry"
+        description: "Entry capitalizing accrued interest"
+        attributes:
+          - entry_id
+          - account_id
+          - amount
+          - from_position
+          - to_position
+
+    commands:
+      - command_id: cmd_trigger_accrual
+        name: "Trigger Daily Accrual"
+        description: "Initiate end-of-day interest accrual process"
+        actor_ids:
+          - act_scheduler
+        emits_events:
+          - evt_accrual_triggered
+
+      - command_id: cmd_calculate_interest
+        name: "Calculate Interest"
+        description: "Calculate daily interest for eligible accounts"
+        actor_ids:
+          - act_interest_calculator
+        emits_events:
+          - evt_interest_calculated
+
+      - command_id: cmd_post_accrual
+        name: "Post Accrual"
+        description: "Post accrual entries to accounts"
+        actor_ids:
+          - act_accrual_processor
+        emits_events:
+          - evt_accrual_posted
+
+      - command_id: cmd_capitalize_interest
+        name: "Capitalize Interest"
+        description: "Capitalize accrued interest per schedule"
+        actor_ids:
+          - act_capitalization_service
+        emits_events:
+          - evt_interest_capitalized
+
+    activities:
+      - activity_id: actv_trigger_accrual
+        name: "Trigger Accrual"
+        description: "Scheduler triggers end-of-day accrual"
+        initiated_by_command_id: cmd_trigger_accrual
+        results_in_event_ids:
+          - evt_accrual_triggered
+
+      - activity_id: actv_calculate_interest
+        name: "Calculate Interest"
+        description: "Calculate interest for all eligible accounts"
+        initiated_by_command_id: cmd_calculate_interest
+        results_in_event_ids:
+          - evt_interest_calculated
+
+      - activity_id: actv_post_accrual
+        name: "Post Accrual"
+        description: "Create accrual entries in memo positions"
+        initiated_by_command_id: cmd_post_accrual
+        results_in_event_ids:
+          - evt_accrual_posted
+
+      - activity_id: actv_capitalize_interest
+        name: "Capitalize Interest"
+        description: "Move accrued interest to principal per schedule"
+        initiated_by_command_id: cmd_capitalize_interest
+        results_in_event_ids:
+          - evt_interest_capitalized
+
+    events:
+      - event_id: evt_accrual_triggered
+        name: "AccrualTriggered"
+        description: "Daily accrual process has been triggered"
+        attributes:
+          - batch_id
+          - accrual_date
+          - trigger_time
+        policies_triggered:
+          - pol_calculate_interest
+
+      - event_id: evt_interest_calculated
+        name: "InterestCalculated"
+        description: "Interest has been calculated for accounts"
+        attributes:
+          - batch_id
+          - accounts_processed
+          - total_interest
+        policies_triggered:
+          - pol_post_accrual
+
+      - event_id: evt_accrual_posted
+        name: "AccrualPosted"
+        description: "Accrual entries have been posted"
+        attributes:
+          - batch_id
+          - entries_created
+          - total_amount
+        policies_triggered:
+          - pol_capitalize_if_due
+
+      - event_id: evt_interest_capitalized
+        name: "InterestCapitalized"
+        description: "Accrued interest has been capitalized"
+        attributes:
+          - batch_id
+          - accounts_capitalized
+          - total_capitalized
+        policies_triggered:
+          - pol_update_gl
+
+    policies:
+      - policy_id: pol_calculate_interest
+        name: "Calculate Interest"
+        description: "When accrual triggered, calculate interest"
+        when_event_id: evt_accrual_triggered
+        issues_command_id: cmd_calculate_interest
+        conditions:
+          - "business day"
+
+      - policy_id: pol_post_accrual
+        name: "Post Accrual"
+        description: "When interest calculated, post accrual entries"
+        when_event_id: evt_interest_calculated
+        issues_command_id: cmd_post_accrual
+        conditions:
+          - "total_interest > 0"
+
+      - policy_id: pol_capitalize_if_due
+        name: "Capitalize If Due"
+        description: "Capitalize interest if capitalization date"
+        when_event_id: evt_accrual_posted
+        issues_command_id: cmd_capitalize_interest
+        conditions:
+          - "today is capitalization date per product schedule"
+
+      - policy_id: pol_update_gl
+        name: "Update General Ledger"
+        description: "Post interest entries to general ledger"
+        when_event_id: evt_interest_capitalized
+        issues_command_id: null
+        external_action: "Post to GL via integration"
+
+  # =============================================================================
+  # Story 4: Loan Disbursement
+  # =============================================================================
+  - domain_story_id: dst_loan_disbursement
+    title: "Loan Origination and Disbursement"
+    description: |
+      End-to-end loan origination process from application approval through
+      disbursement, including schedule generation and GL posting.
+
+    actors:
+      - actor_id: act_borrower
+        name: "Borrower"
+        kind: person
+        description: "Customer applying for and receiving the loan"
+
+      - actor_id: act_loan_officer
+        name: "Loan Officer"
+        kind: person
+        description: "Bank employee processing the loan"
+
+      - actor_id: act_credit_system
+        name: "Credit Decision System"
+        kind: system
+        description: "System performing credit evaluation"
+
+      - actor_id: act_loan_system
+        name: "Loan Origination System"
+        kind: system
+        description: "System managing loan creation and booking"
+
+      - actor_id: act_schedule_generator
+        name: "Schedule Generator"
+        kind: system
+        description: "Service generating amortization schedules"
+
+      - actor_id: act_disbursement_service
+        name: "Disbursement Service"
+        kind: system
+        description: "Service executing fund disbursement"
+
+    work_objects:
+      - work_object_id: wobj_loan_application
+        name: "Loan Application"
+        description: "Customer's loan application"
+        attributes:
+          - application_id
+          - borrower_id
+          - product_type_id
+          - requested_amount
+          - requested_term
+          - purpose
+
+      - work_object_id: wobj_credit_decision
+        name: "Credit Decision"
+        description: "Result of credit evaluation"
+        attributes:
+          - decision_id
+          - application_id
+          - decision
+          - approved_amount
+          - approved_rate
+          - conditions
+
+      - work_object_id: wobj_loan_account
+        name: "Loan Account"
+        description: "The created loan account"
+        attributes:
+          - account_id
+          - product_type_ref
+          - borrower_ref
+          - principal_amount
+          - interest_rate
+          - term_months
+          - positions
+
+      - work_object_id: wobj_repayment_schedule
+        name: "Repayment Schedule"
+        description: "Amortization schedule for the loan"
+        attributes:
+          - schedule_id
+          - account_id
+          - installments
+          - total_principal
+          - total_interest
+
+      - work_object_id: wobj_disbursement
+        name: "Disbursement"
+        description: "Fund disbursement to borrower"
+        attributes:
+          - disbursement_id
+          - account_id
+          - amount
+          - destination_account
+          - disbursement_date
+
+    commands:
+      - command_id: cmd_submit_loan_application
+        name: "Submit Loan Application"
+        description: "Borrower submits loan application"
+        actor_ids:
+          - act_borrower
+          - act_loan_officer
+        emits_events:
+          - evt_loan_application_submitted
+
+      - command_id: cmd_evaluate_credit
+        name: "Evaluate Credit"
+        description: "Perform credit evaluation and decision"
+        actor_ids:
+          - act_credit_system
+        emits_events:
+          - evt_credit_decision_made
+
+      - command_id: cmd_book_loan
+        name: "Book Loan"
+        description: "Create loan account and positions"
+        actor_ids:
+          - act_loan_system
+        emits_events:
+          - evt_loan_booked
+
+      - command_id: cmd_generate_schedule
+        name: "Generate Schedule"
+        description: "Generate amortization schedule"
+        actor_ids:
+          - act_schedule_generator
+        emits_events:
+          - evt_schedule_generated
+
+      - command_id: cmd_disburse_funds
+        name: "Disburse Funds"
+        description: "Transfer loan proceeds to borrower"
+        actor_ids:
+          - act_disbursement_service
+        emits_events:
+          - evt_funds_disbursed
+
+    activities:
+      - activity_id: actv_submit_application
+        name: "Submit Application"
+        description: "Borrower provides loan application details"
+        initiated_by_command_id: cmd_submit_loan_application
+        results_in_event_ids:
+          - evt_loan_application_submitted
+
+      - activity_id: actv_credit_evaluation
+        name: "Credit Evaluation"
+        description: "System evaluates creditworthiness"
+        initiated_by_command_id: cmd_evaluate_credit
+        results_in_event_ids:
+          - evt_credit_decision_made
+
+      - activity_id: actv_book_loan
+        name: "Book Loan"
+        description: "System creates loan account"
+        initiated_by_command_id: cmd_book_loan
+        results_in_event_ids:
+          - evt_loan_booked
+
+      - activity_id: actv_generate_schedule
+        name: "Generate Schedule"
+        description: "System generates repayment schedule"
+        initiated_by_command_id: cmd_generate_schedule
+        results_in_event_ids:
+          - evt_schedule_generated
+
+      - activity_id: actv_disbursement
+        name: "Disbursement"
+        description: "System transfers funds to borrower"
+        initiated_by_command_id: cmd_disburse_funds
+        results_in_event_ids:
+          - evt_funds_disbursed
+
+    events:
+      - event_id: evt_loan_application_submitted
+        name: "LoanApplicationSubmitted"
+        description: "Loan application has been submitted"
+        attributes:
+          - application_id
+          - borrower_id
+          - requested_amount
+        policies_triggered:
+          - pol_evaluate_credit
+
+      - event_id: evt_credit_decision_made
+        name: "CreditDecisionMade"
+        description: "Credit decision has been rendered"
+        attributes:
+          - application_id
+          - decision
+          - approved_amount
+          - approved_rate
+        policies_triggered:
+          - pol_book_loan_if_approved
+
+      - event_id: evt_loan_booked
+        name: "LoanBooked"
+        description: "Loan account has been created"
+        attributes:
+          - account_id
+          - principal_amount
+          - interest_rate
+          - term_months
+        policies_triggered:
+          - pol_generate_schedule
+
+      - event_id: evt_schedule_generated
+        name: "ScheduleGenerated"
+        description: "Repayment schedule has been created"
+        attributes:
+          - account_id
+          - schedule_id
+          - first_payment_date
+          - monthly_payment
+        policies_triggered:
+          - pol_disburse_funds
+
+      - event_id: evt_funds_disbursed
+        name: "FundsDisbursed"
+        description: "Loan proceeds have been disbursed"
+        attributes:
+          - account_id
+          - disbursement_id
+          - amount
+          - disbursement_date
+        policies_triggered:
+          - pol_post_to_gl
+          - pol_send_disbursement_notice
+
+    policies:
+      - policy_id: pol_evaluate_credit
+        name: "Evaluate Credit"
+        description: "When application submitted, evaluate credit"
+        when_event_id: evt_loan_application_submitted
+        issues_command_id: cmd_evaluate_credit
+        conditions: []
+
+      - policy_id: pol_book_loan_if_approved
+        name: "Book Loan If Approved"
+        description: "When credit approved, book the loan"
+        when_event_id: evt_credit_decision_made
+        issues_command_id: cmd_book_loan
+        conditions:
+          - "decision = APPROVED"
+
+      - policy_id: pol_generate_schedule
+        name: "Generate Schedule"
+        description: "When loan booked, generate repayment schedule"
+        when_event_id: evt_loan_booked
+        issues_command_id: cmd_generate_schedule
+        conditions: []
+
+      - policy_id: pol_disburse_funds
+        name: "Disburse Funds"
+        description: "When schedule generated, disburse funds"
+        when_event_id: evt_schedule_generated
+        issues_command_id: cmd_disburse_funds
+        conditions:
+          - "all disbursement conditions met"
+
+      - policy_id: pol_post_to_gl
+        name: "Post to GL"
+        description: "Post disbursement to general ledger"
+        when_event_id: evt_funds_disbursed
+        issues_command_id: null
+        external_action: "Post to GL via integration"
+
+      - policy_id: pol_send_disbursement_notice
+        name: "Send Disbursement Notice"
+        description: "Notify borrower of disbursement"
+        when_event_id: evt_funds_disbursed
+        issues_command_id: null
+        external_action: "Send notification via notification service"
+
+  # =============================================================================
+  # Story 5: Loan Payment with Waterfall
+  # =============================================================================
+  - domain_story_id: dst_loan_payment
+    title: "Loan Payment with Waterfall Allocation"
+    description: |
+      Processing a loan payment including validation, waterfall allocation
+      across position types (fees, interest, principal), and schedule update.
+
+    actors:
+      - actor_id: act_payer
+        name: "Payer"
+        kind: person
+        description: "Borrower or third party making payment"
+
+      - actor_id: act_payment_channel
+        name: "Payment Channel"
+        kind: system
+        description: "Channel receiving payment (ACH, wire, branch)"
+
+      - actor_id: act_payment_processor
+        name: "Payment Processor"
+        kind: system
+        description: "System processing loan payments"
+
+      - actor_id: act_waterfall_engine
+        name: "Waterfall Engine"
+        kind: system
+        description: "Engine allocating payment per waterfall rules"
+
+      - actor_id: act_schedule_updater
+        name: "Schedule Updater"
+        kind: system
+        description: "Service updating repayment schedule"
+
+      - actor_id: act_delinquency_tracker
+        name: "Delinquency Tracker"
+        kind: system
+        description: "System tracking delinquency status"
+
+    work_objects:
+      - work_object_id: wobj_payment_request
+        name: "Payment Request"
+        description: "Incoming loan payment"
+        attributes:
+          - payment_id
+          - account_id
+          - amount
+          - payment_date
+          - payment_source
+
+      - work_object_id: wobj_waterfall_allocation
+        name: "Waterfall Allocation"
+        description: "Payment allocation across positions"
+        attributes:
+          - allocation_id
+          - payment_id
+          - allocations
+          - remaining_amount
+
+      - work_object_id: wobj_payment_allocation_item
+        name: "Payment Allocation Item"
+        description: "Individual position allocation"
+        attributes:
+          - position_type
+          - allocated_amount
+          - prior_balance
+          - new_balance
+
+      - work_object_id: wobj_updated_schedule
+        name: "Updated Schedule"
+        description: "Schedule updated after payment"
+        attributes:
+          - schedule_id
+          - installments_updated
+          - next_due_date
+          - remaining_balance
+
+    commands:
+      - command_id: cmd_receive_payment
+        name: "Receive Payment"
+        description: "Receive payment from channel"
+        actor_ids:
+          - act_payment_channel
+        emits_events:
+          - evt_payment_received
+
+      - command_id: cmd_validate_payment
+        name: "Validate Payment"
+        description: "Validate payment against account"
+        actor_ids:
+          - act_payment_processor
+        emits_events:
+          - evt_payment_validated
+
+      - command_id: cmd_allocate_payment
+        name: "Allocate Payment"
+        description: "Allocate payment using waterfall"
+        actor_ids:
+          - act_waterfall_engine
+        emits_events:
+          - evt_payment_allocated
+
+      - command_id: cmd_apply_payment
+        name: "Apply Payment"
+        description: "Apply allocation to positions"
+        actor_ids:
+          - act_payment_processor
+        emits_events:
+          - evt_payment_applied
+
+      - command_id: cmd_update_schedule
+        name: "Update Schedule"
+        description: "Update repayment schedule"
+        actor_ids:
+          - act_schedule_updater
+        emits_events:
+          - evt_schedule_updated
+
+      - command_id: cmd_update_delinquency
+        name: "Update Delinquency Status"
+        description: "Update delinquency bucket if applicable"
+        actor_ids:
+          - act_delinquency_tracker
+        emits_events:
+          - evt_delinquency_updated
+
+    activities:
+      - activity_id: actv_receive_payment
+        name: "Receive Payment"
+        description: "Payment received from channel"
+        initiated_by_command_id: cmd_receive_payment
+        results_in_event_ids:
+          - evt_payment_received
+
+      - activity_id: actv_validate_payment
+        name: "Validate Payment"
+        description: "Validate payment details"
+        initiated_by_command_id: cmd_validate_payment
+        results_in_event_ids:
+          - evt_payment_validated
+
+      - activity_id: actv_allocate_payment
+        name: "Allocate Payment"
+        description: "Apply waterfall allocation rules"
+        initiated_by_command_id: cmd_allocate_payment
+        results_in_event_ids:
+          - evt_payment_allocated
+
+      - activity_id: actv_apply_payment
+        name: "Apply Payment"
+        description: "Update position balances"
+        initiated_by_command_id: cmd_apply_payment
+        results_in_event_ids:
+          - evt_payment_applied
+
+      - activity_id: actv_update_schedule
+        name: "Update Schedule"
+        description: "Update repayment schedule"
+        initiated_by_command_id: cmd_update_schedule
+        results_in_event_ids:
+          - evt_schedule_updated
+
+      - activity_id: actv_update_delinquency
+        name: "Update Delinquency"
+        description: "Update delinquency status"
+        initiated_by_command_id: cmd_update_delinquency
+        results_in_event_ids:
+          - evt_delinquency_updated
+
+    events:
+      - event_id: evt_payment_received
+        name: "PaymentReceived"
+        description: "Payment has been received"
+        attributes:
+          - payment_id
+          - account_id
+          - amount
+          - received_date
+        policies_triggered:
+          - pol_validate_payment
+
+      - event_id: evt_payment_validated
+        name: "PaymentValidated"
+        description: "Payment has been validated"
+        attributes:
+          - payment_id
+          - validation_status
+        policies_triggered:
+          - pol_allocate_payment_if_valid
+
+      - event_id: evt_payment_allocated
+        name: "PaymentAllocated"
+        description: "Payment has been allocated per waterfall"
+        attributes:
+          - payment_id
+          - allocations
+          - late_fees_allocated
+          - interest_allocated
+          - principal_allocated
+          - overpayment
+        policies_triggered:
+          - pol_apply_payment
+
+      - event_id: evt_payment_applied
+        name: "PaymentApplied"
+        description: "Payment has been applied to positions"
+        attributes:
+          - payment_id
+          - account_id
+          - new_principal_balance
+          - positions_updated
+        policies_triggered:
+          - pol_update_schedule
+          - pol_update_delinquency
+
+      - event_id: evt_schedule_updated
+        name: "ScheduleUpdated"
+        description: "Repayment schedule has been updated"
+        attributes:
+          - account_id
+          - installments_affected
+          - next_due_date
+        policies_triggered: []
+
+      - event_id: evt_delinquency_updated
+        name: "DelinquencyUpdated"
+        description: "Delinquency status has been updated"
+        attributes:
+          - account_id
+          - previous_bucket
+          - new_bucket
+          - days_past_due
+        policies_triggered:
+          - pol_send_delinquency_notification
+
+    policies:
+      - policy_id: pol_validate_payment
+        name: "Validate Payment"
+        description: "Validate received payment"
+        when_event_id: evt_payment_received
+        issues_command_id: cmd_validate_payment
+        conditions: []
+
+      - policy_id: pol_allocate_payment_if_valid
+        name: "Allocate Payment If Valid"
+        description: "When valid, allocate using waterfall"
+        when_event_id: evt_payment_validated
+        issues_command_id: cmd_allocate_payment
+        conditions:
+          - "validation_status = VALID"
+
+      - policy_id: pol_apply_payment
+        name: "Apply Payment"
+        description: "Apply allocation to positions"
+        when_event_id: evt_payment_allocated
+        issues_command_id: cmd_apply_payment
+        conditions: []
+
+      - policy_id: pol_update_schedule
+        name: "Update Schedule"
+        description: "Update schedule after payment applied"
+        when_event_id: evt_payment_applied
+        issues_command_id: cmd_update_schedule
+        conditions: []
+
+      - policy_id: pol_update_delinquency
+        name: "Update Delinquency"
+        description: "Update delinquency status after payment"
+        when_event_id: evt_payment_applied
+        issues_command_id: cmd_update_delinquency
+        conditions:
+          - "account was delinquent"
+
+      - policy_id: pol_send_delinquency_notification
+        name: "Send Delinquency Notification"
+        description: "Notify on bucket change"
+        when_event_id: evt_delinquency_updated
+        issues_command_id: null
+        external_action: "Send notification if bucket changed"
+
+  # =============================================================================
+  # Story 6: EOD Sweep Execution
+  # =============================================================================
+  - domain_story_id: dst_sweep_execution
+    title: "End-of-Day Sweep Execution"
+    description: |
+      Automated end-of-day liquidity management sweep that concentrates cash
+      from operating accounts to master accounts based on configured rules.
+
+    actors:
+      - actor_id: act_eod_scheduler
+        name: "EOD Scheduler"
+        kind: system
+        description: "System triggering end-of-day processes"
+
+      - actor_id: act_sweep_engine
+        name: "Sweep Engine"
+        kind: system
+        description: "Engine executing sweep rules"
+
+      - actor_id: act_balance_service
+        name: "Balance Service"
+        kind: system
+        description: "Service retrieving real-time balances"
+
+      - actor_id: act_transfer_service
+        name: "Transfer Service"
+        kind: system
+        description: "Service executing inter-account transfers"
+
+      - actor_id: act_intercompany_service
+        name: "Intercompany Service"
+        kind: system
+        description: "Service managing intercompany loan positions"
+
+      - actor_id: act_treasury_user
+        name: "Treasury User"
+        kind: person
+        description: "Treasury staff monitoring sweeps"
+
+    work_objects:
+      - work_object_id: wobj_sweep_structure
+        name: "Sweep Structure"
+        description: "Configuration of sweep hierarchy"
+        attributes:
+          - sweep_id
+          - master_account_id
+          - sub_accounts
+          - sweep_type
+          - schedule
+
+      - work_object_id: wobj_sweep_execution
+        name: "Sweep Execution"
+        description: "Single sweep execution instance"
+        attributes:
+          - execution_id
+          - sweep_id
+          - execution_date
+          - status
+          - transactions
+
+      - work_object_id: wobj_account_balance
+        name: "Account Balance"
+        description: "Current balance of account"
+        attributes:
+          - account_id
+          - current_balance
+          - available_balance
+          - as_of_timestamp
+
+      - work_object_id: wobj_sweep_transaction
+        name: "Sweep Transaction"
+        description: "Transfer created by sweep"
+        attributes:
+          - transaction_id
+          - source_account_id
+          - destination_account_id
+          - amount
+          - value_date
+
+      - work_object_id: wobj_intercompany_position
+        name: "Intercompany Position"
+        description: "Loan position between entities"
+        attributes:
+          - position_id
+          - lender_entity_id
+          - borrower_entity_id
+          - principal_amount
+          - interest_rate
+
+    commands:
+      - command_id: cmd_trigger_sweep
+        name: "Trigger Sweep"
+        description: "Initiate end-of-day sweep process"
+        actor_ids:
+          - act_eod_scheduler
+        emits_events:
+          - evt_sweep_triggered
+
+      - command_id: cmd_collect_balances
+        name: "Collect Balances"
+        description: "Retrieve current balances for sweep accounts"
+        actor_ids:
+          - act_balance_service
+        emits_events:
+          - evt_balances_collected
+
+      - command_id: cmd_calculate_sweep_amounts
+        name: "Calculate Sweep Amounts"
+        description: "Determine amounts to sweep per rules"
+        actor_ids:
+          - act_sweep_engine
+        emits_events:
+          - evt_sweep_amounts_calculated
+
+      - command_id: cmd_execute_transfers
+        name: "Execute Transfers"
+        description: "Execute sweep transfers"
+        actor_ids:
+          - act_transfer_service
+        emits_events:
+          - evt_transfers_executed
+
+      - command_id: cmd_update_intercompany
+        name: "Update Intercompany Positions"
+        description: "Update intercompany loan positions"
+        actor_ids:
+          - act_intercompany_service
+        emits_events:
+          - evt_intercompany_updated
+
+    activities:
+      - activity_id: actv_trigger_sweep
+        name: "Trigger Sweep"
+        description: "Scheduler initiates sweep at cutoff time"
+        initiated_by_command_id: cmd_trigger_sweep
+        results_in_event_ids:
+          - evt_sweep_triggered
+
+      - activity_id: actv_collect_balances
+        name: "Collect Balances"
+        description: "Retrieve balances for all sweep accounts"
+        initiated_by_command_id: cmd_collect_balances
+        results_in_event_ids:
+          - evt_balances_collected
+
+      - activity_id: actv_calculate_amounts
+        name: "Calculate Sweep Amounts"
+        description: "Apply sweep rules to determine transfers"
+        initiated_by_command_id: cmd_calculate_sweep_amounts
+        results_in_event_ids:
+          - evt_sweep_amounts_calculated
+
+      - activity_id: actv_execute_transfers
+        name: "Execute Transfers"
+        description: "Create and execute sweep transactions"
+        initiated_by_command_id: cmd_execute_transfers
+        results_in_event_ids:
+          - evt_transfers_executed
+
+      - activity_id: actv_update_intercompany
+        name: "Update Intercompany"
+        description: "Record intercompany loan positions"
+        initiated_by_command_id: cmd_update_intercompany
+        results_in_event_ids:
+          - evt_intercompany_updated
+
+    events:
+      - event_id: evt_sweep_triggered
+        name: "SweepTriggered"
+        description: "Sweep process has been initiated"
+        attributes:
+          - execution_id
+          - sweep_id
+          - trigger_time
+          - business_date
+        policies_triggered:
+          - pol_collect_balances
+
+      - event_id: evt_balances_collected
+        name: "BalancesCollected"
+        description: "Account balances have been retrieved"
+        attributes:
+          - execution_id
+          - accounts_count
+          - total_balance
+          - as_of_timestamp
+        policies_triggered:
+          - pol_calculate_sweep_amounts
+
+      - event_id: evt_sweep_amounts_calculated
+        name: "SweepAmountsCalculated"
+        description: "Sweep amounts determined per rules"
+        attributes:
+          - execution_id
+          - transfers_to_execute
+          - total_concentration
+          - total_funding
+        policies_triggered:
+          - pol_execute_transfers
+
+      - event_id: evt_transfers_executed
+        name: "TransfersExecuted"
+        description: "Sweep transfers have been executed"
+        attributes:
+          - execution_id
+          - transactions_created
+          - total_amount
+          - failed_count
+        policies_triggered:
+          - pol_update_intercompany
+          - pol_notify_treasury
+
+      - event_id: evt_intercompany_updated
+        name: "IntercompanyUpdated"
+        description: "Intercompany positions have been updated"
+        attributes:
+          - execution_id
+          - positions_updated
+          - net_position_change
+        policies_triggered:
+          - pol_complete_sweep
+
+    policies:
+      - policy_id: pol_collect_balances
+        name: "Collect Balances"
+        description: "When sweep triggered, collect balances"
+        when_event_id: evt_sweep_triggered
+        issues_command_id: cmd_collect_balances
+        conditions: []
+
+      - policy_id: pol_calculate_sweep_amounts
+        name: "Calculate Sweep Amounts"
+        description: "When balances collected, calculate sweeps"
+        when_event_id: evt_balances_collected
+        issues_command_id: cmd_calculate_sweep_amounts
+        conditions:
+          - "accounts have balances to sweep"
+
+      - policy_id: pol_execute_transfers
+        name: "Execute Transfers"
+        description: "When amounts calculated, execute transfers"
+        when_event_id: evt_sweep_amounts_calculated
+        issues_command_id: cmd_execute_transfers
+        conditions:
+          - "transfers_to_execute > 0"
+
+      - policy_id: pol_update_intercompany
+        name: "Update Intercompany"
+        description: "When transfers executed, update IC positions"
+        when_event_id: evt_transfers_executed
+        issues_command_id: cmd_update_intercompany
+        conditions:
+          - "transfers involved different entities"
+
+      - policy_id: pol_notify_treasury
+        name: "Notify Treasury"
+        description: "Notify treasury of sweep completion"
+        when_event_id: evt_transfers_executed
+        issues_command_id: null
+        external_action: "Send sweep summary to treasury team"
+
+      - policy_id: pol_complete_sweep
+        name: "Complete Sweep"
+        description: "Mark sweep execution as complete"
+        when_event_id: evt_intercompany_updated
+        issues_command_id: null
+        external_action: "Update execution status to COMPLETED"
+
+  # =============================================================================
+  # Story 7: Monthly Fee Assessment
+  # =============================================================================
+  - domain_story_id: dst_fee_assessment
+    title: "Monthly Fee Assessment"
+    description: |
+      End-of-month process to assess maintenance fees on accounts based on
+      product configuration and waiver conditions.
+
+    actors:
+      - actor_id: act_billing_scheduler
+        name: "Billing Scheduler"
+        kind: system
+        description: "System triggering monthly billing processes"
+
+      - actor_id: act_fee_calculator
+        name: "Fee Calculator Service"
+        kind: system
+        description: "Service calculating applicable fees"
+
+      - actor_id: act_waiver_evaluator
+        name: "Waiver Evaluator"
+        kind: system
+        description: "Service evaluating fee waiver conditions"
+
+      - actor_id: act_fee_poster
+        name: "Fee Posting Service"
+        kind: system
+        description: "Service posting fee entries"
+
+      - actor_id: act_statement_generator
+        name: "Statement Generator"
+        kind: system
+        description: "Service generating account statements"
+
+    work_objects:
+      - work_object_id: wobj_fee_assessment_batch
+        name: "Fee Assessment Batch"
+        description: "Batch of accounts for fee assessment"
+        attributes:
+          - batch_id
+          - assessment_period
+          - account_count
+          - status
+
+      - work_object_id: wobj_fee_calculation
+        name: "Fee Calculation"
+        description: "Calculated fees for single account"
+        attributes:
+          - account_id
+          - fee_type
+          - gross_fee_amount
+          - waiver_applied
+          - net_fee_amount
+          - waiver_reason
+
+      - work_object_id: wobj_waiver_evaluation
+        name: "Waiver Evaluation"
+        description: "Evaluation of waiver conditions"
+        attributes:
+          - account_id
+          - conditions_evaluated
+          - waiver_eligible
+          - waiver_reason
+
+      - work_object_id: wobj_fee_entry
+        name: "Fee Entry"
+        description: "Fee debit entry"
+        attributes:
+          - entry_id
+          - account_id
+          - fee_type
+          - amount
+          - assessment_date
+
+    commands:
+      - command_id: cmd_trigger_fee_assessment
+        name: "Trigger Fee Assessment"
+        description: "Initiate monthly fee assessment"
+        actor_ids:
+          - act_billing_scheduler
+        emits_events:
+          - evt_fee_assessment_triggered
+
+      - command_id: cmd_calculate_fees
+        name: "Calculate Fees"
+        description: "Calculate fees for eligible accounts"
+        actor_ids:
+          - act_fee_calculator
+        emits_events:
+          - evt_fees_calculated
+
+      - command_id: cmd_evaluate_waivers
+        name: "Evaluate Waivers"
+        description: "Check waiver conditions for each account"
+        actor_ids:
+          - act_waiver_evaluator
+        emits_events:
+          - evt_waivers_evaluated
+
+      - command_id: cmd_post_fees
+        name: "Post Fees"
+        description: "Post fee entries to accounts"
+        actor_ids:
+          - act_fee_poster
+        emits_events:
+          - evt_fees_posted
+
+      - command_id: cmd_generate_statements
+        name: "Generate Statements"
+        description: "Generate monthly statements"
+        actor_ids:
+          - act_statement_generator
+        emits_events:
+          - evt_statements_generated
+
+    activities:
+      - activity_id: actv_trigger_assessment
+        name: "Trigger Assessment"
+        description: "Scheduler initiates fee assessment"
+        initiated_by_command_id: cmd_trigger_fee_assessment
+        results_in_event_ids:
+          - evt_fee_assessment_triggered
+
+      - activity_id: actv_calculate_fees
+        name: "Calculate Fees"
+        description: "Calculate gross fees per product"
+        initiated_by_command_id: cmd_calculate_fees
+        results_in_event_ids:
+          - evt_fees_calculated
+
+      - activity_id: actv_evaluate_waivers
+        name: "Evaluate Waivers"
+        description: "Check waiver eligibility"
+        initiated_by_command_id: cmd_evaluate_waivers
+        results_in_event_ids:
+          - evt_waivers_evaluated
+
+      - activity_id: actv_post_fees
+        name: "Post Fees"
+        description: "Post net fees to accounts"
+        initiated_by_command_id: cmd_post_fees
+        results_in_event_ids:
+          - evt_fees_posted
+
+      - activity_id: actv_generate_statements
+        name: "Generate Statements"
+        description: "Generate end-of-month statements"
+        initiated_by_command_id: cmd_generate_statements
+        results_in_event_ids:
+          - evt_statements_generated
+
+    events:
+      - event_id: evt_fee_assessment_triggered
+        name: "FeeAssessmentTriggered"
+        description: "Monthly fee assessment has started"
+        attributes:
+          - batch_id
+          - assessment_period
+          - trigger_time
+        policies_triggered:
+          - pol_calculate_fees
+
+      - event_id: evt_fees_calculated
+        name: "FeesCalculated"
+        description: "Gross fees have been calculated"
+        attributes:
+          - batch_id
+          - accounts_processed
+          - total_gross_fees
+        policies_triggered:
+          - pol_evaluate_waivers
+
+      - event_id: evt_waivers_evaluated
+        name: "WaiversEvaluated"
+        description: "Waiver conditions have been evaluated"
+        attributes:
+          - batch_id
+          - waivers_applied
+          - total_waived_amount
+        policies_triggered:
+          - pol_post_fees
+
+      - event_id: evt_fees_posted
+        name: "FeesPosted"
+        description: "Net fees have been posted"
+        attributes:
+          - batch_id
+          - fees_posted_count
+          - total_fees_collected
+          - total_fees_waived
+        policies_triggered:
+          - pol_generate_statements
+          - pol_update_gl
+
+      - event_id: evt_statements_generated
+        name: "StatementsGenerated"
+        description: "Monthly statements have been generated"
+        attributes:
+          - batch_id
+          - statements_count
+        policies_triggered:
+          - pol_send_statements
+
+    policies:
+      - policy_id: pol_calculate_fees
+        name: "Calculate Fees"
+        description: "When assessment triggered, calculate fees"
+        when_event_id: evt_fee_assessment_triggered
+        issues_command_id: cmd_calculate_fees
+        conditions:
+          - "last day of month"
+
+      - policy_id: pol_evaluate_waivers
+        name: "Evaluate Waivers"
+        description: "When fees calculated, evaluate waivers"
+        when_event_id: evt_fees_calculated
+        issues_command_id: cmd_evaluate_waivers
+        conditions: []
+
+      - policy_id: pol_post_fees
+        name: "Post Fees"
+        description: "When waivers evaluated, post net fees"
+        when_event_id: evt_waivers_evaluated
+        issues_command_id: cmd_post_fees
+        conditions: []
+
+      - policy_id: pol_generate_statements
+        name: "Generate Statements"
+        description: "When fees posted, generate statements"
+        when_event_id: evt_fees_posted
+        issues_command_id: cmd_generate_statements
+        conditions: []
+
+      - policy_id: pol_update_gl
+        name: "Update GL"
+        description: "Post fee income to general ledger"
+        when_event_id: evt_fees_posted
+        issues_command_id: null
+        external_action: "Post to GL via integration"
+
+      - policy_id: pol_send_statements
+        name: "Send Statements"
+        description: "Deliver statements to customers"
+        when_event_id: evt_statements_generated
+        issues_command_id: null
+        external_action: "Send via preferred delivery channel"

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\Shared\NGCP.SharedKernel\NGCP.SharedKernel.csproj" />
+  </ItemGroup>
+
+</Project>

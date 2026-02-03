@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="FluentValidation" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AccountServicing.Domain\AccountServicing.Domain.csproj" />
+    <ProjectReference Include="..\AccountServicing.Contracts\AccountServicing.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

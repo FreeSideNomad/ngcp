@@ -1,0 +1,1642 @@
+# Strategic DDD Design - Core Banking Platform
+# Schema: eng-schemas/ddd-strategic v2.0.0
+# Status: Complete - Populated from research findings
+# Last Updated: 2026-02-01
+
+system:
+  id: "sys_core_banking"
+  name: "Core Banking Platform"
+  description: "Configuration-driven core banking platform based on knowledge-level modeling"
+  version: "1.0.0"
+
+  domains:
+    # ==========================================================================
+    # CORE DOMAINS - Competitive advantage, maximum investment
+    # ==========================================================================
+
+    - id: "dom_account_servicing"
+      name: "Account Servicing"
+      type: "core"
+      description: "Core domain for managing account lifecycle, transactions, and balances. Implements Martin Fowler's Analysis Patterns with Account, Entry, and Transaction patterns forming the foundation of all banking operations."
+      strategic_importance: "critical"
+      bounded_contexts:
+        - "bc_account_management"
+        - "bc_transaction_processing"
+        - "bc_balance_management"
+      investment_strategy: "Best team, rigorous DDD, continuous refinement"
+      notes: "Foundation of all banking operations. Implements Account aggregate with Position entities, balanced Transactions creating immutable Entries."
+
+    - id: "dom_product_configuration"
+      name: "Product Configuration"
+      type: "core"
+      description: "Knowledge-level domain for defining financial products through configuration. Separates product definition (knowledge level) from account instances (operational level), enabling configuration-driven product creation without code changes."
+      strategic_importance: "critical"
+      bounded_contexts:
+        - "bc_product_catalog"
+        - "bc_posting_rules"
+        - "bc_fee_configuration"
+        - "bc_interest_configuration"
+      investment_strategy: "Maximum flexibility, extensibility focus"
+      notes: "Enables configuration-driven product creation. AccountType governs Account behavior. PostingRules automate entry creation from business events."
+
+    - id: "dom_deposit_products"
+      name: "Deposit Products"
+      type: "core"
+      description: "Specialized domain for deposit product operations including chequing/current accounts, savings accounts, fixed-term deposits, and money market accounts. Handles interest accrual, capitalization, and deposit-specific lifecycle events."
+      strategic_importance: "critical"
+      bounded_contexts:
+        - "bc_demand_deposits"
+        - "bc_term_deposits"
+        - "bc_interest_processing"
+      investment_strategy: "Product differentiation through sophisticated interest and fee configurations"
+      notes: "Deposit products represent liabilities to the bank. Key differentiator through tiered rates, promotional offers, and relationship pricing."
+
+    - id: "dom_credit_products"
+      name: "Credit Products"
+      type: "core"
+      description: "Specialized domain for lending operations including term loans, mortgages, credit cards, lines of credit, and BNPL products. Handles amortization schedules, payment waterfalls, delinquency management, and credit-specific lifecycle events."
+      strategic_importance: "critical"
+      bounded_contexts:
+        - "bc_loan_management"
+        - "bc_credit_card_management"
+        - "bc_mortgage_servicing"
+        - "bc_delinquency_management"
+      investment_strategy: "Risk management focus, regulatory compliance emphasis"
+      notes: "Credit products represent assets to the bank. Complex domain with amortization, payment allocation, escrow, and collections workflows."
+
+    - id: "dom_liquidity_management"
+      name: "Liquidity Management"
+      type: "core"
+      description: "Complex liquidity operations including sweep structures, cash pooling (physical and notional), virtual account management, and cross-border liquidity optimization. Key differentiator for corporate banking."
+      strategic_importance: "high"
+      bounded_contexts:
+        - "bc_sweep_management"
+        - "bc_cash_pooling"
+        - "bc_virtual_accounts"
+        - "bc_intercompany_loans"
+      investment_strategy: "Competitive differentiator, specialized expertise required"
+      notes: "Key differentiator for corporate banking. Supports zero-balance, target-balance, and threshold sweeps with multi-level hierarchies."
+
+    - id: "dom_investment_portfolio"
+      name: "Investment Portfolio"
+      type: "core"
+      description: "Specialized domain for investment portfolio accounting including position management with tax lots, corporate action processing, mark-to-market valuation, NAV calculation, and performance measurement. Differs significantly from banking positions."
+      strategic_importance: "high"
+      bounded_contexts:
+        - "bc_portfolio_management"
+        - "bc_position_keeping"
+        - "bc_corporate_actions"
+        - "bc_valuation_services"
+        - "bc_performance_measurement"
+      investment_strategy: "Specialized expertise, industry standards compliance (FIX, SWIFT)"
+      notes: "Investment positions track ownership stakes with cost basis and lot accounting. Supports equities, fixed income, mutual funds/ETFs, and derivatives."
+
+    # ==========================================================================
+    # SUPPORTING DOMAINS - Important but standard patterns
+    # ==========================================================================
+
+    - id: "dom_fees_billing"
+      name: "Fees and Billing"
+      type: "supporting"
+      description: "Fee calculation, billing cycles, invoice generation, and pricing management. Includes relationship pricing, product bundling, fee waivers, and promotional campaigns."
+      strategic_importance: "standard"
+      bounded_contexts:
+        - "bc_fee_assessment"
+        - "bc_billing_cycles"
+        - "bc_invoice_management"
+        - "bc_relationship_pricing"
+      investment_strategy: "Standard patterns with configuration flexibility, consider buy vs build for invoice generation"
+      notes: "Rules-based fee engine with tiered, volume, and percentage-based calculations. Supports discretionary waivers with authority matrix."
+
+    - id: "dom_reporting"
+      name: "Reporting"
+      type: "supporting"
+      description: "Account statements, regulatory reporting, analytics, and performance reporting. Generates reports for customer communication and regulatory compliance."
+      strategic_importance: "standard"
+      bounded_contexts:
+        - "bc_account_statements"
+        - "bc_regulatory_reporting"
+        - "bc_analytics"
+      investment_strategy: "Standard implementation, third-party integration for complex regulatory requirements"
+      notes: "Supports ISO 20022 camt.053/054 message formats. Regulatory reports include SEC Form 13F, HMDA, call reports."
+
+    # ==========================================================================
+    # GENERIC DOMAINS - Standard commodity capabilities
+    # ==========================================================================
+
+    - id: "dom_customer_management"
+      name: "Customer Management"
+      type: "generic"
+      description: "Customer identity, KYC/AML compliance, contact management, and relationship tracking. Standard patterns with regulatory compliance requirements."
+      strategic_importance: "commodity"
+      bounded_contexts:
+        - "bc_customer_onboarding"
+        - "bc_kyc_compliance"
+      investment_strategy: "Buy or integrate with established providers"
+      notes: "Maps to BIAN Customer Enrollment, Party Reference Data service domains."
+
+    - id: "dom_payment_processing"
+      name: "Payment Processing"
+      type: "generic"
+      description: "Payment initiation, execution, and settlement. Integrates with payment networks (ACH, wire, card networks) and supports ISO 20022 messaging."
+      strategic_importance: "commodity"
+      bounded_contexts:
+        - "bc_payment_initiation"
+        - "bc_payment_execution"
+      investment_strategy: "Integrate with payment processors and networks"
+      notes: "Maps to BIAN Payment Execution, Payment Order service domains. Supports SWIFT gpi for cross-border payments."
+
+  # ============================================================================
+  # BOUNDED CONTEXTS
+  # ============================================================================
+
+  bounded_contexts:
+    # --------------------------------------------------------------------------
+    # Account Servicing Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_account_management"
+      name: "Account Management Context"
+      domain_ref: "dom_account_servicing"
+      description: "Manages account lifecycle from opening to closure. Accounts are containers that accumulate effects of transactions through position entries."
+      ubiquitous_language:
+        glossary:
+          - term: "Account"
+            definition: "Container that holds positions and accumulates the effects of transactions. Similar to a quantity attribute with an entry for every change. The balance represents the current value as the net effect of all entries."
+            examples:
+              - "Savings account with current balance and accrued interest positions"
+              - "Loan account tracking principal outstanding and interest receivable"
+              - "Investment portfolio with multiple security positions"
+          - term: "Position"
+            definition: "A balance bucket within an account tracking a specific value type. Each position has a type that defines its accounting treatment and behavior."
+            examples:
+              - "CURRENT_BALANCE position tracking principal"
+              - "ACCRUED_INTEREST position (memo) for interest earned but not capitalized"
+              - "HOLD_AMOUNT position for funds on administrative or legal hold"
+          - term: "PositionType"
+            definition: "Knowledge-level definition specifying how a position behaves, including balance direction (debit/credit), whether it affects available balance, and calculation rules."
+            examples:
+              - "PRINCIPAL position type with credit direction for deposits"
+              - "OVERDRAFT_BALANCE with debit direction (asset to bank)"
+          - term: "AccountStatus"
+            definition: "Lifecycle state of an account managed through state machine with explicit transitions, guards, and effects."
+            examples:
+              - "PENDING_APPROVAL -> APPROVED -> ACTIVE -> DORMANT -> CLOSED"
+              - "MATURED state for term deposits awaiting rollover instruction"
+          - term: "AccountNumber"
+            definition: "Unique identifier for an account following institution-specific format with check digit validation."
+            examples:
+              - "Routing number + account number for US banks"
+              - "IBAN for European accounts"
+      team_ownership: "Account Services Team"
+      aggregates:
+        - "agg_account"
+      repositories:
+        - "repo_account"
+      domain_events:
+        - "AccountOpened"
+        - "AccountActivated"
+        - "AccountDormant"
+        - "AccountClosed"
+        - "AccountStatusChanged"
+
+    - id: "bc_transaction_processing"
+      name: "Transaction Processing Context"
+      domain_ref: "dom_account_servicing"
+      description: "Processes financial transactions and creates balanced accounting entries. Implements double-entry bookkeeping where sum of all entries equals zero (conservation principle)."
+      ubiquitous_language:
+        glossary:
+          - term: "Transaction"
+            definition: "A financial event that links two or more entries together, ensuring the sum of all entry amounts equals zero. Cannot exist without entries; entries cannot be created without a transaction."
+            examples:
+              - "Two-legged transaction moving $100 from one account to another"
+              - "Multi-legged transaction distributing funds to multiple accounts"
+          - term: "Entry"
+            definition: "An immutable change to an account position value. Has amount (positive=deposit, negative=withdrawal), whenCharged (event time), and whenBooked (recording time)."
+            examples:
+              - "Debit entry reducing current balance by $500"
+              - "Credit entry increasing accrued interest by $1.23"
+          - term: "EntrySet"
+            definition: "Balanced collection of entries created by a single transaction. The sum of all entry amounts must equal zero."
+            examples:
+              - "Deposit: DR Cash +$100, CR Customer Account +$100"
+          - term: "PostingRuleExecution"
+            definition: "The execution of a posting rule triggered by a business event, creating entries based on rule configuration."
+            examples:
+              - "Interest accrual rule fires at end-of-day creating accrued interest entry"
+          - term: "ValueDate"
+            definition: "The date when a transaction takes economic effect, which may differ from the booking date."
+            examples:
+              - "Check deposited today with value date after clearing period"
+      team_ownership: "Transaction Processing Team"
+      aggregates:
+        - "agg_transaction"
+      domain_services:
+        - "svc_dom_posting_rule_executor"
+        - "svc_dom_transaction_validator"
+      domain_events:
+        - "TransactionCreated"
+        - "TransactionPosted"
+        - "TransactionReversed"
+        - "EntryPosted"
+
+    - id: "bc_balance_management"
+      name: "Balance Management Context"
+      domain_ref: "dom_account_servicing"
+      description: "Manages balance calculations, aggregations, and projections. Provides available balance considering holds, pending transactions, and limits."
+      ubiquitous_language:
+        glossary:
+          - term: "Balance"
+            definition: "Current value of a position at a point in time, derived from the net effect of all entries."
+            examples:
+              - "Current balance of $5,000 as of end-of-day"
+          - term: "AvailableBalance"
+            definition: "Balance available for transactions considering holds, pending debits, and credit limits. May differ from current balance."
+            examples:
+              - "Current $5,000 minus $500 hold equals $4,500 available"
+          - term: "ProjectedBalance"
+            definition: "Future balance based on scheduled transactions, standing orders, and expected activity."
+            examples:
+              - "Projected balance in 7 days considering scheduled payments"
+          - term: "CollectedBalance"
+            definition: "Balance excluding uncollected deposits still in clearing process. Used for interest calculation in some products."
+            examples:
+              - "Total deposits minus checks pending clearance"
+          - term: "AverageDailyBalance"
+            definition: "Mean of daily closing balances over a period, used for interest calculation and fee waiver evaluation."
+            examples:
+              - "30-day average daily balance for monthly fee waiver determination"
+          - term: "MinimumBalance"
+            definition: "Lowest balance reached during a period, used in some interest calculation methods."
+            examples:
+              - "Minimum balance in statement cycle determines interest tier"
+      team_ownership: "Account Services Team"
+      aggregates:
+        - "agg_balance_snapshot"
+      domain_services:
+        - "svc_dom_balance_calculator"
+        - "svc_dom_balance_projector"
+
+    # --------------------------------------------------------------------------
+    # Product Configuration Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_product_catalog"
+      name: "Product Catalog Context"
+      domain_ref: "dom_product_configuration"
+      description: "Defines product types and their configurations at the knowledge level. Products are templates that govern how operational-level accounts behave."
+      ubiquitous_language:
+        glossary:
+          - term: "ProductType"
+            definition: "Knowledge-level template defining the structure and behavior of a financial product. Contains position type configurations, posting rules, fee schedules, and lifecycle rules."
+            examples:
+              - "High-Yield Savings with tiered interest rates"
+              - "12-Month Certificate of Deposit with maturity and rollover rules"
+              - "Personal Term Loan with equal payment amortization"
+          - term: "PositionTypeConfig"
+            definition: "Configuration specifying what position types exist within a product, their balance directions, calculation methods, and relationships."
+            examples:
+              - "PRINCIPAL as primary position with credit direction"
+              - "ACCRUED_INTEREST as memo position not affecting available balance"
+          - term: "ProductVersion"
+            definition: "Immutable snapshot of a product configuration at a point in time. Accounts reference a specific version, allowing products to evolve while existing accounts maintain their contracted terms."
+            examples:
+              - "Premium Checking v2.1.0 effective 2024-01-01"
+          - term: "ProductCategory"
+            definition: "High-level classification of products affecting accounting treatment and regulatory requirements."
+            examples:
+              - "DEMAND_DEPOSIT, SAVINGS, TERM_DEPOSIT, MONEY_MARKET for deposits"
+              - "TERM_LOAN, MORTGAGE, CREDIT_CARD, LINE_OF_CREDIT for credit"
+          - term: "ProductEligibility"
+            definition: "Criteria determining which customers can open a specific product type."
+            examples:
+              - "Minimum age, residency requirement, minimum income"
+      team_ownership: "Product Management Team"
+      aggregates:
+        - "agg_product_type"
+      repositories:
+        - "repo_product_catalog"
+      domain_events:
+        - "ProductTypeCreated"
+        - "ProductVersionPublished"
+        - "ProductTypeRetired"
+
+    - id: "bc_posting_rules"
+      name: "Posting Rules Context"
+      domain_ref: "dom_product_configuration"
+      description: "Defines rules that create accounting entries from business events. Posting rules automate the accounting treatment of transactions and scheduled events."
+      ubiquitous_language:
+        glossary:
+          - term: "PostingRule"
+            definition: "Knowledge-level rule that specifies what entries to create when a trigger event occurs. Must be reversible - two identical but opposite entries must completely cancel out."
+            examples:
+              - "Interest accrual rule: DR Interest Expense, CR Customer Accrued Interest"
+              - "Fee assessment rule: DR Customer Balance, CR Fee Income"
+          - term: "TriggerCondition"
+            definition: "Event or condition that causes a posting rule to fire. Can be transaction-based, time-based, or balance-based."
+            examples:
+              - "DEPOSIT_RECEIVED triggers credit to current balance"
+              - "END_OF_DAY triggers interest accrual calculation"
+              - "BALANCE_EXCEEDS_THRESHOLD triggers sweep"
+          - term: "EntryTemplate"
+            definition: "Template within a posting rule defining the debit and credit positions and amount calculation method."
+            examples:
+              - "Debit CUSTOMER_CURRENT_BALANCE, Credit BANK_CASH for withdrawal"
+          - term: "ExecutionStrategy"
+            definition: "When and how posting rules are executed: eager (immediate), account-based (batch by account), or backward-chained (lazy on demand)."
+            examples:
+              - "Eager firing for transaction fees"
+              - "Account-based firing for daily interest accrual"
+              - "Backward-chained for complex account graphs"
+          - term: "RateTable"
+            definition: "Configuration mapping input quantities to output rates, supporting tiered and transform calculations."
+            examples:
+              - "Tiered interest rate table: 0-$10K at 0.5%, $10K-$100K at 2%, $100K+ at 3.5%"
+      team_ownership: "Product Management Team"
+      aggregates:
+        - "agg_posting_rule"
+      domain_services:
+        - "svc_dom_rule_evaluator"
+        - "svc_dom_rate_table_lookup"
+      domain_events:
+        - "PostingRuleCreated"
+        - "PostingRuleFired"
+
+    - id: "bc_fee_configuration"
+      name: "Fee Configuration Context"
+      domain_ref: "dom_product_configuration"
+      description: "Defines fee structures, calculation rules, and waiver conditions at the knowledge level."
+      ubiquitous_language:
+        glossary:
+          - term: "FeeType"
+            definition: "Category of fee based on trigger: activity-based (per transaction), recurring (monthly/annual), penalty (overdraft, late), or service (professional services)."
+            examples:
+              - "ACTIVITY: ATM fee, wire transfer fee"
+              - "RECURRING: monthly maintenance, annual card fee"
+              - "PENALTY: overdraft fee, NSF fee, late payment fee"
+          - term: "FeeSchedule"
+            definition: "Complete fee configuration for a product including all fee types, calculation methods, and waiver rules with effective dates."
+            examples:
+              - "Premium Checking Fee Schedule 2024 with maintenance fee, overdraft fee, ATM fee"
+          - term: "FeeCalculation"
+            definition: "Method for calculating fee amount: flat (fixed), percentage, tiered (cumulative), or volume (single rate based on bracket)."
+            examples:
+              - "Flat $35 overdraft fee"
+              - "3% foreign transaction fee"
+              - "Tiered volume pricing for ACH transactions"
+          - term: "FeeWaiver"
+            definition: "Condition under which a fee is reduced or waived. Can be automatic (system-applied) or discretionary (agent-initiated with approval)."
+            examples:
+              - "Waive monthly fee if average daily balance exceeds $1,500"
+              - "Waive overdraft fee for first occurrence in 12 months"
+          - term: "WaiverAuthorityMatrix"
+            definition: "Hierarchy defining approval levels required for discretionary fee waivers based on waiver amount."
+            examples:
+              - "Agent can waive up to $35, supervisor up to $100, manager unlimited"
+      team_ownership: "Product Management Team"
+      aggregates:
+        - "agg_fee_schedule"
+      domain_services:
+        - "svc_dom_fee_calculator"
+        - "svc_dom_waiver_evaluator"
+
+    - id: "bc_interest_configuration"
+      name: "Interest Configuration Context"
+      domain_ref: "dom_product_configuration"
+      description: "Defines interest rate structures, accrual methods, and capitalization rules at the knowledge level."
+      ubiquitous_language:
+        glossary:
+          - term: "InterestRateType"
+            definition: "Classification of interest rate as FIXED (constant), VARIABLE (index-linked), or HYBRID (fixed period then variable)."
+            examples:
+              - "Fixed 4.5% APY for 12-month CD"
+              - "Variable SOFR + 2.75% for adjustable rate mortgage"
+          - term: "DayCountConvention"
+            definition: "Standard for calculating interest over time periods: Actual/365, Actual/360, 30/360, Actual/Actual."
+            examples:
+              - "Actual/365 for consumer loans (actual days / 365)"
+              - "30/360 for mortgages (assumes 30-day months)"
+              - "Actual/360 for commercial loans (higher effective rate)"
+          - term: "AccrualMethod"
+            definition: "How interest is calculated over a period: daily balance, average daily balance, minimum balance, or collected balance."
+            examples:
+              - "Daily balance method: sum(daily_rate * daily_balance)"
+              - "Average daily balance: rate * average(balances) * time"
+          - term: "CapitalizationFrequency"
+            definition: "How often accrued interest is added to principal: daily, monthly, quarterly, annually, or at maturity."
+            examples:
+              - "Monthly capitalization for savings accounts"
+              - "At maturity for simple interest CDs"
+          - term: "TieredRateStructure"
+            definition: "Rate configuration where different rates apply to different balance bands, using either whole-balance or split-balance method."
+            examples:
+              - "Whole-balance: entire $75K earns 4% (highest tier reached)"
+              - "Split-balance: first $10K at 2%, next $40K at 3%, remaining $25K at 4%"
+      team_ownership: "Product Management Team"
+      aggregates:
+        - "agg_interest_config"
+      domain_services:
+        - "svc_dom_interest_calculator"
+        - "svc_dom_apy_calculator"
+
+    # --------------------------------------------------------------------------
+    # Deposit Products Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_demand_deposits"
+      name: "Demand Deposits Context"
+      domain_ref: "dom_deposit_products"
+      description: "Manages chequing/current accounts and savings accounts with full liquidity. Handles deposits, withdrawals, holds, and overdraft processing."
+      ubiquitous_language:
+        glossary:
+          - term: "DemandDeposit"
+            definition: "Deposit account where funds can be withdrawn on demand without notice. Includes chequing and savings accounts."
+            examples:
+              - "Basic Chequing with unlimited transactions"
+              - "High-Yield Savings with tiered interest"
+          - term: "OverdraftProtection"
+            definition: "Feature allowing transactions that exceed available balance, creating a temporary credit facility. Includes overdraft limit, interest rate, and fee configuration."
+            examples:
+              - "$500 overdraft limit at 19.99% APR with $35 fee per occurrence"
+          - term: "Hold"
+            definition: "Restriction on funds preventing withdrawal. Types include administrative hold, legal hold, and deposit hold pending clearing."
+            examples:
+              - "48-hour hold on mobile check deposit"
+              - "Legal hold due to court order"
+          - term: "DirectDeposit"
+            definition: "Electronic deposit of recurring payments (salary, benefits) that often qualifies for fee waivers."
+            examples:
+              - "Monthly payroll direct deposit of $3,000 waives maintenance fee"
+          - term: "DormancyThreshold"
+            definition: "Period of customer inactivity (typically 365 days) after which account transitions to dormant state."
+            examples:
+              - "Account dormant after 12 months with no customer-initiated transactions"
+      team_ownership: "Deposit Products Team"
+      aggregates:
+        - "agg_demand_deposit_account"
+      domain_services:
+        - "svc_dom_overdraft_processor"
+        - "svc_dom_dormancy_checker"
+      domain_events:
+        - "DepositReceived"
+        - "WithdrawalProcessed"
+        - "OverdraftOccurred"
+        - "HoldPlaced"
+        - "HoldReleased"
+
+    - id: "bc_term_deposits"
+      name: "Term Deposits Context"
+      domain_ref: "dom_deposit_products"
+      description: "Manages fixed-term deposits (CDs) with maturity processing, early withdrawal penalties, and rollover options."
+      ubiquitous_language:
+        glossary:
+          - term: "TermDeposit"
+            definition: "Deposit account where funds are locked for a specified term in exchange for higher interest rates. Also known as Certificate of Deposit (CD)."
+            examples:
+              - "12-Month CD at 4.75% APY"
+              - "7-Day Jumbo CD for short-term cash optimization"
+          - term: "MaturityDate"
+            definition: "Date when the term deposit reaches end of term and funds become available for withdrawal or rollover."
+            examples:
+              - "Maturity date of January 15, 2025 for 12-month CD opened January 15, 2024"
+          - term: "MaturityInstruction"
+            definition: "Customer-specified action to take at maturity: REINVEST_ALL, REINVEST_PRINCIPAL, TRANSFER_TO_SAVINGS, or WITHDRAW."
+            examples:
+              - "Reinvest principal and interest into new 12-month CD at current rate"
+          - term: "GracePeriod"
+            definition: "Window after maturity (typically 7-10 days) during which customer can provide instructions without penalty, earning reduced interest rate."
+            examples:
+              - "10-day grace period at 0.10% APY after CD maturity"
+          - term: "EarlyWithdrawalPenalty"
+            definition: "Fee charged for withdrawing funds before maturity, typically calculated as forfeiture of interest (e.g., 90-180 days of interest)."
+            examples:
+              - "Forfeit 90 days of interest for early withdrawal in first year"
+          - term: "Rollover"
+            definition: "Automatic or instructed reinvestment of matured funds into a new term deposit at current market rates."
+            examples:
+              - "Automatic rollover to same term at current market rate"
+      team_ownership: "Deposit Products Team"
+      aggregates:
+        - "agg_term_deposit_account"
+      domain_services:
+        - "svc_dom_maturity_processor"
+        - "svc_dom_rollover_executor"
+        - "svc_dom_penalty_calculator"
+      domain_events:
+        - "TermDepositOpened"
+        - "MaturityApproaching"
+        - "MaturityReached"
+        - "RolloverExecuted"
+        - "EarlyWithdrawalProcessed"
+
+    - id: "bc_interest_processing"
+      name: "Interest Processing Context"
+      domain_ref: "dom_deposit_products"
+      description: "Handles daily interest accrual, periodic capitalization, and interest-related calculations for all deposit products."
+      ubiquitous_language:
+        glossary:
+          - term: "InterestAccrual"
+            definition: "Daily calculation of interest earned based on balance, rate, and day count convention. Creates entries to memo position until capitalization."
+            examples:
+              - "Daily accrual: (0.045 / 365) * $10,000 = $1.23"
+          - term: "InterestCapitalization"
+            definition: "Process of adding accrued interest to principal balance, enabling compound interest calculation."
+            examples:
+              - "Monthly capitalization moves $37.50 from accrued to principal"
+          - term: "APY"
+            definition: "Annual Percentage Yield - the effective annual return accounting for compounding. Required for Truth in Savings disclosure."
+            examples:
+              - "4.5% APY for account with 4.4% nominal rate compounded monthly"
+          - term: "InterestPayment"
+            definition: "Transfer of earned interest to customer (as opposed to capitalization which adds to principal)."
+            examples:
+              - "Monthly interest payment to linked checking account"
+      team_ownership: "Deposit Products Team"
+      aggregates:
+        - "agg_interest_calculation"
+      domain_services:
+        - "svc_dom_accrual_processor"
+        - "svc_dom_capitalization_processor"
+      domain_events:
+        - "InterestAccrued"
+        - "InterestCapitalized"
+        - "InterestPaid"
+
+    # --------------------------------------------------------------------------
+    # Credit Products Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_loan_management"
+      name: "Loan Management Context"
+      domain_ref: "dom_credit_products"
+      description: "Manages term loans including personal loans, auto loans, and commercial loans. Handles disbursement, amortization schedules, payment processing, and prepayment."
+      ubiquitous_language:
+        glossary:
+          - term: "TermLoan"
+            definition: "Credit product with fixed principal amount, defined term, and regular payment schedule. Amortizes principal with interest over the term."
+            examples:
+              - "36-month personal loan at 8.99% APR"
+              - "60-month auto loan with equal payment amortization"
+          - term: "AmortizationSchedule"
+            definition: "Projected payment schedule showing principal, interest, and total payment for each installment. Regenerated on prepayment or rate change."
+            examples:
+              - "Equal payment (French) schedule with decreasing interest, increasing principal"
+              - "Equal principal schedule with declining total payments"
+          - term: "Disbursement"
+            definition: "Release of loan funds to borrower. May be full disbursement or staged/partial for construction loans."
+            examples:
+              - "Full disbursement of $25,000 to linked deposit account"
+          - term: "PaymentWaterfall"
+            definition: "Priority order for allocating payments to different position types: typically past due first, then fees, interest, principal."
+            examples:
+              - "Standard waterfall: late fees -> current fees -> interest -> principal"
+          - term: "Prepayment"
+            definition: "Payment exceeding scheduled amount, reducing principal and potentially shortening loan term or reducing future payments."
+            examples:
+              - "$5,000 extra payment reducing remaining principal"
+          - term: "LoanOrigination"
+            definition: "Process of creating a new loan including application, credit assessment, approval, documentation, and disbursement."
+            examples:
+              - "Online personal loan application with instant decision"
+      team_ownership: "Credit Products Team"
+      aggregates:
+        - "agg_loan_account"
+        - "agg_repayment_schedule"
+      domain_services:
+        - "svc_dom_amortization_calculator"
+        - "svc_dom_payment_allocator"
+        - "svc_dom_schedule_generator"
+      domain_events:
+        - "LoanOriginated"
+        - "LoanDisbursed"
+        - "PaymentReceived"
+        - "PaymentApplied"
+        - "PrepaymentProcessed"
+        - "LoanPaidOff"
+
+    - id: "bc_credit_card_management"
+      name: "Credit Card Management Context"
+      domain_ref: "dom_credit_products"
+      description: "Manages revolving credit products including credit cards and BNPL. Handles credit limits, billing cycles, multiple APR types, and minimum payments."
+      ubiquitous_language:
+        glossary:
+          - term: "RevolvingCredit"
+            definition: "Credit facility allowing repeated borrowing up to a limit with variable balance and minimum payment requirements."
+            examples:
+              - "Credit card with $10,000 limit"
+              - "HELOC with 10-year draw period"
+          - term: "CreditLimit"
+            definition: "Maximum amount that can be borrowed on the account. May include sublimits for specific transaction types."
+            examples:
+              - "$15,000 total limit with $3,000 cash advance sublimit"
+          - term: "Utilization"
+            definition: "Percentage of credit limit currently in use. Key metric for credit scoring and risk management."
+            examples:
+              - "$4,500 balance on $15,000 limit = 30% utilization"
+          - term: "BillingCycle"
+            definition: "Period (typically 28-31 days) for accumulating transactions before statement generation. Defines statement date and payment due date."
+            examples:
+              - "Statement generated on 15th, payment due on 10th of following month"
+          - term: "GracePeriod"
+            definition: "Period from statement date to due date (typically 21-25 days) during which no interest accrues on purchases if balance paid in full."
+            examples:
+              - "25-day grace period for purchases if previous balance paid in full"
+          - term: "MinimumPayment"
+            definition: "Minimum amount required to keep account current. Typically greater of flat amount or percentage of balance."
+            examples:
+              - "Greater of $25 or 2% of balance, plus any past due amounts"
+          - term: "MultipleAPR"
+            definition: "Different interest rates for different transaction types: purchase APR, cash advance APR, balance transfer APR, penalty APR."
+            examples:
+              - "Purchase 19.99%, cash advance 25.99%, penalty 29.99%"
+          - term: "BNPL"
+            definition: "Buy Now Pay Later - point-of-sale financing typically with 4 installments over 6 weeks at 0% interest."
+            examples:
+              - "Pay in 4: $50 every 2 weeks for $200 purchase"
+      team_ownership: "Credit Products Team"
+      aggregates:
+        - "agg_credit_card_account"
+        - "agg_billing_statement"
+      domain_services:
+        - "svc_dom_limit_manager"
+        - "svc_dom_minimum_payment_calculator"
+        - "svc_dom_interest_calculator_revolving"
+      domain_events:
+        - "TransactionAuthorized"
+        - "TransactionPosted"
+        - "StatementGenerated"
+        - "PaymentDue"
+        - "LimitChanged"
+
+    - id: "bc_mortgage_servicing"
+      name: "Mortgage Servicing Context"
+      domain_ref: "dom_credit_products"
+      description: "Manages mortgage loans including escrow/impound accounts, property tax and insurance disbursements, ARM rate adjustments, and MISMO compliance."
+      ubiquitous_language:
+        glossary:
+          - term: "Mortgage"
+            definition: "Long-term secured loan for real property purchase with terms typically 15-30 years. May have fixed or adjustable rate."
+            examples:
+              - "30-year fixed rate mortgage at 6.5%"
+              - "5/6 ARM with 5-year fixed period, adjusting semi-annually thereafter"
+          - term: "EscrowAccount"
+            definition: "Sub-account collecting monthly portions of annual property taxes and insurance for disbursement when due. Required for high-LTV loans."
+            examples:
+              - "Escrow collecting 1/12 of $3,600 annual taxes + $1,200 insurance monthly"
+          - term: "PMI"
+            definition: "Private Mortgage Insurance required when LTV exceeds 80%. Automatically removed when LTV reaches 78%."
+            examples:
+              - "PMI of $125/month until LTV drops below 78%"
+          - term: "LTV"
+            definition: "Loan-to-Value ratio comparing loan amount to property value. Affects PMI requirement and risk classification."
+            examples:
+              - "$320,000 loan on $400,000 property = 80% LTV"
+          - term: "ARM"
+            definition: "Adjustable Rate Mortgage with rate that changes based on index (typically SOFR) plus margin, subject to caps."
+            examples:
+              - "5/6 ARM: SOFR + 2.75% margin, 2% initial cap, 1% periodic cap, 5% lifetime cap"
+          - term: "RateReset"
+            definition: "Scheduled adjustment of ARM interest rate based on current index value, triggering schedule recalculation."
+            examples:
+              - "Semi-annual rate reset on March 1 and September 1"
+          - term: "EscrowAnalysis"
+            definition: "Annual review of escrow account to adjust monthly collection amount for projected tax/insurance changes."
+            examples:
+              - "Annual analysis determines $50/month increase due to property tax increase"
+      team_ownership: "Mortgage Servicing Team"
+      aggregates:
+        - "agg_mortgage_account"
+        - "agg_escrow_account"
+      domain_services:
+        - "svc_dom_escrow_manager"
+        - "svc_dom_pmi_evaluator"
+        - "svc_dom_rate_reset_processor"
+      domain_events:
+        - "MortgageFunded"
+        - "EscrowDisbursed"
+        - "PMIRemoved"
+        - "RateResetProcessed"
+        - "EscrowAnalysisCompleted"
+
+    - id: "bc_delinquency_management"
+      name: "Delinquency Management Context"
+      domain_ref: "dom_credit_products"
+      description: "Manages overdue accounts through delinquency buckets, collection workflows, and charge-off processing. Tracks days past due and roll rates."
+      ubiquitous_language:
+        glossary:
+          - term: "DPD"
+            definition: "Days Past Due - number of days since payment was due but not received."
+            examples:
+              - "Account is 45 DPD (payment was due 45 days ago)"
+          - term: "DelinquencyBucket"
+            definition: "Classification of account based on DPD range: Current (0), Bucket 1 (1-29), Bucket 2 (30-59), Bucket 3 (60-89), Bucket 4 (90-119), Bucket 5 (120+)."
+            examples:
+              - "Account rolled from Bucket 2 to Bucket 3 at 60 DPD"
+          - term: "RollRate"
+            definition: "Percentage of accounts moving from one delinquency bucket to another (forward or backward) during a period."
+            examples:
+              - "25% roll rate from Bucket 2 to Bucket 3"
+          - term: "Cure"
+            definition: "Bringing a delinquent account current by paying all past due amounts."
+            examples:
+              - "Account cured by paying $500 past due amount"
+          - term: "ChargeOff"
+            definition: "Accounting write-off of uncollectible debt, typically at 120-180 DPD. Account remains legally collectible."
+            examples:
+              - "Charge-off of $5,000 principal at 180 DPD"
+          - term: "NonAccrual"
+            definition: "Status where interest stops accruing on severely delinquent accounts (typically 90+ DPD) per accounting standards."
+            examples:
+              - "Loan placed on non-accrual status at 90 DPD"
+          - term: "IFRS9Stage"
+            definition: "Credit risk classification per IFRS 9: Stage 1 (performing), Stage 2 (significant increase in risk), Stage 3 (credit impaired)."
+            examples:
+              - "Account moved to Stage 3 at 90 DPD"
+      team_ownership: "Collections Team"
+      aggregates:
+        - "agg_delinquent_account"
+      domain_services:
+        - "svc_dom_bucket_manager"
+        - "svc_dom_collection_workflow"
+        - "svc_dom_charge_off_processor"
+      domain_events:
+        - "PaymentPastDue"
+        - "BucketTransition"
+        - "AccountCured"
+        - "ChargeOffExecuted"
+        - "CollectionActionInitiated"
+
+    # --------------------------------------------------------------------------
+    # Liquidity Management Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_sweep_management"
+      name: "Sweep Management Context"
+      domain_ref: "dom_liquidity_management"
+      description: "Manages automated fund transfers between accounts based on configurable rules. Supports zero-balance, target-balance, and threshold sweeps in hierarchical structures."
+      ubiquitous_language:
+        glossary:
+          - term: "SweepStructure"
+            definition: "Configuration defining automated fund movement rules between master and sub-accounts."
+            examples:
+              - "Zero-balance sweep concentrating all funds to master"
+              - "Target-balance sweep maintaining $50,000 in operating account"
+          - term: "SweepHierarchy"
+            definition: "Multi-level structure for regional concentration before global pooling: operating -> country -> regional -> global."
+            examples:
+              - "Munich and Berlin accounts sweep to Germany pool, then to EMEA master, then to Global master"
+          - term: "ZeroBalanceSweep"
+            definition: "Sweep type that transfers entire balance to/from master account, leaving sub-account at zero."
+            examples:
+              - "End-of-day sweep moving all funds from subsidiary to treasury center"
+          - term: "TargetBalanceSweep"
+            definition: "Sweep type that maintains specified target balance in sub-account, sweeping only excess or funding deficit."
+            examples:
+              - "Maintain $100,000 in operating account, sweep excess to master"
+          - term: "ThresholdSweep"
+            definition: "Sweep type triggered when balance crosses upper or lower threshold."
+            examples:
+              - "Sweep when balance exceeds $500,000; fund when below $50,000"
+          - term: "SweepSchedule"
+            definition: "Timing configuration: end-of-day (single), intraday (multiple times), real-time (continuous monitoring)."
+            examples:
+              - "End-of-day sweep at 17:00 ET"
+              - "Intraday sweeps at 11:00 and 14:00 if threshold exceeded"
+      team_ownership: "Liquidity Team"
+      aggregates:
+        - "agg_sweep_structure"
+        - "agg_sweep_hierarchy"
+      domain_services:
+        - "svc_dom_sweep_executor"
+        - "svc_dom_sweep_scheduler"
+      domain_events:
+        - "SweepTriggered"
+        - "SweepExecuted"
+        - "SweepFailed"
+        - "ThresholdBreached"
+
+    - id: "bc_cash_pooling"
+      name: "Cash Pooling Context"
+      domain_ref: "dom_liquidity_management"
+      description: "Manages physical and notional cash pooling structures for interest optimization across multiple accounts and entities."
+      ubiquitous_language:
+        glossary:
+          - term: "PhysicalPool"
+            definition: "Cash pooling where funds physically move to concentration account, creating intercompany loan positions."
+            examples:
+              - "Global physical pool with daily zero-balance concentration"
+          - term: "NotionalPool"
+            definition: "Cash pooling where balances are aggregated for interest calculation without physical movement. Not available in all jurisdictions."
+            examples:
+              - "European notional pool calculating interest on net EUR position"
+          - term: "HeaderAccount"
+            definition: "Master account in pool structure that receives concentrated funds or serves as reference for notional offset."
+            examples:
+              - "Treasury center account as pool header"
+          - term: "PoolParticipant"
+            definition: "Account included in pooling arrangement, either contributing funds or benefiting from offset."
+            examples:
+              - "German subsidiary operating account as pool participant"
+          - term: "AdvantageInterest"
+            definition: "Benefit from pooling: difference between interest on net pooled balance versus sum of individual account interest."
+            examples:
+              - "Advantage interest of $5,000 from netting $1M debit against $800K credit"
+          - term: "NetPoolBalance"
+            definition: "Aggregate of all participant balances in notional pool, used for interest calculation."
+            examples:
+              - "Net pool balance of EUR 450,000 (gross credit 650K minus gross debit 200K)"
+      team_ownership: "Liquidity Team"
+      aggregates:
+        - "agg_pool_structure"
+        - "agg_pool_interest_calculation"
+      domain_services:
+        - "svc_dom_balance_aggregator"
+        - "svc_dom_advantage_calculator"
+        - "svc_dom_interest_allocator"
+      domain_events:
+        - "PoolBalanceCalculated"
+        - "InterestCalculated"
+        - "AdvantageAllocated"
+
+    - id: "bc_virtual_accounts"
+      name: "Virtual Accounts Context"
+      domain_ref: "dom_liquidity_management"
+      description: "Manages virtual sub-accounts within physical accounts for payment routing, segregation, and automated reconciliation."
+      ubiquitous_language:
+        glossary:
+          - term: "VirtualAccount"
+            definition: "Logical sub-division of physical account with unique identifier enabling payment routing and segregation without separate bank account."
+            examples:
+              - "Virtual account per customer for receivables tracking"
+              - "Virtual account per cost center for expense allocation"
+          - term: "VirtualAccountNumber"
+            definition: "Unique identifier derived from physical account number enabling automatic payment identification and routing."
+            examples:
+              - "Physical 123456789 + suffix 001 = Virtual 123456789001"
+          - term: "PaymentRouting"
+            definition: "Rules for directing incoming payments to appropriate virtual account based on account number, reference, or other criteria."
+            examples:
+              - "Route payment to virtual account matching beneficiary account number"
+              - "Route by invoice reference to customer virtual account"
+          - term: "VirtualAccountReconciliation"
+            definition: "Automated matching of payments to expected items based on virtual account assignment."
+            examples:
+              - "94% straight-through reconciliation rate via virtual account matching"
+      team_ownership: "Liquidity Team"
+      aggregates:
+        - "agg_virtual_account"
+        - "agg_virtual_account_structure"
+      repositories:
+        - "repo_virtual_account"
+      domain_services:
+        - "svc_dom_payment_router"
+        - "svc_dom_virtual_reconciler"
+      domain_events:
+        - "VirtualAccountCreated"
+        - "PaymentRouted"
+        - "ReconciliationMatched"
+
+    - id: "bc_intercompany_loans"
+      name: "Intercompany Loans Context"
+      domain_ref: "dom_liquidity_management"
+      description: "Tracks loan positions created by sweep movements between legal entities, including interest calculation at arm's length rates for transfer pricing compliance."
+      ubiquitous_language:
+        glossary:
+          - term: "IntercompanyLoan"
+            definition: "Loan position between group entities created by sweep or pool concentration, requiring arm's length interest rates."
+            examples:
+              - "Demand loan from parent treasury to subsidiary via sweep"
+          - term: "TransferPricing"
+            definition: "Methodology ensuring intercompany transactions occur at arm's length rates comparable to third-party transactions."
+            examples:
+              - "Intercompany lending rate of EURIBOR + 50-100 bps per transfer pricing policy"
+          - term: "ArmsLengthRate"
+            definition: "Interest rate that unrelated parties would charge in comparable circumstances."
+            examples:
+              - "Rate benchmarked against third-party bank facility rates"
+      team_ownership: "Liquidity Team"
+      aggregates:
+        - "agg_intercompany_loan"
+      domain_services:
+        - "svc_dom_intercompany_interest_calculator"
+
+    # --------------------------------------------------------------------------
+    # Investment Portfolio Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_portfolio_management"
+      name: "Portfolio Management Context"
+      domain_ref: "dom_investment_portfolio"
+      description: "Manages investment portfolios including configuration, rebalancing, and compliance with investment policies and restrictions."
+      ubiquitous_language:
+        glossary:
+          - term: "Portfolio"
+            definition: "Collection of investment positions with valuation, performance tracking, and benchmark comparison."
+            examples:
+              - "Long/short equity hedge fund portfolio"
+              - "Individual retirement account (IRA)"
+          - term: "PortfolioType"
+            definition: "Classification affecting capabilities, taxation, and reporting: INDIVIDUAL, IRA, TRUST, HEDGE_FUND, MUTUAL_FUND."
+            examples:
+              - "Hedge fund portfolio with leverage and short selling allowed"
+          - term: "Benchmark"
+            definition: "Reference index for measuring portfolio performance."
+            examples:
+              - "S&P 500 Total Return as benchmark for US equity portfolio"
+          - term: "InvestmentPolicy"
+            definition: "Rules governing portfolio composition: asset allocation targets, concentration limits, prohibited securities."
+            examples:
+              - "Maximum 5% in any single security, no tobacco stocks"
+      team_ownership: "Investment Team"
+      aggregates:
+        - "agg_portfolio"
+      repositories:
+        - "repo_portfolio"
+      domain_events:
+        - "PortfolioCreated"
+        - "AllocationChanged"
+
+    - id: "bc_position_keeping"
+      name: "Position Keeping Context"
+      domain_ref: "dom_investment_portfolio"
+      description: "Tracks investment positions with tax lot accounting, cost basis management, and long/short position handling."
+      ubiquitous_language:
+        glossary:
+          - term: "InvestmentPosition"
+            definition: "Holding in a specific security with quantity, cost basis, market value, and unrealized gain/loss. Differs from banking positions by tracking shares with cost basis rather than just currency amounts."
+            examples:
+              - "Long 100 shares AAPL at $150 cost basis, $195 current price"
+          - term: "TaxLot"
+            definition: "Group of shares acquired in single transaction with shared cost basis. Essential for tax optimization."
+            examples:
+              - "Lot 1: 50 shares at $140 acquired 2023-06-01 (long-term)"
+              - "Lot 2: 50 shares at $160 acquired 2024-01-15 (short-term)"
+          - term: "CostBasisMethod"
+            definition: "Rule for selecting which lots to sell: FIFO (first in first out), LIFO (last in first out), AVERAGE_COST, SPECIFIC_ID, HIFO (highest cost first), TAX_OPTIMIZED."
+            examples:
+              - "FIFO selling oldest shares first for long-term capital gains"
+              - "HIFO selling highest cost shares to minimize gains"
+          - term: "ShortPosition"
+            definition: "Position created by selling borrowed securities, representing obligation to return shares. Shows negative quantity."
+            examples:
+              - "Short 500 shares XYZ with 25 bps borrow rate"
+          - term: "UnrealizedGainLoss"
+            definition: "Difference between current market value and cost basis for positions not yet sold."
+            examples:
+              - "Unrealized gain of $4,500 (MVL $19,500 - Cost $15,000)"
+          - term: "WashSale"
+            definition: "IRS rule disallowing loss deduction when substantially identical security purchased within 30 days before or after sale."
+            examples:
+              - "Loss disallowed when AAPL sold at loss and repurchased within 30 days"
+      team_ownership: "Investment Team"
+      aggregates:
+        - "agg_investment_position"
+        - "agg_tax_lot"
+      domain_services:
+        - "svc_dom_lot_selector"
+        - "svc_dom_cost_basis_calculator"
+        - "svc_dom_wash_sale_tracker"
+      domain_events:
+        - "PositionOpened"
+        - "PositionClosed"
+        - "LotCreated"
+        - "LotDepleted"
+        - "CostBasisAdjusted"
+
+    - id: "bc_corporate_actions"
+      name: "Corporate Actions Context"
+      domain_ref: "dom_investment_portfolio"
+      description: "Processes corporate actions including dividends, splits, mergers, and rights issues with appropriate position and cost basis adjustments."
+      ubiquitous_language:
+        glossary:
+          - term: "CorporateAction"
+            definition: "Company-initiated event affecting shareholders' positions. May be mandatory (automatic) or voluntary (requires election)."
+            examples:
+              - "Mandatory: Cash dividend, stock split, merger"
+              - "Voluntary: Tender offer, rights issue, conversion"
+          - term: "ExDate"
+            definition: "Date on or after which security trades without entitlement to the corporate action. Position on record date determines entitlement."
+            examples:
+              - "Ex-dividend date of Feb 9 for dividend payable Feb 15"
+          - term: "RecordDate"
+            definition: "Date on which position is snapshot to determine entitlement to corporate action."
+            examples:
+              - "Shareholders on record date of Feb 12 receive dividend"
+          - term: "StockSplit"
+            definition: "Increase (or decrease for reverse split) in share count without change in total value. Adjusts quantity and cost per share proportionally."
+            examples:
+              - "10-for-1 split: 100 shares at $1500 becomes 1000 shares at $150"
+          - term: "Dividend"
+            definition: "Distribution of company profits to shareholders. May be cash, stock, or property dividend."
+            examples:
+              - "Cash dividend of $0.24 per share payable Feb 15"
+          - term: "Merger"
+            definition: "Corporate combination where target company's shares convert to cash, acquirer stock, or combination thereof."
+            examples:
+              - "Merger: receive $25 cash + 0.5 acquirer shares per target share"
+      team_ownership: "Investment Team"
+      aggregates:
+        - "agg_corporate_action"
+        - "agg_corporate_action_election"
+      domain_services:
+        - "svc_dom_corporate_action_processor"
+        - "svc_dom_entitlement_calculator"
+      domain_events:
+        - "CorporateActionAnnounced"
+        - "CorporateActionProcessed"
+        - "DividendReceived"
+        - "SplitApplied"
+        - "MergerSettled"
+
+    - id: "bc_valuation_services"
+      name: "Valuation Services Context"
+      domain_ref: "dom_investment_portfolio"
+      description: "Provides mark-to-market valuation, NAV calculation, and pricing services with multiple price source hierarchy."
+      ubiquitous_language:
+        glossary:
+          - term: "MarkToMarket"
+            definition: "Daily revaluation of positions to current market prices for accurate NAV and performance reporting."
+            examples:
+              - "End-of-day mark-to-market using exchange closing prices"
+          - term: "NAV"
+            definition: "Net Asset Value: (Total Assets - Total Liabilities) / Outstanding Shares. Required daily for mutual funds and ETFs."
+            examples:
+              - "Fund NAV of $125.47 per share after 4pm NYSE close"
+          - term: "PriceSource"
+            definition: "Provider of security prices with hierarchy: exchange close, pricing service, broker quote, fair value model."
+            examples:
+              - "Primary: NASDAQ closing price; Fallback: Bloomberg evaluated price"
+          - term: "FairValue"
+            definition: "Estimated price for securities without readily available market prices, determined by valuation committee."
+            examples:
+              - "Fair value of $45 for illiquid private company shares"
+          - term: "StalePrice"
+            definition: "Price that has not been updated within acceptable threshold, requiring review or alternative sourcing."
+            examples:
+              - "Price flagged as stale after 5 business days without update"
+      team_ownership: "Investment Team"
+      aggregates:
+        - "agg_valuation_snapshot"
+        - "agg_nav_calculation"
+      domain_services:
+        - "svc_dom_price_source_manager"
+        - "svc_dom_nav_calculator"
+        - "svc_dom_fair_value_evaluator"
+      domain_events:
+        - "PricesReceived"
+        - "ValuationCompleted"
+        - "NAVPublished"
+        - "StalePriceFlagged"
+
+    - id: "bc_performance_measurement"
+      name: "Performance Measurement Context"
+      domain_ref: "dom_investment_portfolio"
+      description: "Calculates investment performance including time-weighted returns, money-weighted returns, and attribution analysis."
+      ubiquitous_language:
+        glossary:
+          - term: "TimeWeightedReturn"
+            definition: "Return measure that eliminates impact of cash flows, ideal for comparing manager performance. Links sub-period returns geometrically."
+            examples:
+              - "TWR of 12.75% = (1.08 * 1.044) - 1 for two sub-periods"
+          - term: "MoneyWeightedReturn"
+            definition: "Return measure (IRR) reflecting actual investor experience including timing of cash flows."
+            examples:
+              - "MWR of 9.5% reflecting poor timing of additions before market decline"
+          - term: "PerformanceAttribution"
+            definition: "Analysis decomposing returns into allocation effect (sector weighting) and selection effect (security picking) vs benchmark."
+            examples:
+              - "2.5% active return: 0.8% allocation + 1.5% selection + 0.2% interaction"
+          - term: "TrackingError"
+            definition: "Standard deviation of excess returns vs benchmark, measuring how closely portfolio follows benchmark."
+            examples:
+              - "Tracking error of 3.5% for actively managed fund vs S&P 500"
+          - term: "SharpeRatio"
+            definition: "Risk-adjusted return measure: (Portfolio Return - Risk-Free Rate) / Portfolio Standard Deviation."
+            examples:
+              - "Sharpe ratio of 1.2 indicating good risk-adjusted performance"
+      team_ownership: "Investment Team"
+      aggregates:
+        - "agg_performance_record"
+      domain_services:
+        - "svc_dom_twr_calculator"
+        - "svc_dom_irr_calculator"
+        - "svc_dom_attribution_analyzer"
+      domain_events:
+        - "PerformanceCalculated"
+        - "AttributionCompleted"
+
+    # --------------------------------------------------------------------------
+    # Fees and Billing Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_fee_assessment"
+      name: "Fee Assessment Context"
+      domain_ref: "dom_fees_billing"
+      description: "Calculates and assesses fees based on product configuration and account activity. Evaluates waiver conditions and applies appropriate charges."
+      ubiquitous_language:
+        glossary:
+          - term: "FeeEvent"
+            definition: "Occurrence of chargeable activity that triggers fee calculation and potential assessment."
+            examples:
+              - "ATM withdrawal at non-network ATM triggers out-of-network fee"
+          - term: "FeeAssessment"
+            definition: "Calculated fee amount after applying product rules, waivers, and caps."
+            examples:
+              - "Overdraft fee of $35 assessed, capped at 3 per day"
+          - term: "FeeReversal"
+            definition: "Cancellation of previously assessed fee, typically through waiver or error correction."
+            examples:
+              - "Goodwill reversal of overdraft fee for longtime customer"
+      team_ownership: "Billing Team"
+      aggregates:
+        - "agg_fee_event"
+      domain_services:
+        - "svc_dom_fee_assessor"
+        - "svc_dom_waiver_processor"
+      domain_events:
+        - "FeeTriggered"
+        - "FeeAssessed"
+        - "FeeWaived"
+        - "FeeReversed"
+
+    - id: "bc_billing_cycles"
+      name: "Billing Cycles Context"
+      domain_ref: "dom_fees_billing"
+      description: "Manages billing periods, statement generation timing, and payment due dates."
+      ubiquitous_language:
+        glossary:
+          - term: "BillingCycleDef"
+            definition: "Configuration defining billing period length, anchor date, statement timing, and payment terms."
+            examples:
+              - "Monthly cycle anchored to account open date with 21-day payment terms"
+          - term: "StatementPeriod"
+            definition: "Time range covered by a single statement, typically aligned with billing cycle."
+            examples:
+              - "Statement period January 1-31, 2024"
+          - term: "DunningSchedule"
+            definition: "Sequence of collection actions for overdue invoices: reminders, escalations, collection referral."
+            examples:
+              - "Email at 1 day overdue, SMS at 7 days, phone at 14 days, collections at 30 days"
+      team_ownership: "Billing Team"
+      aggregates:
+        - "agg_billing_cycle"
+      domain_services:
+        - "svc_dom_cycle_scheduler"
+
+    - id: "bc_invoice_management"
+      name: "Invoice Management Context"
+      domain_ref: "dom_fees_billing"
+      description: "Generates and manages consolidated customer invoices across products. Handles payment allocation and aging."
+      ubiquitous_language:
+        glossary:
+          - term: "ConsolidatedInvoice"
+            definition: "Single bill combining charges from multiple products and accounts for a customer or relationship."
+            examples:
+              - "Monthly invoice with checking fees, card fees, and loan payment due"
+          - term: "InvoiceLineItem"
+            definition: "Individual charge or credit on an invoice with description, quantity, and amount."
+            examples:
+              - "Line item: ATM Fee, Qty 3, Unit $2.50, Total $7.50"
+          - term: "PaymentAllocationRule"
+            definition: "Priority order for applying payments to outstanding charges: past due first, then fees, interest, principal."
+            examples:
+              - "FIFO allocation applying payment to oldest charges first"
+      team_ownership: "Billing Team"
+      aggregates:
+        - "agg_invoice"
+      domain_services:
+        - "svc_dom_invoice_generator"
+        - "svc_dom_payment_allocator_billing"
+
+    - id: "bc_relationship_pricing"
+      name: "Relationship Pricing Context"
+      domain_ref: "dom_fees_billing"
+      description: "Manages tiered pricing based on customer relationship depth, product bundles, and promotional campaigns."
+      ubiquitous_language:
+        glossary:
+          - term: "RelationshipTier"
+            definition: "Customer classification based on aggregate relationship (balances, products) determining pricing benefits."
+            examples:
+              - "Gold tier at $20K+ combined balance: fee waivers, 2 ATM rebates"
+              - "Platinum tier at $50K+: wire transfer waivers, rate bonuses"
+          - term: "ProductBundle"
+            definition: "Package of products with combined pricing offering discount versus individual pricing."
+            examples:
+              - "Family Banking Package: Checking + Savings + Card at 15% discount"
+          - term: "PromotionalPricing"
+            definition: "Time-limited pricing offer with specific eligibility criteria and expiration."
+            examples:
+              - "New account: 12 months waived maintenance + $300 bonus with direct deposit"
+      team_ownership: "Pricing Team"
+      aggregates:
+        - "agg_pricing_tier"
+        - "agg_product_bundle"
+        - "agg_promotion"
+      domain_services:
+        - "svc_dom_tier_evaluator"
+        - "svc_dom_bundle_calculator"
+
+    # --------------------------------------------------------------------------
+    # Reporting Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_account_statements"
+      name: "Account Statements Context"
+      domain_ref: "dom_reporting"
+      description: "Generates account statements in various formats including ISO 20022 camt.053 and PDF."
+      ubiquitous_language:
+        glossary:
+          - term: "AccountStatement"
+            definition: "Periodic report of account activity and balances for customer communication."
+            examples:
+              - "Monthly checking statement with transactions and ending balance"
+          - term: "StatementFormat"
+            definition: "Output format for statement: PDF for customers, camt.053 for corporate treasury systems."
+            examples:
+              - "camt.053 XML format for automated ingestion by TMS"
+      team_ownership: "Reporting Team"
+      aggregates:
+        - "agg_statement"
+      domain_services:
+        - "svc_dom_statement_generator"
+
+    - id: "bc_regulatory_reporting"
+      name: "Regulatory Reporting Context"
+      domain_ref: "dom_reporting"
+      description: "Generates regulatory reports and filings required by banking and securities regulators."
+      ubiquitous_language:
+        glossary:
+          - term: "RegulatoryReport"
+            definition: "Mandated filing to regulatory authority with prescribed format and deadline."
+            examples:
+              - "SEC Form 13F: Quarterly holdings report for $100M+ managers"
+              - "HMDA: Home Mortgage Disclosure Act data"
+          - term: "CallReport"
+            definition: "Quarterly report of bank financial condition filed with FDIC/OCC/Federal Reserve."
+            examples:
+              - "FFIEC 031/041 Call Report due 30 days after quarter end"
+      team_ownership: "Reporting Team"
+      aggregates:
+        - "agg_regulatory_report"
+      domain_services:
+        - "svc_dom_regulatory_report_generator"
+
+    - id: "bc_analytics"
+      name: "Analytics Context"
+      domain_ref: "dom_reporting"
+      description: "Provides business analytics, performance metrics, and operational reporting."
+      ubiquitous_language:
+        glossary:
+          - term: "PerformanceDashboard"
+            definition: "Real-time view of key performance indicators across products and portfolios."
+            examples:
+              - "Deposit growth, loan delinquency rates, fee revenue"
+          - term: "OperationalMetric"
+            definition: "Measure of operational efficiency and service quality."
+            examples:
+              - "Straight-through processing rate, average reconciliation time"
+      team_ownership: "Analytics Team"
+      aggregates:
+        - "agg_analytics_report"
+
+    # --------------------------------------------------------------------------
+    # Customer Management Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_customer_onboarding"
+      name: "Customer Onboarding Context"
+      domain_ref: "dom_customer_management"
+      description: "Handles customer registration, identity verification, and account opening workflows."
+      team_ownership: "Customer Services Team"
+      aggregates:
+        - "agg_customer"
+        - "agg_onboarding_application"
+
+    - id: "bc_kyc_compliance"
+      name: "KYC Compliance Context"
+      domain_ref: "dom_customer_management"
+      description: "Manages Know Your Customer requirements, AML screening, and ongoing monitoring."
+      team_ownership: "Compliance Team"
+      aggregates:
+        - "agg_kyc_record"
+
+    # --------------------------------------------------------------------------
+    # Payment Processing Contexts
+    # --------------------------------------------------------------------------
+
+    - id: "bc_payment_initiation"
+      name: "Payment Initiation Context"
+      domain_ref: "dom_payment_processing"
+      description: "Handles creation and validation of payment instructions across channels."
+      team_ownership: "Payments Team"
+      aggregates:
+        - "agg_payment_instruction"
+
+    - id: "bc_payment_execution"
+      name: "Payment Execution Context"
+      domain_ref: "dom_payment_processing"
+      description: "Processes payments through appropriate networks (ACH, wire, card) and manages settlement."
+      team_ownership: "Payments Team"
+      aggregates:
+        - "agg_payment_execution"
+
+  # ============================================================================
+  # CONTEXT MAPPINGS
+  # ============================================================================
+
+  context_mappings:
+    # --------------------------------------------------------------------------
+    # Product Configuration to Account Servicing
+    # --------------------------------------------------------------------------
+
+    - id: "cm_product_to_account"
+      name: "Product Catalog to Account Management"
+      upstream_context: "bc_product_catalog"
+      downstream_context: "bc_account_management"
+      relationship_type: "conformist"
+      integration_pattern: "Account Management conforms to ProductType definitions. Accounts are instantiated based on ProductType templates and reference specific ProductVersion."
+      notes: "Knowledge-level (ProductType) governs operational-level (Account) behavior"
+
+    - id: "cm_posting_rules_to_transaction"
+      name: "Posting Rules to Transaction Processing"
+      upstream_context: "bc_posting_rules"
+      downstream_context: "bc_transaction_processing"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Transaction Processing consumes PostingRule configurations to generate balanced entries from business events"
+      notes: "Posting rules define how transactions create entries"
+
+    - id: "cm_fee_config_to_assessment"
+      name: "Fee Configuration to Fee Assessment"
+      upstream_context: "bc_fee_configuration"
+      downstream_context: "bc_fee_assessment"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Fee Assessment reads FeeSchedule definitions to calculate appropriate fees"
+      notes: "Knowledge-level fee rules drive operational-level fee calculations"
+
+    - id: "cm_interest_config_to_processing"
+      name: "Interest Configuration to Interest Processing"
+      upstream_context: "bc_interest_configuration"
+      downstream_context: "bc_interest_processing"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Interest Processing reads InterestConfig to calculate accrual and capitalization amounts"
+      notes: "Day count conventions, accrual methods, and tiered rates defined at knowledge level"
+
+    # --------------------------------------------------------------------------
+    # Within Account Servicing
+    # --------------------------------------------------------------------------
+
+    - id: "cm_account_to_balance"
+      name: "Account Management to Balance Management"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_balance_management"
+      relationship_type: "shared_kernel"
+      integration_pattern: "Shared Position and Balance concepts with tight coupling around core balance calculations"
+      notes: "Balance calculations require deep knowledge of position structure"
+
+    - id: "cm_transaction_to_balance"
+      name: "Transaction Processing to Balance Management"
+      upstream_context: "bc_transaction_processing"
+      downstream_context: "bc_balance_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Balance Management subscribes to EntryPosted events to update balance projections"
+      notes: "Entries drive balance changes"
+
+    # --------------------------------------------------------------------------
+    # Account Servicing to Deposit Products
+    # --------------------------------------------------------------------------
+
+    - id: "cm_account_to_demand_deposits"
+      name: "Account Management to Demand Deposits"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_demand_deposits"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Demand Deposits extends Account aggregate with deposit-specific behavior (overdraft, holds)"
+      notes: "Demand deposit accounts are specialized accounts"
+
+    - id: "cm_account_to_term_deposits"
+      name: "Account Management to Term Deposits"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_term_deposits"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Term Deposits extends Account aggregate with maturity and rollover handling"
+      notes: "Term deposit accounts are specialized accounts with maturity lifecycle"
+
+    - id: "cm_transaction_to_interest"
+      name: "Transaction Processing to Interest Processing"
+      upstream_context: "bc_transaction_processing"
+      downstream_context: "bc_interest_processing"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Interest Processing creates entries through Transaction Processing for accrual and capitalization"
+      notes: "Interest entries follow standard transaction patterns"
+
+    # --------------------------------------------------------------------------
+    # Account Servicing to Credit Products
+    # --------------------------------------------------------------------------
+
+    - id: "cm_account_to_loans"
+      name: "Account Management to Loan Management"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_loan_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Loan Management extends Account aggregate with credit-specific positions (principal outstanding, interest receivable)"
+      notes: "Loan accounts are specialized accounts with amortization schedules"
+
+    - id: "cm_account_to_credit_cards"
+      name: "Account Management to Credit Card Management"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_credit_card_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Credit Card Management extends Account aggregate with revolving credit positions and billing cycles"
+      notes: "Credit card accounts have multiple balance types with different APRs"
+
+    - id: "cm_loans_to_delinquency"
+      name: "Loan Management to Delinquency Management"
+      upstream_context: "bc_loan_management"
+      downstream_context: "bc_delinquency_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Delinquency Management monitors loan accounts for past due status and manages collection workflows"
+      notes: "Delinquency tracking applies to all credit products"
+
+    - id: "cm_credit_cards_to_delinquency"
+      name: "Credit Card Management to Delinquency Management"
+      upstream_context: "bc_credit_card_management"
+      downstream_context: "bc_delinquency_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Delinquency Management monitors credit card accounts for minimum payment failures"
+      notes: "Credit card delinquency follows billing cycle payment due dates"
+
+    # --------------------------------------------------------------------------
+    # Account Servicing to Liquidity Management
+    # --------------------------------------------------------------------------
+
+    - id: "cm_account_to_sweep"
+      name: "Account Management to Sweep Management"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_sweep_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Sweep Management queries account balances and initiates transfers through Account Management"
+      notes: "Sweeps read balances to determine transfer amounts"
+
+    - id: "cm_account_to_pooling"
+      name: "Account Management to Cash Pooling"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_cash_pooling"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Cash Pooling aggregates balances from Account Management for interest calculations"
+      notes: "Pooling reads balances for aggregation calculations"
+
+    - id: "cm_account_to_virtual"
+      name: "Account Management to Virtual Accounts"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_virtual_accounts"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Virtual Accounts reference underlying physical accounts for settlement"
+      notes: "Virtual accounts are sub-divisions of physical accounts"
+
+    - id: "cm_sweep_to_intercompany"
+      name: "Sweep Management to Intercompany Loans"
+      upstream_context: "bc_sweep_management"
+      downstream_context: "bc_intercompany_loans"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Sweep movements between entities create intercompany loan positions"
+      notes: "Cross-entity sweeps require transfer pricing compliance"
+
+    # --------------------------------------------------------------------------
+    # Account Servicing to Investment Portfolio
+    # --------------------------------------------------------------------------
+
+    - id: "cm_account_to_portfolio"
+      name: "Account Management to Portfolio Management"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_portfolio_management"
+      relationship_type: "anticorruption_layer"
+      integration_pattern: "Portfolio Management uses ACL to translate between banking account concepts and investment portfolio model"
+      notes: "Investment positions differ fundamentally from banking positions - require translation layer"
+
+    - id: "cm_transaction_to_position"
+      name: "Transaction Processing to Position Keeping"
+      upstream_context: "bc_transaction_processing"
+      downstream_context: "bc_position_keeping"
+      relationship_type: "anticorruption_layer"
+      integration_pattern: "Position Keeping uses ACL to translate trade transactions into position changes with lot accounting"
+      notes: "Investment transactions create tax lots rather than simple entries"
+
+    # --------------------------------------------------------------------------
+    # Investment Portfolio Internal
+    # --------------------------------------------------------------------------
+
+    - id: "cm_position_to_valuation"
+      name: "Position Keeping to Valuation Services"
+      upstream_context: "bc_position_keeping"
+      downstream_context: "bc_valuation_services"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Valuation Services reads positions to calculate market values and NAV"
+      notes: "Valuation requires current position quantities"
+
+    - id: "cm_corporate_actions_to_position"
+      name: "Corporate Actions to Position Keeping"
+      upstream_context: "bc_corporate_actions"
+      downstream_context: "bc_position_keeping"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Corporate Actions processor adjusts positions and cost bases based on corporate events"
+      notes: "Corporate actions modify position quantities and lot cost bases"
+
+    - id: "cm_valuation_to_performance"
+      name: "Valuation Services to Performance Measurement"
+      upstream_context: "bc_valuation_services"
+      downstream_context: "bc_performance_measurement"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Performance Measurement uses valuation snapshots to calculate returns"
+      notes: "Performance calculation requires time-series of valuations"
+
+    # --------------------------------------------------------------------------
+    # Fees and Billing
+    # --------------------------------------------------------------------------
+
+    - id: "cm_fee_assessment_to_billing"
+      name: "Fee Assessment to Billing Cycles"
+      upstream_context: "bc_fee_assessment"
+      downstream_context: "bc_billing_cycles"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Billing Cycles aggregates assessed fees for invoice generation"
+      notes: "Fee events flow into billing pipeline"
+
+    - id: "cm_billing_to_invoice"
+      name: "Billing Cycles to Invoice Management"
+      upstream_context: "bc_billing_cycles"
+      downstream_context: "bc_invoice_management"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Invoice Management generates consolidated invoices at cycle end"
+      notes: "Billing cycles drive invoice generation timing"
+
+    - id: "cm_relationship_pricing_to_fee"
+      name: "Relationship Pricing to Fee Assessment"
+      upstream_context: "bc_relationship_pricing"
+      downstream_context: "bc_fee_assessment"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Fee Assessment queries relationship tier for applicable waivers and discounts"
+      notes: "Tier benefits affect fee calculation"
+
+    - id: "cm_fee_assessment_to_transaction"
+      name: "Fee Assessment to Transaction Processing"
+      upstream_context: "bc_fee_assessment"
+      downstream_context: "bc_transaction_processing"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Fee Assessment creates transactions to post fee charges to accounts"
+      notes: "Fee charges create accounting entries"
+
+    # --------------------------------------------------------------------------
+    # Reporting
+    # --------------------------------------------------------------------------
+
+    - id: "cm_transaction_to_statement"
+      name: "Transaction Processing to Account Statements"
+      upstream_context: "bc_transaction_processing"
+      downstream_context: "bc_account_statements"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Account Statements subscribes to transaction events to build statement content"
+      notes: "Statements built from transaction history"
+
+    - id: "cm_portfolio_to_regulatory"
+      name: "Portfolio Management to Regulatory Reporting"
+      upstream_context: "bc_portfolio_management"
+      downstream_context: "bc_regulatory_reporting"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Regulatory Reporting queries portfolio holdings for SEC Form 13F and other filings"
+      notes: "Investment reporting requirements differ from banking"
+
+    - id: "cm_account_to_regulatory"
+      name: "Account Management to Regulatory Reporting"
+      upstream_context: "bc_account_management"
+      downstream_context: "bc_regulatory_reporting"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Regulatory Reporting queries account data for call reports and other filings"
+      notes: "Banking regulatory reports require account-level data"
+
+    # --------------------------------------------------------------------------
+    # Payments
+    # --------------------------------------------------------------------------
+
+    - id: "cm_payment_initiation_to_execution"
+      name: "Payment Initiation to Payment Execution"
+      upstream_context: "bc_payment_initiation"
+      downstream_context: "bc_payment_execution"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Payment Execution processes validated payment instructions from Payment Initiation"
+      notes: "Standard payment processing flow"
+
+    - id: "cm_payment_execution_to_transaction"
+      name: "Payment Execution to Transaction Processing"
+      upstream_context: "bc_payment_execution"
+      downstream_context: "bc_transaction_processing"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Settled payments create transactions to update account balances"
+      notes: "Payment settlement creates accounting entries"
+
+    - id: "cm_sweep_to_payment"
+      name: "Sweep Management to Payment Execution"
+      upstream_context: "bc_sweep_management"
+      downstream_context: "bc_payment_execution"
+      relationship_type: "customer_supplier"
+      integration_pattern: "Sweep transfers are executed through Payment Execution for inter-bank movements"
+      notes: "Cross-bank sweeps use payment infrastructure"

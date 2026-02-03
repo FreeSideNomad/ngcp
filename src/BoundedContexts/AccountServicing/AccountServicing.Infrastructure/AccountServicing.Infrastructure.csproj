@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Marten" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AccountServicing.Domain\AccountServicing.Domain.csproj" />
+    <ProjectReference Include="..\AccountServicing.Application\AccountServicing.Application.csproj" />
+    <ProjectReference Include="..\..\..\Shared\NGCP.SharedInfrastructure\NGCP.SharedInfrastructure.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AccountServicing.Domain\AccountServicing.Domain.csproj" />
+    <ProjectReference Include="..\AccountServicing.Application\AccountServicing.Application.csproj" />
+    <ProjectReference Include="..\AccountServicing.Infrastructure\AccountServicing.Infrastructure.csproj" />
+    <ProjectReference Include="..\AccountServicing.Contracts\AccountServicing.Contracts.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <PackageReference Include="Aspire.Npgsql" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NGCP.Api\NGCP.Api.csproj" />
+    <ProjectReference Include="..\NGCP.Worker\NGCP.Worker.csproj" />
+    <ProjectReference Include="..\NGCP.Web\NGCP.Web.csproj" />
+    <ProjectReference Include="..\..\Shared\NGCP.ServiceDefaults\NGCP.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>

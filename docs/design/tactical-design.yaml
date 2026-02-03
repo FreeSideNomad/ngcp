@@ -1,0 +1,3200 @@
+# Tactical DDD Design for Core Banking Platform
+# Generated from research documents analysis
+# Version: 1.1.0
+
+metadata:
+  name: "Core Banking Platform - Tactical Design"
+  version: "1.1.0"
+  description: "Tactical DDD design artifacts including aggregates, entities, value objects, domain services, commands, and events"
+  created_date: "2026-02-01"
+  updated_date: "2026-02-03"
+  changelog:
+    - version: "1.1.0"
+      date: "2026-02-03"
+      changes:
+        - "Simplified vo_money to remove currency (currency is at Account level)"
+        - "Added vo_currency_amount for FX and reporting contexts"
+        - "Added vo_exchange_rate for FX operations"
+        - "Added multicurrency design pattern documentation"
+  based_on:
+    - "01-analysis-patterns.md"
+    - "02-reference-implementations.md"
+    - "05-deposit-products.md"
+    - "06-credit-products.md"
+    - "07-liquidity-management.md"
+
+# =============================================================================
+# VALUE OBJECTS
+# =============================================================================
+
+# DESIGN PATTERN: Multicurrency Handling
+# --------------------------------------
+# Currency is stored at the ACCOUNT level only, not on individual Money values.
+# All positions (balances) and transactions within an account are always in
+# the account's currency. You never mix transactions of different currencies
+# in the same account.
+#
+# FX Conversion Patterns:
+# 1. REPORTING: Use daily exchange rate for consolidation/reporting views
+#    - Bank calculates P&L using end-of-day rates
+#    - Applied at read time, not stored
+# 2. CLIENT FX: Spot FX contract with client-specific spread
+#    - Separate FX transaction creates entries in TWO accounts (one per currency)
+#    - Each account maintains single-currency integrity
+#
+# Benefits:
+# - Simpler arithmetic (no currency mismatch checks on every operation)
+# - Correct audit trail (each account's ledger is single-currency)
+# - Clear FX exposure tracking (FX gain/loss calculated at conversion time)
+# - Performance (fewer fields to store/transfer)
+
+value_objects:
+  # ---------------------------------------------------------------------------
+  # Core Financial Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_money"
+    name: "Money"
+    description: "Represents a monetary amount (currency is implicit from parent Account)"
+    design_notes:
+      - "Currency is NOT stored on Money - it is defined at Account level"
+      - "All Money values within an account share the account's currency"
+      - "Operations do not need currency validation since same-account guarantee"
+    attributes:
+      - name: "amount"
+        type: "Decimal"
+        precision: 19
+        scale: 4
+        required: true
+    validation_rules:
+      - "amount must have <= 4 decimal places"
+    immutability: true
+    operations:
+      - "add(Money): Money"
+      - "subtract(Money): Money"
+      - "multiply(Decimal): Money"
+      - "divide(Decimal): Money"
+      - "negate(): Money"
+      - "abs(): Money"
+      - "isPositive(): Boolean"
+      - "isNegative(): Boolean"
+      - "isZero(): Boolean"
+      - "compareTo(Money): Integer"
+
+  - id: "vo_currency_amount"
+    name: "CurrencyAmount"
+    description: "Money with explicit currency - used only for FX operations and cross-currency reporting"
+    design_notes:
+      - "Use ONLY for FX transactions or multi-currency aggregation/reporting"
+      - "NOT for normal account positions or transactions"
+    attributes:
+      - name: "amount"
+        type: "Decimal"
+        precision: 19
+        scale: 4
+        required: true
+      - name: "currency"
+        type: "CurrencyCode"
+        required: true
+    validation_rules:
+      - "amount must have <= 4 decimal places"
+      - "currency must be valid ISO 4217 code"
+    immutability: true
+    operations:
+      - "toMoney(): Money"
+      - "convert(targetCurrency: CurrencyCode, rate: ExchangeRate): CurrencyAmount"
+
+  - id: "vo_exchange_rate"
+    name: "ExchangeRate"
+    description: "Represents an FX rate between two currencies"
+    design_notes:
+      - "Used for reporting conversions (daily rates) or client FX (spot rates)"
+      - "Spread applied for client-facing FX transactions"
+    attributes:
+      - name: "from_currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "to_currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "rate"
+        type: "Decimal"
+        precision: 19
+        scale: 10
+        required: true
+        description: "How many units of to_currency per 1 unit of from_currency"
+      - name: "rate_date"
+        type: "Date"
+        required: true
+      - name: "rate_type"
+        type: "RateType"
+        enum: ["DAILY_CLOSE", "SPOT", "FORWARD"]
+        required: true
+      - name: "spread_bps"
+        type: "Integer"
+        required: false
+        description: "Client-specific spread in basis points (for client FX)"
+    validation_rules:
+      - "rate must be positive"
+      - "from_currency != to_currency"
+    immutability: true
+    operations:
+      - "convert(amount: CurrencyAmount): CurrencyAmount"
+      - "inverse(): ExchangeRate"
+      - "applySpread(spreadBps: Integer): ExchangeRate"
+
+  - id: "vo_quantity"
+    name: "Quantity"
+    description: "Represents a measurable amount with unit"
+    attributes:
+      - name: "amount"
+        type: "Decimal"
+        required: true
+      - name: "unit"
+        type: "String"
+        required: true
+    validation_rules:
+      - "unit must be non-empty"
+      - "amount and unit must be compatible for operations"
+    immutability: true
+
+  - id: "vo_account_number"
+    name: "AccountNumber"
+    description: "Unique identifier for an account"
+    attributes:
+      - name: "value"
+        type: "String"
+        required: true
+      - name: "format"
+        type: "AccountNumberFormat"
+        required: false
+    validation_rules:
+      - "format matches institution pattern"
+      - "check digit valid if applicable"
+      - "length within acceptable range"
+    immutability: true
+
+  - id: "vo_virtual_account_number"
+    name: "VirtualAccountNumber"
+    description: "Identifier for a virtual account within a physical account"
+    attributes:
+      - name: "value"
+        type: "String"
+        required: true
+      - name: "physical_account_prefix"
+        type: "String"
+        required: true
+      - name: "suffix"
+        type: "String"
+        required: true
+    validation_rules:
+      - "must be derivable from physical account number"
+      - "suffix must be unique within structure"
+    immutability: true
+
+  # ---------------------------------------------------------------------------
+  # Interest and Rate Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_interest_rate"
+    name: "InterestRate"
+    description: "Represents an interest rate with its characteristics"
+    attributes:
+      - name: "value"
+        type: "Decimal"
+        required: true
+      - name: "rate_type"
+        type: "RateType"
+        enum: ["FIXED", "VARIABLE", "TIERED", "HYBRID"]
+        required: true
+      - name: "base_rate_index"
+        type: "String"
+        required: false
+        description: "e.g., SOFR, EURIBOR, PRIME"
+      - name: "spread_bps"
+        type: "Integer"
+        required: false
+      - name: "effective_date"
+        type: "Date"
+        required: true
+    validation_rules:
+      - "value must be between -1.0 and 1.0 (expressed as decimal)"
+      - "variable rate must have base_rate_index"
+    immutability: true
+
+  - id: "vo_rate_tier"
+    name: "RateTier"
+    description: "A tier in a tiered rate structure"
+    attributes:
+      - name: "from_amount"
+        type: "Decimal"
+        required: true
+      - name: "to_amount"
+        type: "Decimal"
+        required: false
+        description: "null indicates no upper limit"
+      - name: "rate"
+        type: "Decimal"
+        required: true
+    validation_rules:
+      - "from_amount must be >= 0"
+      - "to_amount must be > from_amount if specified"
+      - "tiers must be contiguous in collection"
+    immutability: true
+
+  - id: "vo_day_count_convention"
+    name: "DayCountConvention"
+    description: "Day count convention for interest calculations"
+    attributes:
+      - name: "convention"
+        type: "DayCountType"
+        enum: ["ACTUAL_365", "ACTUAL_360", "ACTUAL_ACTUAL", "THIRTY_360", "THIRTY_360_US", "THIRTY_360_EUROPEAN"]
+        required: true
+    validation_rules:
+      - "convention must be valid enum value"
+    immutability: true
+    operations:
+      - "calculateDayFraction(startDate: Date, endDate: Date): Decimal"
+      - "getDaysInYear(year: Integer): Integer"
+
+  # ---------------------------------------------------------------------------
+  # Time and Schedule Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_date_range"
+    name: "DateRange"
+    description: "Represents a period between two dates"
+    attributes:
+      - name: "start_date"
+        type: "Date"
+        required: true
+      - name: "end_date"
+        type: "Date"
+        required: true
+    validation_rules:
+      - "start_date must be <= end_date"
+    immutability: true
+    operations:
+      - "contains(date: Date): Boolean"
+      - "overlaps(other: DateRange): Boolean"
+      - "getDays(): Integer"
+
+  - id: "vo_schedule_frequency"
+    name: "ScheduleFrequency"
+    description: "Frequency configuration for scheduled events"
+    attributes:
+      - name: "frequency_type"
+        type: "FrequencyType"
+        enum: ["DAILY", "WEEKLY", "BI_WEEKLY", "MONTHLY", "QUARTERLY", "SEMI_ANNUALLY", "ANNUALLY", "AT_MATURITY"]
+        required: true
+      - name: "interval"
+        type: "Integer"
+        required: false
+        default: 1
+      - name: "day_of_month"
+        type: "Integer"
+        required: false
+      - name: "day_of_week"
+        type: "DayOfWeek"
+        required: false
+    validation_rules:
+      - "day_of_month must be 1-31 if specified"
+      - "interval must be positive"
+    immutability: true
+
+  - id: "vo_business_day_adjustment"
+    name: "BusinessDayAdjustment"
+    description: "Rules for adjusting dates that fall on non-business days"
+    attributes:
+      - name: "adjustment_type"
+        type: "AdjustmentType"
+        enum: ["NO_ADJUSTMENT", "NEXT_BUSINESS_DAY", "PREVIOUS_BUSINESS_DAY", "MODIFIED_FOLLOWING", "MODIFIED_PRECEDING"]
+        required: true
+      - name: "calendar_id"
+        type: "String"
+        required: false
+    immutability: true
+
+  # ---------------------------------------------------------------------------
+  # Transaction and Entry Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_entry"
+    name: "Entry"
+    description: "An immutable record of a change to an account position"
+    attributes:
+      - name: "entry_id"
+        type: "UUID"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "position_type"
+        type: "PositionType"
+        required: true
+      - name: "when_charged"
+        type: "DateTime"
+        required: true
+        description: "When the event occurred"
+      - name: "when_booked"
+        type: "DateTime"
+        required: true
+        description: "When recorded in the system"
+      - name: "value_date"
+        type: "Date"
+        required: true
+      - name: "narrative"
+        type: "String"
+        required: false
+    validation_rules:
+      - "entry is immutable once created"
+      - "when_booked >= when_charged"
+    immutability: true
+
+  - id: "vo_position_rule"
+    name: "PositionRule"
+    description: "Defines how a transaction affects a position"
+    attributes:
+      - name: "position_type_name"
+        type: "String"
+        required: true
+      - name: "operation"
+        type: "TransactionOperation"
+        enum: ["CREDIT", "DEBIT", "SET"]
+        required: true
+    immutability: true
+
+  - id: "vo_payment_allocation"
+    name: "PaymentAllocation"
+    description: "How a payment is allocated across positions"
+    attributes:
+      - name: "position_type"
+        type: "PositionType"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "priority"
+        type: "Integer"
+        required: true
+    validation_rules:
+      - "amount must be positive"
+      - "priority must be positive"
+    immutability: true
+
+  # ---------------------------------------------------------------------------
+  # Balance and Threshold Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_balance"
+    name: "Balance"
+    description: "A point-in-time balance for a position"
+    attributes:
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "as_of_date"
+        type: "DateTime"
+        required: true
+      - name: "balance_type"
+        type: "BalanceType"
+        enum: ["CURRENT", "AVAILABLE", "COLLECTED", "LEDGER"]
+        required: true
+    immutability: true
+
+  - id: "vo_threshold"
+    name: "Threshold"
+    description: "A balance threshold for triggering actions"
+    attributes:
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "threshold_type"
+        type: "ThresholdType"
+        enum: ["UPPER", "LOWER", "TARGET"]
+        required: true
+      - name: "tolerance"
+        type: "Money"
+        required: false
+    validation_rules:
+      - "amount must be non-negative"
+    immutability: true
+
+  # ---------------------------------------------------------------------------
+  # Fee Value Objects
+  # ---------------------------------------------------------------------------
+  - id: "vo_fee_amount"
+    name: "FeeAmount"
+    description: "Calculated fee amount with breakdown"
+    attributes:
+      - name: "total_amount"
+        type: "Money"
+        required: true
+      - name: "calculation_method"
+        type: "FeeCalculationMethod"
+        enum: ["FLAT", "PERCENTAGE", "TIERED", "GREATER_OF"]
+        required: true
+      - name: "base_amount"
+        type: "Money"
+        required: false
+      - name: "percentage_applied"
+        type: "Decimal"
+        required: false
+    immutability: true
+
+  - id: "vo_amortization_schedule_entry"
+    name: "AmortizationScheduleEntry"
+    description: "Single entry in an amortization schedule"
+    attributes:
+      - name: "installment_number"
+        type: "Integer"
+        required: true
+      - name: "due_date"
+        type: "Date"
+        required: true
+      - name: "principal_due"
+        type: "Money"
+        required: true
+      - name: "interest_due"
+        type: "Money"
+        required: true
+      - name: "fees_due"
+        type: "Money"
+        required: false
+      - name: "escrow_due"
+        type: "Money"
+        required: false
+      - name: "total_due"
+        type: "Money"
+        required: true
+      - name: "opening_balance"
+        type: "Money"
+        required: true
+      - name: "closing_balance"
+        type: "Money"
+        required: true
+    immutability: true
+
+# =============================================================================
+# ENTITIES
+# =============================================================================
+
+entities:
+  # ---------------------------------------------------------------------------
+  # Account Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_account"
+    name: "Account"
+    description: "Core account entity representing a financial account"
+    is_aggregate_root: true
+    attributes:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "account_number"
+        type: "AccountNumber"
+        required: true
+        unique: true
+      - name: "product_type_ref"
+        type: "UUID"
+        required: true
+        description: "Reference to ProductType"
+      - name: "customer_ref"
+        type: "UUID"
+        required: true
+      - name: "currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "status"
+        type: "AccountStatus"
+        enum: ["PENDING_APPROVAL", "APPROVED", "ACTIVE", "DORMANT", "BLOCKED", "MATURED", "CLOSED"]
+        required: true
+      - name: "opened_date"
+        type: "Date"
+        required: true
+      - name: "activated_date"
+        type: "Date"
+        required: false
+      - name: "closed_date"
+        type: "Date"
+        required: false
+      - name: "maturity_date"
+        type: "Date"
+        required: false
+      - name: "last_activity_date"
+        type: "Date"
+        required: false
+      - name: "interest_rate"
+        type: "InterestRate"
+        required: false
+      - name: "credit_limit"
+        type: "Money"
+        required: false
+        description: "For revolving credit accounts"
+    business_methods:
+      - name: "activate"
+        parameters: []
+        returns: "void"
+        description: "Activates the account"
+      - name: "block"
+        parameters:
+          - name: "reason"
+            type: "BlockReason"
+        returns: "void"
+      - name: "unblock"
+        parameters: []
+        returns: "void"
+      - name: "close"
+        parameters:
+          - name: "closureReason"
+            type: "ClosureReason"
+        returns: "void"
+      - name: "getBalance"
+        parameters:
+          - name: "positionType"
+            type: "PositionType"
+          - name: "asOfDate"
+            type: "DateTime"
+        returns: "Money"
+      - name: "getAvailableBalance"
+        parameters: []
+        returns: "Money"
+      - name: "postEntry"
+        parameters:
+          - name: "entry"
+            type: "Entry"
+        returns: "void"
+
+  - id: "ent_position"
+    name: "Position"
+    description: "A specific balance bucket within an account"
+    is_aggregate_root: false
+    attributes:
+      - name: "position_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "position_type"
+        type: "PositionType"
+        required: true
+      - name: "balance"
+        type: "Money"
+        required: true
+      - name: "as_of_date"
+        type: "DateTime"
+        required: true
+      - name: "is_memo"
+        type: "Boolean"
+        required: true
+        default: false
+        description: "Memo positions not included in available balance"
+    business_methods:
+      - name: "applyOperation"
+        parameters:
+          - name: "operation"
+            type: "TransactionOperation"
+          - name: "amount"
+            type: "Money"
+        returns: "void"
+      - name: "getBalanceAsOf"
+        parameters:
+          - name: "date"
+            type: "DateTime"
+        returns: "Money"
+
+  - id: "ent_hold"
+    name: "Hold"
+    description: "A hold on account funds"
+    is_aggregate_root: false
+    attributes:
+      - name: "hold_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "hold_type"
+        type: "HoldType"
+        enum: ["ADMINISTRATIVE", "LEGAL", "PENDING_DEBIT", "PENDING_CREDIT", "AUTHORIZATION"]
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "placed_date"
+        type: "DateTime"
+        required: true
+      - name: "expiration_date"
+        type: "DateTime"
+        required: false
+      - name: "released_date"
+        type: "DateTime"
+        required: false
+      - name: "reason"
+        type: "String"
+        required: false
+      - name: "status"
+        type: "HoldStatus"
+        enum: ["ACTIVE", "RELEASED", "EXPIRED"]
+        required: true
+    business_methods:
+      - name: "release"
+        parameters: []
+        returns: "void"
+
+  # ---------------------------------------------------------------------------
+  # Product Type Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_product_type"
+    name: "ProductType"
+    description: "Defines the configuration and rules for a type of financial product"
+    is_aggregate_root: true
+    attributes:
+      - name: "product_type_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "code"
+        type: "String"
+        required: true
+        unique: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "category"
+        type: "ProductCategory"
+        enum: ["DEPOSIT", "CREDIT", "LIQUIDITY"]
+        required: true
+      - name: "sub_category"
+        type: "ProductSubCategory"
+        required: true
+      - name: "version"
+        type: "SemanticVersion"
+        required: true
+      - name: "effective_date"
+        type: "Date"
+        required: true
+      - name: "end_date"
+        type: "Date"
+        required: false
+      - name: "status"
+        type: "ProductStatus"
+        enum: ["DRAFT", "ACTIVE", "SUSPENDED", "RETIRED"]
+        required: true
+      - name: "currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "min_amount"
+        type: "Money"
+        required: false
+      - name: "max_amount"
+        type: "Money"
+        required: false
+    business_methods:
+      - name: "publish"
+        parameters: []
+        returns: "void"
+      - name: "retire"
+        parameters: []
+        returns: "void"
+      - name: "createNewVersion"
+        parameters: []
+        returns: "ProductType"
+
+  - id: "ent_position_type_definition"
+    name: "PositionTypeDefinition"
+    description: "Defines a position type within a product"
+    is_aggregate_root: false
+    attributes:
+      - name: "position_type_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "product_type_id"
+        type: "UUID"
+        required: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "label"
+        type: "String"
+        required: true
+      - name: "balance_direction"
+        type: "BalanceDirection"
+        enum: ["CREDIT", "DEBIT"]
+        required: true
+      - name: "is_primary"
+        type: "Boolean"
+        required: true
+        default: false
+      - name: "is_memo"
+        type: "Boolean"
+        required: true
+        default: false
+      - name: "affects_available"
+        type: "Boolean"
+        required: true
+        default: true
+
+  - id: "ent_interest_tier"
+    name: "InterestTier"
+    description: "Interest rate tier within a product"
+    is_aggregate_root: false
+    attributes:
+      - name: "tier_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "product_type_id"
+        type: "UUID"
+        required: true
+      - name: "tier_number"
+        type: "Integer"
+        required: true
+      - name: "min_balance"
+        type: "Money"
+        required: true
+      - name: "max_balance"
+        type: "Money"
+        required: false
+      - name: "rate"
+        type: "InterestRate"
+        required: true
+      - name: "effective_date"
+        type: "Date"
+        required: true
+
+  - id: "ent_fee_definition"
+    name: "FeeDefinition"
+    description: "Defines a fee type within a product"
+    is_aggregate_root: false
+    attributes:
+      - name: "fee_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "product_type_id"
+        type: "UUID"
+        required: true
+      - name: "fee_type"
+        type: "FeeType"
+        enum: ["MONTHLY_MAINTENANCE", "LATE_PAYMENT", "OVERDRAFT", "NSF", "ORIGINATION", "PREPAYMENT", "ANNUAL", "TRANSACTION"]
+        required: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "calculation_method"
+        type: "FeeCalculationMethod"
+        required: true
+      - name: "flat_amount"
+        type: "Money"
+        required: false
+      - name: "percentage"
+        type: "Decimal"
+        required: false
+      - name: "minimum"
+        type: "Money"
+        required: false
+      - name: "maximum"
+        type: "Money"
+        required: false
+      - name: "frequency"
+        type: "ScheduleFrequency"
+        required: false
+      - name: "waivable"
+        type: "Boolean"
+        required: true
+        default: true
+
+  # ---------------------------------------------------------------------------
+  # Transaction Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_transaction"
+    name: "Transaction"
+    description: "A financial transaction linking multiple entries"
+    is_aggregate_root: true
+    attributes:
+      - name: "transaction_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "transaction_type"
+        type: "TransactionType"
+        required: true
+      - name: "status"
+        type: "TransactionStatus"
+        enum: ["PENDING", "POSTED", "REVERSED", "FAILED"]
+        required: true
+      - name: "action_date"
+        type: "DateTime"
+        required: true
+        description: "When initiated"
+      - name: "value_date"
+        type: "Date"
+        required: true
+        description: "Effective date for accounting"
+      - name: "posting_date"
+        type: "DateTime"
+        required: false
+      - name: "total_amount"
+        type: "Money"
+        required: true
+      - name: "narrative"
+        type: "String"
+        required: false
+      - name: "external_reference"
+        type: "String"
+        required: false
+      - name: "reversal_of"
+        type: "UUID"
+        required: false
+        description: "Reference to reversed transaction"
+    business_methods:
+      - name: "addEntry"
+        parameters:
+          - name: "entry"
+            type: "Entry"
+        returns: "void"
+      - name: "post"
+        parameters: []
+        returns: "void"
+      - name: "reverse"
+        parameters:
+          - name: "reason"
+            type: "String"
+        returns: "Transaction"
+      - name: "isBalanced"
+        parameters: []
+        returns: "Boolean"
+        description: "Sum of entries must equal zero"
+
+  - id: "ent_scheduled_transaction"
+    name: "ScheduledTransaction"
+    description: "A transaction scheduled for future execution"
+    is_aggregate_root: false
+    attributes:
+      - name: "scheduled_transaction_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "schedule_type_ref"
+        type: "UUID"
+        required: true
+      - name: "transaction_type"
+        type: "TransactionType"
+        required: true
+      - name: "timing"
+        type: "ScheduledTransactionTiming"
+        enum: ["START_OF_DAY", "END_OF_DAY"]
+        required: true
+      - name: "amount_expression"
+        type: "String"
+        required: true
+        description: "Expression to calculate amount"
+      - name: "next_execution_date"
+        type: "Date"
+        required: true
+      - name: "last_execution_date"
+        type: "Date"
+        required: false
+      - name: "status"
+        type: "ScheduleStatus"
+        enum: ["ACTIVE", "SUSPENDED", "COMPLETED"]
+        required: true
+    business_methods:
+      - name: "execute"
+        parameters:
+          - name: "executionDate"
+            type: "Date"
+        returns: "Transaction"
+      - name: "calculateNextDate"
+        parameters: []
+        returns: "Date"
+
+  # ---------------------------------------------------------------------------
+  # Posting Rule Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_posting_rule"
+    name: "PostingRule"
+    description: "Defines automated entry creation based on triggers"
+    is_aggregate_root: true
+    attributes:
+      - name: "posting_rule_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "description"
+        type: "String"
+        required: false
+      - name: "trigger_account_type"
+        type: "String"
+        required: true
+      - name: "trigger_event"
+        type: "TriggerEvent"
+        enum: ["ENTRY_POSTED", "END_OF_DAY", "START_OF_DAY", "SCHEDULE_DUE", "THRESHOLD_CROSSED"]
+        required: true
+      - name: "execution_strategy"
+        type: "ExecutionStrategy"
+        enum: ["EAGER", "ACCOUNT_BASED", "BACKWARD_CHAINED"]
+        required: true
+      - name: "calculation_type"
+        type: "CalculationType"
+        enum: ["PERCENTAGE", "FLAT", "RATE_TABLE", "EXPRESSION"]
+        required: true
+      - name: "calculation_expression"
+        type: "String"
+        required: false
+      - name: "is_reversible"
+        type: "Boolean"
+        required: true
+        default: true
+      - name: "status"
+        type: "RuleStatus"
+        enum: ["DRAFT", "ACTIVE", "SUSPENDED", "RETIRED"]
+        required: true
+    business_methods:
+      - name: "evaluate"
+        parameters:
+          - name: "triggerEntry"
+            type: "Entry"
+          - name: "account"
+            type: "Account"
+        returns: "List<Entry>"
+      - name: "fire"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "List<Transaction>"
+
+  - id: "ent_posting_rule_output"
+    name: "PostingRuleOutput"
+    description: "Defines output entries for a posting rule"
+    is_aggregate_root: false
+    attributes:
+      - name: "output_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "posting_rule_id"
+        type: "UUID"
+        required: true
+      - name: "output_position_type"
+        type: "String"
+        required: true
+      - name: "operation"
+        type: "TransactionOperation"
+        required: true
+      - name: "amount_expression"
+        type: "String"
+        required: true
+
+  # ---------------------------------------------------------------------------
+  # Sweep and Pool Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_sweep_rule"
+    name: "SweepRule"
+    description: "Defines automatic fund movement rules between accounts"
+    is_aggregate_root: true
+    attributes:
+      - name: "sweep_rule_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "sweep_type"
+        type: "SweepType"
+        enum: ["ZERO_BALANCE", "TARGET_BALANCE", "THRESHOLD"]
+        required: true
+      - name: "source_account_ref"
+        type: "UUID"
+        required: true
+      - name: "destination_account_ref"
+        type: "UUID"
+        required: true
+      - name: "direction"
+        type: "SweepDirection"
+        enum: ["CONCENTRATION", "FUNDING", "BIDIRECTIONAL"]
+        required: true
+      - name: "target_balance"
+        type: "Money"
+        required: false
+      - name: "threshold_upper"
+        type: "Money"
+        required: false
+      - name: "threshold_lower"
+        type: "Money"
+        required: false
+      - name: "min_transfer_amount"
+        type: "Money"
+        required: false
+      - name: "max_transfer_amount"
+        type: "Money"
+        required: false
+      - name: "priority"
+        type: "Integer"
+        required: true
+        default: 1
+      - name: "status"
+        type: "SweepStatus"
+        enum: ["ACTIVE", "SUSPENDED", "TERMINATED"]
+        required: true
+    business_methods:
+      - name: "evaluateSweep"
+        parameters:
+          - name: "sourceBalance"
+            type: "Money"
+        returns: "SweepInstruction"
+      - name: "execute"
+        parameters: []
+        returns: "SweepTransaction"
+
+  - id: "ent_sweep_schedule"
+    name: "SweepSchedule"
+    description: "Timing configuration for sweep execution"
+    is_aggregate_root: false
+    attributes:
+      - name: "schedule_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "sweep_rule_id"
+        type: "UUID"
+        required: true
+      - name: "schedule_type"
+        type: "SweepScheduleType"
+        enum: ["END_OF_DAY", "INTRADAY", "REAL_TIME", "ON_DEMAND"]
+        required: true
+      - name: "execution_time"
+        type: "Time"
+        required: false
+      - name: "frequency"
+        type: "String"
+        required: false
+        description: "Cron expression or interval"
+      - name: "timezone"
+        type: "String"
+        required: true
+      - name: "holiday_calendar_ref"
+        type: "String"
+        required: false
+
+  - id: "ent_pool_structure"
+    name: "PoolStructure"
+    description: "Cash pooling structure for liquidity management"
+    is_aggregate_root: true
+    attributes:
+      - name: "pool_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "pool_type"
+        type: "PoolType"
+        enum: ["PHYSICAL", "NOTIONAL", "HYBRID"]
+        required: true
+      - name: "base_currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "header_account_ref"
+        type: "UUID"
+        required: true
+      - name: "interest_calculation_method"
+        type: "InterestCalculationMethod"
+        enum: ["NET_BALANCE", "GROSS_OFFSET", "TIERED"]
+        required: true
+      - name: "advantage_distribution_method"
+        type: "AdvantageDistributionMethod"
+        enum: ["BALANCE_WEIGHTED", "EQUAL", "HEADER_ONLY"]
+        required: true
+      - name: "status"
+        type: "PoolStatus"
+        enum: ["ACTIVE", "SUSPENDED", "TERMINATED"]
+        required: true
+    business_methods:
+      - name: "calculateNetPosition"
+        parameters:
+          - name: "asOfDate"
+            type: "Date"
+        returns: "Money"
+      - name: "calculateAdvantageInterest"
+        parameters:
+          - name: "period"
+            type: "DateRange"
+        returns: "Money"
+      - name: "distributeAdvantage"
+        parameters:
+          - name: "advantageAmount"
+            type: "Money"
+        returns: "List<ParticipantAllocation>"
+
+  - id: "ent_pool_participant"
+    name: "PoolParticipant"
+    description: "Account participating in a liquidity pool"
+    is_aggregate_root: false
+    attributes:
+      - name: "participant_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "pool_id"
+        type: "UUID"
+        required: true
+      - name: "account_ref"
+        type: "UUID"
+        required: true
+      - name: "participation_type"
+        type: "ParticipationType"
+        enum: ["HEADER", "PARTICIPANT"]
+        required: true
+      - name: "sweep_type"
+        type: "SweepType"
+        required: false
+      - name: "target_balance"
+        type: "Money"
+        required: false
+      - name: "include_in_offset"
+        type: "Boolean"
+        required: true
+        default: true
+      - name: "effective_date"
+        type: "Date"
+        required: true
+      - name: "termination_date"
+        type: "Date"
+        required: false
+
+  # ---------------------------------------------------------------------------
+  # Virtual Account Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_virtual_account"
+    name: "VirtualAccount"
+    description: "Logical sub-account within a physical account"
+    is_aggregate_root: true
+    attributes:
+      - name: "virtual_account_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "virtual_account_number"
+        type: "VirtualAccountNumber"
+        required: true
+      - name: "physical_account_ref"
+        type: "UUID"
+        required: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "purpose"
+        type: "VirtualAccountPurpose"
+        enum: ["RECEIVABLES", "DISBURSEMENTS", "TREASURY", "RECONCILIATION", "ESCROW", "CLIENT_MONEY"]
+        required: true
+      - name: "customer_ref"
+        type: "UUID"
+        required: false
+      - name: "is_header"
+        type: "Boolean"
+        required: true
+        default: false
+      - name: "status"
+        type: "VirtualAccountStatus"
+        enum: ["ACTIVE", "SUSPENDED", "CLOSED"]
+        required: true
+    business_methods:
+      - name: "getVirtualBalance"
+        parameters: []
+        returns: "Money"
+      - name: "allocatePayment"
+        parameters:
+          - name: "payment"
+            type: "Payment"
+        returns: "void"
+
+  - id: "ent_virtual_account_structure"
+    name: "VirtualAccountStructure"
+    description: "Container for virtual accounts under a physical account"
+    is_aggregate_root: false
+    attributes:
+      - name: "structure_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "physical_account_ref"
+        type: "UUID"
+        required: true
+      - name: "numbering_scheme"
+        type: "NumberingScheme"
+        enum: ["SEQUENTIAL", "CUSTOMER_BASED", "CUSTOM"]
+        required: true
+      - name: "prefix"
+        type: "String"
+        required: true
+      - name: "suffix_length"
+        type: "Integer"
+        required: true
+
+  # ---------------------------------------------------------------------------
+  # Fee Schedule Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_fee_schedule"
+    name: "FeeSchedule"
+    description: "Schedule of fees applicable to accounts"
+    is_aggregate_root: true
+    attributes:
+      - name: "fee_schedule_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "description"
+        type: "String"
+        required: false
+      - name: "effective_date"
+        type: "Date"
+        required: true
+      - name: "end_date"
+        type: "Date"
+        required: false
+      - name: "status"
+        type: "ScheduleStatus"
+        enum: ["DRAFT", "ACTIVE", "SUSPENDED", "RETIRED"]
+        required: true
+    business_methods:
+      - name: "calculateFee"
+        parameters:
+          - name: "feeType"
+            type: "FeeType"
+          - name: "baseAmount"
+            type: "Money"
+        returns: "FeeAmount"
+      - name: "isApplicable"
+        parameters:
+          - name: "date"
+            type: "Date"
+        returns: "Boolean"
+
+  - id: "ent_fee_schedule_item"
+    name: "FeeScheduleItem"
+    description: "Individual fee item within a schedule"
+    is_aggregate_root: false
+    attributes:
+      - name: "item_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "fee_schedule_id"
+        type: "UUID"
+        required: true
+      - name: "fee_type"
+        type: "FeeType"
+        required: true
+      - name: "calculation_method"
+        type: "FeeCalculationMethod"
+        required: true
+      - name: "flat_amount"
+        type: "Money"
+        required: false
+      - name: "percentage"
+        type: "Decimal"
+        required: false
+      - name: "minimum"
+        type: "Money"
+        required: false
+      - name: "maximum"
+        type: "Money"
+        required: false
+      - name: "waiver_conditions"
+        type: "List<WaiverCondition>"
+        required: false
+
+  # ---------------------------------------------------------------------------
+  # Portfolio Entities
+  # ---------------------------------------------------------------------------
+  - id: "ent_portfolio"
+    name: "Portfolio"
+    description: "Collection of accounts managed together"
+    is_aggregate_root: true
+    attributes:
+      - name: "portfolio_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "portfolio_type"
+        type: "PortfolioType"
+        enum: ["DEPOSIT", "CREDIT", "MIXED", "LIQUIDITY"]
+        required: true
+      - name: "owner_ref"
+        type: "UUID"
+        required: true
+      - name: "base_currency"
+        type: "CurrencyCode"
+        required: true
+      - name: "status"
+        type: "PortfolioStatus"
+        enum: ["ACTIVE", "SUSPENDED", "CLOSED"]
+        required: true
+    business_methods:
+      - name: "getTotalBalance"
+        parameters: []
+        returns: "Money"
+      - name: "getAccountCount"
+        parameters: []
+        returns: "Integer"
+      - name: "addAccount"
+        parameters:
+          - name: "accountRef"
+            type: "UUID"
+        returns: "void"
+      - name: "removeAccount"
+        parameters:
+          - name: "accountRef"
+            type: "UUID"
+        returns: "void"
+
+  - id: "ent_portfolio_membership"
+    name: "PortfolioMembership"
+    description: "Links an account to a portfolio"
+    is_aggregate_root: false
+    attributes:
+      - name: "membership_id"
+        type: "UUID"
+        required: true
+        identity: true
+      - name: "portfolio_id"
+        type: "UUID"
+        required: true
+      - name: "account_ref"
+        type: "UUID"
+        required: true
+      - name: "added_date"
+        type: "Date"
+        required: true
+      - name: "removed_date"
+        type: "Date"
+        required: false
+
+# =============================================================================
+# AGGREGATES
+# =============================================================================
+
+aggregates:
+  - id: "agg_account"
+    name: "Account"
+    description: "Core account aggregate managing positions, holds, and entries"
+    root_ref: "ent_account"
+    entities:
+      - "ent_position"
+      - "ent_hold"
+      - "ent_scheduled_transaction"
+    value_objects:
+      - "vo_money"
+      - "vo_account_number"
+      - "vo_entry"
+      - "vo_balance"
+    invariants:
+      - "available_balance >= 0 unless overdraft enabled"
+      - "sum of entry amounts for each position equals position balance"
+      - "term deposit principal locked until maturity"
+      - "credit limit cannot be exceeded without authorization"
+      - "all entries must be linked to valid transactions"
+
+  - id: "agg_product_type"
+    name: "ProductType"
+    description: "Product configuration aggregate defining account behavior"
+    root_ref: "ent_product_type"
+    entities:
+      - "ent_position_type_definition"
+      - "ent_interest_tier"
+      - "ent_fee_definition"
+    value_objects:
+      - "vo_interest_rate"
+      - "vo_rate_tier"
+      - "vo_day_count_convention"
+      - "vo_schedule_frequency"
+    invariants:
+      - "interest tiers must be contiguous (no gaps)"
+      - "version is immutable once published"
+      - "position types must have unique names within product"
+      - "effective_date must be before end_date"
+
+  - id: "agg_transaction"
+    name: "Transaction"
+    description: "Transaction aggregate ensuring balanced entry sets"
+    root_ref: "ent_transaction"
+    entities: []
+    value_objects:
+      - "vo_money"
+      - "vo_entry"
+      - "vo_payment_allocation"
+    invariants:
+      - "sum of all entry amounts must equal zero (conservation)"
+      - "transaction cannot exist without at least two entries"
+      - "posted transactions are immutable"
+      - "reversal must create opposite entries"
+
+  - id: "agg_posting_rule"
+    name: "PostingRule"
+    description: "Posting rule aggregate for automated entry creation"
+    root_ref: "ent_posting_rule"
+    entities:
+      - "ent_posting_rule_output"
+    value_objects:
+      - "vo_rate_tier"
+    invariants:
+      - "output entries must balance if rule creates transaction"
+      - "reversible rules must produce reversible entries"
+      - "active rules must have valid trigger and output configurations"
+
+  - id: "agg_position"
+    name: "Position"
+    description: "Position aggregate tracking balance buckets"
+    root_ref: "ent_position"
+    entities: []
+    value_objects:
+      - "vo_money"
+      - "vo_balance"
+      - "vo_entry"
+    invariants:
+      - "balance equals sum of all entries"
+      - "position type must match account product type definition"
+
+  - id: "agg_sweep_rule"
+    name: "SweepRule"
+    description: "Sweep rule aggregate for automatic fund movement"
+    root_ref: "ent_sweep_rule"
+    entities:
+      - "ent_sweep_schedule"
+    value_objects:
+      - "vo_money"
+      - "vo_threshold"
+      - "vo_business_day_adjustment"
+    invariants:
+      - "source and destination accounts must be different"
+      - "target balance required for TARGET_BALANCE sweep type"
+      - "thresholds required for THRESHOLD sweep type"
+      - "min_transfer_amount <= max_transfer_amount"
+
+  - id: "agg_pool_structure"
+    name: "PoolStructure"
+    description: "Liquidity pool aggregate managing participants and interest"
+    root_ref: "ent_pool_structure"
+    entities:
+      - "ent_pool_participant"
+    value_objects:
+      - "vo_money"
+      - "vo_interest_rate"
+      - "vo_rate_tier"
+    invariants:
+      - "pool must have exactly one header account"
+      - "participant accounts must be unique within pool"
+      - "notional pool not allowed in US jurisdiction"
+      - "physical pool creates intercompany loans"
+
+  - id: "agg_virtual_account"
+    name: "VirtualAccount"
+    description: "Virtual account aggregate for payment segregation"
+    root_ref: "ent_virtual_account"
+    entities:
+      - "ent_virtual_account_structure"
+    value_objects:
+      - "vo_virtual_account_number"
+      - "vo_money"
+    invariants:
+      - "virtual account number must be unique within structure"
+      - "sum of virtual balances equals physical account balance"
+      - "structure must have one header virtual account"
+
+  - id: "agg_fee_schedule"
+    name: "FeeSchedule"
+    description: "Fee schedule aggregate defining fee structures"
+    root_ref: "ent_fee_schedule"
+    entities:
+      - "ent_fee_schedule_item"
+    value_objects:
+      - "vo_money"
+      - "vo_fee_amount"
+      - "vo_date_range"
+    invariants:
+      - "fee types must be unique within schedule"
+      - "effective_date must be before end_date"
+      - "minimum <= maximum if both specified"
+
+  - id: "agg_portfolio"
+    name: "Portfolio"
+    description: "Portfolio aggregate grouping related accounts"
+    root_ref: "ent_portfolio"
+    entities:
+      - "ent_portfolio_membership"
+    value_objects:
+      - "vo_money"
+    invariants:
+      - "account can only be in portfolio once"
+      - "portfolio must have at least one account when active"
+
+# =============================================================================
+# REPOSITORIES
+# =============================================================================
+
+repositories:
+  - id: "repo_account"
+    name: "AccountRepository"
+    aggregate_ref: "agg_account"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "Account"
+      - name: "findByAccountNumber"
+        parameters:
+          - name: "accountNumber"
+            type: "AccountNumber"
+        returns: "Account"
+      - name: "findByCustomer"
+        parameters:
+          - name: "customerId"
+            type: "UUID"
+        returns: "List<Account>"
+      - name: "findByProductType"
+        parameters:
+          - name: "productTypeId"
+            type: "UUID"
+        returns: "List<Account>"
+      - name: "findActiveByStatus"
+        parameters:
+          - name: "status"
+            type: "AccountStatus"
+        returns: "List<Account>"
+      - name: "save"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Account"
+
+  - id: "repo_product_type"
+    name: "ProductTypeRepository"
+    aggregate_ref: "agg_product_type"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "productTypeId"
+            type: "UUID"
+        returns: "ProductType"
+      - name: "findByCode"
+        parameters:
+          - name: "code"
+            type: "String"
+        returns: "ProductType"
+      - name: "findActiveByCategory"
+        parameters:
+          - name: "category"
+            type: "ProductCategory"
+        returns: "List<ProductType>"
+      - name: "findCurrentVersion"
+        parameters:
+          - name: "code"
+            type: "String"
+        returns: "ProductType"
+      - name: "save"
+        parameters:
+          - name: "productType"
+            type: "ProductType"
+        returns: "ProductType"
+
+  - id: "repo_transaction"
+    name: "TransactionRepository"
+    aggregate_ref: "agg_transaction"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "transactionId"
+            type: "UUID"
+        returns: "Transaction"
+      - name: "findByAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+          - name: "dateRange"
+            type: "DateRange"
+        returns: "List<Transaction>"
+      - name: "findByExternalReference"
+        parameters:
+          - name: "reference"
+            type: "String"
+        returns: "Transaction"
+      - name: "save"
+        parameters:
+          - name: "transaction"
+            type: "Transaction"
+        returns: "Transaction"
+
+  - id: "repo_posting_rule"
+    name: "PostingRuleRepository"
+    aggregate_ref: "agg_posting_rule"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "postingRuleId"
+            type: "UUID"
+        returns: "PostingRule"
+      - name: "findByTriggerAccountType"
+        parameters:
+          - name: "accountType"
+            type: "String"
+        returns: "List<PostingRule>"
+      - name: "findActiveRules"
+        parameters: []
+        returns: "List<PostingRule>"
+      - name: "save"
+        parameters:
+          - name: "postingRule"
+            type: "PostingRule"
+        returns: "PostingRule"
+
+  - id: "repo_position"
+    name: "PositionRepository"
+    aggregate_ref: "agg_position"
+    operations:
+      - name: "findByAccountAndType"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+          - name: "positionType"
+            type: "PositionType"
+        returns: "Position"
+      - name: "findAllByAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "List<Position>"
+      - name: "save"
+        parameters:
+          - name: "position"
+            type: "Position"
+        returns: "Position"
+
+  - id: "repo_sweep_rule"
+    name: "SweepRuleRepository"
+    aggregate_ref: "agg_sweep_rule"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "sweepRuleId"
+            type: "UUID"
+        returns: "SweepRule"
+      - name: "findBySourceAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "List<SweepRule>"
+      - name: "findActiveSweeps"
+        parameters: []
+        returns: "List<SweepRule>"
+      - name: "findDueForExecution"
+        parameters:
+          - name: "executionTime"
+            type: "DateTime"
+        returns: "List<SweepRule>"
+      - name: "save"
+        parameters:
+          - name: "sweepRule"
+            type: "SweepRule"
+        returns: "SweepRule"
+
+  - id: "repo_pool_structure"
+    name: "PoolStructureRepository"
+    aggregate_ref: "agg_pool_structure"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "poolId"
+            type: "UUID"
+        returns: "PoolStructure"
+      - name: "findByHeaderAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "PoolStructure"
+      - name: "findByParticipantAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "List<PoolStructure>"
+      - name: "save"
+        parameters:
+          - name: "poolStructure"
+            type: "PoolStructure"
+        returns: "PoolStructure"
+
+  - id: "repo_virtual_account"
+    name: "VirtualAccountRepository"
+    aggregate_ref: "agg_virtual_account"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "virtualAccountId"
+            type: "UUID"
+        returns: "VirtualAccount"
+      - name: "findByVirtualAccountNumber"
+        parameters:
+          - name: "virtualAccountNumber"
+            type: "VirtualAccountNumber"
+        returns: "VirtualAccount"
+      - name: "findByPhysicalAccount"
+        parameters:
+          - name: "physicalAccountId"
+            type: "UUID"
+        returns: "List<VirtualAccount>"
+      - name: "save"
+        parameters:
+          - name: "virtualAccount"
+            type: "VirtualAccount"
+        returns: "VirtualAccount"
+
+  - id: "repo_fee_schedule"
+    name: "FeeScheduleRepository"
+    aggregate_ref: "agg_fee_schedule"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "feeScheduleId"
+            type: "UUID"
+        returns: "FeeSchedule"
+      - name: "findActiveSchedules"
+        parameters:
+          - name: "effectiveDate"
+            type: "Date"
+        returns: "List<FeeSchedule>"
+      - name: "save"
+        parameters:
+          - name: "feeSchedule"
+            type: "FeeSchedule"
+        returns: "FeeSchedule"
+
+  - id: "repo_portfolio"
+    name: "PortfolioRepository"
+    aggregate_ref: "agg_portfolio"
+    operations:
+      - name: "findById"
+        parameters:
+          - name: "portfolioId"
+            type: "UUID"
+        returns: "Portfolio"
+      - name: "findByOwner"
+        parameters:
+          - name: "ownerId"
+            type: "UUID"
+        returns: "List<Portfolio>"
+      - name: "findContainingAccount"
+        parameters:
+          - name: "accountId"
+            type: "UUID"
+        returns: "List<Portfolio>"
+      - name: "save"
+        parameters:
+          - name: "portfolio"
+            type: "Portfolio"
+        returns: "Portfolio"
+
+# =============================================================================
+# DOMAIN SERVICES
+# =============================================================================
+
+domain_services:
+  - id: "svc_dom_interest_calculator"
+    name: "InterestCalculationService"
+    description: "Calculates interest accruals and capitalizations"
+    operates_on:
+      - "agg_account"
+      - "agg_product_type"
+    operations:
+      - name: "calculateDailyAccrual"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "date"
+            type: "Date"
+        returns: "Money"
+        description: "Calculate daily interest accrual for an account"
+      - name: "calculateCapitalization"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "period"
+            type: "DateRange"
+        returns: "Money"
+        description: "Calculate interest to be capitalized for period"
+      - name: "applyTieredRate"
+        parameters:
+          - name: "balance"
+            type: "Money"
+          - name: "tiers"
+            type: "List<RateTier>"
+          - name: "tieringMethod"
+            type: "TieringMethod"
+        returns: "InterestRate"
+        description: "Determine applicable rate from tiered structure"
+      - name: "projectInterest"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "toDate"
+            type: "Date"
+        returns: "Money"
+        description: "Project future interest to a given date"
+
+  - id: "svc_dom_balance_calculator"
+    name: "BalanceCalculationService"
+    description: "Calculates various balance types for accounts"
+    operates_on:
+      - "agg_account"
+      - "agg_position"
+    operations:
+      - name: "calculateAvailableBalance"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Money"
+        description: "Calculate available balance considering holds"
+      - name: "calculateCollectedBalance"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Money"
+        description: "Calculate balance excluding uncollected funds"
+      - name: "calculateLedgerBalance"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Money"
+        description: "Calculate total ledger balance"
+      - name: "projectBalance"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "toDate"
+            type: "Date"
+        returns: "Money"
+        description: "Project balance to future date"
+
+  - id: "svc_dom_transaction_factory"
+    name: "TransactionFactory"
+    description: "Creates valid, balanced transactions"
+    operates_on:
+      - "agg_transaction"
+      - "agg_account"
+    operations:
+      - name: "createTwoLeggedTransaction"
+        parameters:
+          - name: "fromAccount"
+            type: "Account"
+          - name: "toAccount"
+            type: "Account"
+          - name: "amount"
+            type: "Money"
+          - name: "transactionType"
+            type: "TransactionType"
+        returns: "Transaction"
+        description: "Create simple two-legged transfer"
+      - name: "createMultiLeggedTransaction"
+        parameters:
+          - name: "entries"
+            type: "List<Entry>"
+          - name: "transactionType"
+            type: "TransactionType"
+        returns: "Transaction"
+        description: "Create complex multi-entry transaction"
+      - name: "createReversalTransaction"
+        parameters:
+          - name: "originalTransaction"
+            type: "Transaction"
+          - name: "reason"
+            type: "String"
+        returns: "Transaction"
+        description: "Create reversal of existing transaction"
+
+  - id: "svc_dom_posting_rule_executor"
+    name: "PostingRuleExecutionService"
+    description: "Executes posting rules to generate derived entries"
+    operates_on:
+      - "agg_posting_rule"
+      - "agg_account"
+      - "agg_transaction"
+    operations:
+      - name: "executeEagerRules"
+        parameters:
+          - name: "triggerEntry"
+            type: "Entry"
+          - name: "account"
+            type: "Account"
+        returns: "List<Transaction>"
+        description: "Execute rules immediately on entry creation"
+      - name: "processAccountRules"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "List<Transaction>"
+        description: "Process all pending rules for account"
+      - name: "executeBackwardChain"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "toDate"
+            type: "Date"
+        returns: "List<Transaction>"
+        description: "Bring account up to date via backward chaining"
+
+  - id: "svc_dom_payment_allocator"
+    name: "PaymentAllocationService"
+    description: "Allocates payments across positions using waterfall rules"
+    operates_on:
+      - "agg_account"
+      - "agg_transaction"
+    operations:
+      - name: "allocatePayment"
+        parameters:
+          - name: "payment"
+            type: "Money"
+          - name: "account"
+            type: "Account"
+          - name: "waterfall"
+            type: "PaymentWaterfall"
+        returns: "List<PaymentAllocation>"
+        description: "Allocate payment according to waterfall"
+      - name: "allocateMinimumPayment"
+        parameters:
+          - name: "payment"
+            type: "Money"
+          - name: "account"
+            type: "Account"
+        returns: "List<PaymentAllocation>"
+        description: "Allocate minimum payment for credit cards"
+      - name: "allocateExcessPayment"
+        parameters:
+          - name: "payment"
+            type: "Money"
+          - name: "account"
+            type: "Account"
+        returns: "List<PaymentAllocation>"
+        description: "Allocate excess over minimum (highest APR first)"
+
+  - id: "svc_dom_amortization_calculator"
+    name: "AmortizationCalculationService"
+    description: "Calculates and manages amortization schedules"
+    operates_on:
+      - "agg_account"
+      - "agg_product_type"
+    operations:
+      - name: "generateSchedule"
+        parameters:
+          - name: "principal"
+            type: "Money"
+          - name: "rate"
+            type: "InterestRate"
+          - name: "term"
+            type: "Integer"
+          - name: "method"
+            type: "AmortizationMethod"
+        returns: "List<AmortizationScheduleEntry>"
+        description: "Generate complete amortization schedule"
+      - name: "recalculateSchedule"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "effectiveDate"
+            type: "Date"
+        returns: "List<AmortizationScheduleEntry>"
+        description: "Recalculate schedule after prepayment or modification"
+      - name: "solveForPayment"
+        parameters:
+          - name: "principal"
+            type: "Money"
+          - name: "rate"
+            type: "InterestRate"
+          - name: "term"
+            type: "Integer"
+        returns: "Money"
+        description: "Calculate periodic payment amount"
+
+  - id: "svc_dom_sweep_executor"
+    name: "SweepExecutionService"
+    description: "Executes sweep transactions between accounts"
+    operates_on:
+      - "agg_sweep_rule"
+      - "agg_account"
+      - "agg_transaction"
+    operations:
+      - name: "evaluateSweep"
+        parameters:
+          - name: "sweepRule"
+            type: "SweepRule"
+        returns: "SweepInstruction"
+        description: "Evaluate if sweep should execute and calculate amount"
+      - name: "executeSweep"
+        parameters:
+          - name: "instruction"
+            type: "SweepInstruction"
+        returns: "Transaction"
+        description: "Execute the sweep transaction"
+      - name: "processScheduledSweeps"
+        parameters:
+          - name: "executionTime"
+            type: "DateTime"
+        returns: "List<Transaction>"
+        description: "Process all sweeps due for execution"
+
+  - id: "svc_dom_pool_interest_calculator"
+    name: "PoolInterestCalculationService"
+    description: "Calculates interest for liquidity pools"
+    operates_on:
+      - "agg_pool_structure"
+      - "agg_account"
+    operations:
+      - name: "calculateNetPosition"
+        parameters:
+          - name: "pool"
+            type: "PoolStructure"
+          - name: "date"
+            type: "Date"
+        returns: "Money"
+        description: "Calculate net pool position"
+      - name: "calculatePooledInterest"
+        parameters:
+          - name: "pool"
+            type: "PoolStructure"
+          - name: "period"
+            type: "DateRange"
+        returns: "Money"
+        description: "Calculate interest on net pool balance"
+      - name: "calculateIndividualInterest"
+        parameters:
+          - name: "pool"
+            type: "PoolStructure"
+          - name: "period"
+            type: "DateRange"
+        returns: "Map<UUID, Money>"
+        description: "Calculate individual account interest"
+      - name: "calculateAdvantageInterest"
+        parameters:
+          - name: "pool"
+            type: "PoolStructure"
+          - name: "period"
+            type: "DateRange"
+        returns: "Money"
+        description: "Calculate advantage from pooling"
+      - name: "distributeAdvantage"
+        parameters:
+          - name: "pool"
+            type: "PoolStructure"
+          - name: "advantage"
+            type: "Money"
+        returns: "Map<UUID, Money>"
+        description: "Distribute advantage to participants"
+
+  - id: "svc_dom_account_lifecycle"
+    name: "AccountLifecycleService"
+    description: "Manages account state transitions"
+    operates_on:
+      - "agg_account"
+    operations:
+      - name: "activate"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "void"
+        description: "Activate a pending account"
+      - name: "checkDormancy"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "thresholdDays"
+            type: "Integer"
+        returns: "Boolean"
+        description: "Check if account should be marked dormant"
+      - name: "processMaturity"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "MaturityInstruction"
+        description: "Process term deposit maturity"
+      - name: "executeRollover"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "instruction"
+            type: "RolloverInstruction"
+        returns: "Account"
+        description: "Execute term deposit rollover"
+      - name: "close"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "reason"
+            type: "ClosureReason"
+        returns: "void"
+        description: "Close an account"
+
+  - id: "svc_dom_delinquency_manager"
+    name: "DelinquencyManagementService"
+    description: "Manages credit account delinquency tracking"
+    operates_on:
+      - "agg_account"
+    operations:
+      - name: "calculateDaysPastDue"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Integer"
+        description: "Calculate current days past due"
+      - name: "determineDelinquencyBucket"
+        parameters:
+          - name: "dpd"
+            type: "Integer"
+        returns: "DelinquencyBucket"
+        description: "Determine bucket from DPD"
+      - name: "processDelinquencyTransition"
+        parameters:
+          - name: "account"
+            type: "Account"
+          - name: "newBucket"
+            type: "DelinquencyBucket"
+        returns: "void"
+        description: "Process transition to new bucket"
+      - name: "assessLateFee"
+        parameters:
+          - name: "account"
+            type: "Account"
+        returns: "Transaction"
+        description: "Assess late fee if applicable"
+
+  - id: "svc_dom_reconciliation"
+    name: "ReconciliationService"
+    description: "Reconciles payments to virtual accounts"
+    operates_on:
+      - "agg_virtual_account"
+      - "agg_transaction"
+    operations:
+      - name: "matchPayment"
+        parameters:
+          - name: "payment"
+            type: "Payment"
+          - name: "virtualAccount"
+            type: "VirtualAccount"
+        returns: "ReconciliationResult"
+        description: "Attempt to match payment to receivable"
+      - name: "autoReconcile"
+        parameters:
+          - name: "payment"
+            type: "Payment"
+        returns: "ReconciliationResult"
+        description: "Automatically reconcile using rules"
+      - name: "routeUnmatched"
+        parameters:
+          - name: "payment"
+            type: "Payment"
+        returns: "VirtualAccount"
+        description: "Route unmatched payment to review account"
+
+# =============================================================================
+# COMMANDS
+# =============================================================================
+
+commands:
+  # ---------------------------------------------------------------------------
+  # Account Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_open_account"
+    name: "OpenAccount"
+    description: "Open a new account"
+    parameters:
+      - name: "customer_id"
+        type: "UUID"
+        required: true
+      - name: "product_type_id"
+        type: "UUID"
+        required: true
+      - name: "initial_deposit"
+        type: "Money"
+        required: false
+      - name: "currency"
+        type: "CurrencyCode"
+        required: true
+    emits_events:
+      - "evt_account_opened"
+      - "evt_initial_deposit_posted"
+
+  - id: "cmd_activate_account"
+    name: "ActivateAccount"
+    description: "Activate a pending account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+    emits_events:
+      - "evt_account_activated"
+
+  - id: "cmd_block_account"
+    name: "BlockAccount"
+    description: "Block an account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "reason"
+        type: "BlockReason"
+        required: true
+      - name: "notes"
+        type: "String"
+        required: false
+    emits_events:
+      - "evt_account_blocked"
+
+  - id: "cmd_close_account"
+    name: "CloseAccount"
+    description: "Close an account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "closure_reason"
+        type: "ClosureReason"
+        required: true
+      - name: "disbursement_method"
+        type: "DisbursementMethod"
+        required: true
+    emits_events:
+      - "evt_account_closed"
+
+  # ---------------------------------------------------------------------------
+  # Transaction Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_post_deposit"
+    name: "PostDeposit"
+    description: "Post a deposit to an account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "deposit_method"
+        type: "DepositMethod"
+        required: true
+      - name: "value_date"
+        type: "Date"
+        required: false
+      - name: "reference"
+        type: "String"
+        required: false
+    emits_events:
+      - "evt_deposit_posted"
+
+  - id: "cmd_post_withdrawal"
+    name: "PostWithdrawal"
+    description: "Post a withdrawal from an account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "withdrawal_method"
+        type: "WithdrawalMethod"
+        required: true
+      - name: "value_date"
+        type: "Date"
+        required: false
+    emits_events:
+      - "evt_withdrawal_posted"
+
+  - id: "cmd_transfer_funds"
+    name: "TransferFunds"
+    description: "Transfer funds between accounts"
+    parameters:
+      - name: "from_account_id"
+        type: "UUID"
+        required: true
+      - name: "to_account_id"
+        type: "UUID"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "value_date"
+        type: "Date"
+        required: false
+      - name: "narrative"
+        type: "String"
+        required: false
+    emits_events:
+      - "evt_transfer_completed"
+
+  - id: "cmd_apply_payment"
+    name: "ApplyPayment"
+    description: "Apply payment to credit account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: true
+      - name: "payment_method"
+        type: "PaymentMethod"
+        required: true
+      - name: "external_reference"
+        type: "String"
+        required: false
+    emits_events:
+      - "evt_payment_applied"
+      - "evt_payment_allocated"
+
+  - id: "cmd_reverse_transaction"
+    name: "ReverseTransaction"
+    description: "Reverse a posted transaction"
+    parameters:
+      - name: "transaction_id"
+        type: "UUID"
+        required: true
+      - name: "reason"
+        type: "String"
+        required: true
+    emits_events:
+      - "evt_transaction_reversed"
+
+  # ---------------------------------------------------------------------------
+  # Interest and Fee Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_accrue_interest"
+    name: "AccrueInterest"
+    description: "Accrue daily interest for account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "accrual_date"
+        type: "Date"
+        required: true
+    emits_events:
+      - "evt_interest_accrued"
+
+  - id: "cmd_capitalize_interest"
+    name: "CapitalizeInterest"
+    description: "Capitalize accrued interest"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "capitalization_date"
+        type: "Date"
+        required: true
+    emits_events:
+      - "evt_interest_capitalized"
+
+  - id: "cmd_assess_fee"
+    name: "AssessFee"
+    description: "Assess a fee to an account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "fee_type"
+        type: "FeeType"
+        required: true
+      - name: "amount"
+        type: "Money"
+        required: false
+        description: "Override calculated amount"
+    emits_events:
+      - "evt_fee_assessed"
+
+  - id: "cmd_waive_fee"
+    name: "WaiveFee"
+    description: "Waive an assessed fee"
+    parameters:
+      - name: "fee_transaction_id"
+        type: "UUID"
+        required: true
+      - name: "reason"
+        type: "String"
+        required: true
+    emits_events:
+      - "evt_fee_waived"
+
+  # ---------------------------------------------------------------------------
+  # Sweep and Pool Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_execute_sweep"
+    name: "ExecuteSweep"
+    description: "Execute a sweep transaction"
+    parameters:
+      - name: "sweep_rule_id"
+        type: "UUID"
+        required: true
+      - name: "override_amount"
+        type: "Money"
+        required: false
+    emits_events:
+      - "evt_sweep_executed"
+
+  - id: "cmd_create_pool_structure"
+    name: "CreatePoolStructure"
+    description: "Create a new liquidity pool"
+    parameters:
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "pool_type"
+        type: "PoolType"
+        required: true
+      - name: "header_account_id"
+        type: "UUID"
+        required: true
+      - name: "base_currency"
+        type: "CurrencyCode"
+        required: true
+    emits_events:
+      - "evt_pool_created"
+
+  - id: "cmd_add_pool_participant"
+    name: "AddPoolParticipant"
+    description: "Add participant to pool"
+    parameters:
+      - name: "pool_id"
+        type: "UUID"
+        required: true
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "sweep_type"
+        type: "SweepType"
+        required: false
+    emits_events:
+      - "evt_participant_added"
+
+  - id: "cmd_calculate_pool_interest"
+    name: "CalculatePoolInterest"
+    description: "Calculate and distribute pool interest"
+    parameters:
+      - name: "pool_id"
+        type: "UUID"
+        required: true
+      - name: "calculation_date"
+        type: "Date"
+        required: true
+    emits_events:
+      - "evt_pool_interest_calculated"
+      - "evt_advantage_distributed"
+
+  # ---------------------------------------------------------------------------
+  # Virtual Account Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_create_virtual_account"
+    name: "CreateVirtualAccount"
+    description: "Create a virtual account"
+    parameters:
+      - name: "physical_account_id"
+        type: "UUID"
+        required: true
+      - name: "name"
+        type: "String"
+        required: true
+      - name: "purpose"
+        type: "VirtualAccountPurpose"
+        required: true
+      - name: "customer_id"
+        type: "UUID"
+        required: false
+    emits_events:
+      - "evt_virtual_account_created"
+
+  - id: "cmd_allocate_payment_to_virtual"
+    name: "AllocatePaymentToVirtual"
+    description: "Allocate incoming payment to virtual account"
+    parameters:
+      - name: "payment_id"
+        type: "UUID"
+        required: true
+      - name: "virtual_account_id"
+        type: "UUID"
+        required: true
+    emits_events:
+      - "evt_payment_allocated_to_virtual"
+
+  # ---------------------------------------------------------------------------
+  # Credit Product Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_disburse_loan"
+    name: "DisburseLoan"
+    description: "Disburse loan funds"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "disbursement_amount"
+        type: "Money"
+        required: true
+      - name: "disbursement_method"
+        type: "DisbursementMethod"
+        required: true
+    emits_events:
+      - "evt_loan_disbursed"
+
+  - id: "cmd_generate_amortization_schedule"
+    name: "GenerateAmortizationSchedule"
+    description: "Generate loan amortization schedule"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+    emits_events:
+      - "evt_schedule_generated"
+
+  - id: "cmd_process_delinquency"
+    name: "ProcessDelinquency"
+    description: "Process delinquency status for account"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "processing_date"
+        type: "Date"
+        required: true
+    emits_events:
+      - "evt_delinquency_bucket_changed"
+      - "evt_late_fee_assessed"
+
+  # ---------------------------------------------------------------------------
+  # Term Deposit Commands
+  # ---------------------------------------------------------------------------
+  - id: "cmd_process_maturity"
+    name: "ProcessMaturity"
+    description: "Process term deposit maturity"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+    emits_events:
+      - "evt_maturity_processed"
+
+  - id: "cmd_execute_rollover"
+    name: "ExecuteRollover"
+    description: "Execute term deposit rollover"
+    parameters:
+      - name: "account_id"
+        type: "UUID"
+        required: true
+      - name: "instruction"
+        type: "RolloverInstruction"
+        required: true
+    emits_events:
+      - "evt_rollover_executed"
+
+# =============================================================================
+# DOMAIN EVENTS
+# =============================================================================
+
+domain_events:
+  # ---------------------------------------------------------------------------
+  # Account Lifecycle Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_account_opened"
+    name: "AccountOpened"
+    description: "Account has been opened"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "account_number"
+        type: "AccountNumber"
+      - name: "product_type_id"
+        type: "UUID"
+      - name: "customer_id"
+        type: "UUID"
+      - name: "currency"
+        type: "CurrencyCode"
+      - name: "opened_date"
+        type: "Date"
+
+  - id: "evt_account_activated"
+    name: "AccountActivated"
+    description: "Account has been activated"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "activated_date"
+        type: "DateTime"
+
+  - id: "evt_account_blocked"
+    name: "AccountBlocked"
+    description: "Account has been blocked"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "reason"
+        type: "BlockReason"
+      - name: "blocked_date"
+        type: "DateTime"
+
+  - id: "evt_account_closed"
+    name: "AccountClosed"
+    description: "Account has been closed"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "closure_reason"
+        type: "ClosureReason"
+      - name: "closed_date"
+        type: "DateTime"
+      - name: "final_balance"
+        type: "Money"
+
+  - id: "evt_account_dormant"
+    name: "AccountMarkedDormant"
+    description: "Account has been marked as dormant"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "last_activity_date"
+        type: "Date"
+      - name: "dormancy_date"
+        type: "Date"
+
+  # ---------------------------------------------------------------------------
+  # Transaction Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_deposit_posted"
+    name: "DepositPosted"
+    description: "Deposit has been posted to account"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "deposit_method"
+        type: "DepositMethod"
+      - name: "value_date"
+        type: "Date"
+      - name: "posting_date"
+        type: "DateTime"
+
+  - id: "evt_withdrawal_posted"
+    name: "WithdrawalPosted"
+    description: "Withdrawal has been posted from account"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "withdrawal_method"
+        type: "WithdrawalMethod"
+      - name: "value_date"
+        type: "Date"
+      - name: "posting_date"
+        type: "DateTime"
+
+  - id: "evt_transfer_completed"
+    name: "TransferCompleted"
+    description: "Fund transfer has been completed"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "from_account_id"
+        type: "UUID"
+      - name: "to_account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "value_date"
+        type: "Date"
+
+  - id: "evt_payment_applied"
+    name: "PaymentApplied"
+    description: "Payment has been applied to credit account"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "payment_date"
+        type: "DateTime"
+
+  - id: "evt_payment_allocated"
+    name: "PaymentAllocated"
+    description: "Payment has been allocated across positions"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "allocations"
+        type: "List<PaymentAllocation>"
+
+  - id: "evt_transaction_reversed"
+    name: "TransactionReversed"
+    description: "Transaction has been reversed"
+    payload:
+      - name: "original_transaction_id"
+        type: "UUID"
+      - name: "reversal_transaction_id"
+        type: "UUID"
+      - name: "reason"
+        type: "String"
+      - name: "reversal_date"
+        type: "DateTime"
+
+  # ---------------------------------------------------------------------------
+  # Interest Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_interest_accrued"
+    name: "InterestAccrued"
+    description: "Interest has been accrued for account"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "accrual_date"
+        type: "Date"
+      - name: "accrual_amount"
+        type: "Money"
+      - name: "rate_applied"
+        type: "Decimal"
+      - name: "balance_used"
+        type: "Money"
+
+  - id: "evt_interest_capitalized"
+    name: "InterestCapitalized"
+    description: "Accrued interest has been capitalized"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "capitalized_amount"
+        type: "Money"
+      - name: "capitalization_date"
+        type: "Date"
+
+  # ---------------------------------------------------------------------------
+  # Fee Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_fee_assessed"
+    name: "FeeAssessed"
+    description: "Fee has been assessed to account"
+    payload:
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "fee_type"
+        type: "FeeType"
+      - name: "amount"
+        type: "Money"
+      - name: "assessment_date"
+        type: "DateTime"
+
+  - id: "evt_fee_waived"
+    name: "FeeWaived"
+    description: "Fee has been waived"
+    payload:
+      - name: "original_transaction_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+      - name: "amount_waived"
+        type: "Money"
+      - name: "reason"
+        type: "String"
+
+  # ---------------------------------------------------------------------------
+  # Sweep and Pool Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_sweep_executed"
+    name: "SweepExecuted"
+    description: "Sweep transaction has been executed"
+    payload:
+      - name: "sweep_rule_id"
+        type: "UUID"
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "source_account_id"
+        type: "UUID"
+      - name: "destination_account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "execution_time"
+        type: "DateTime"
+
+  - id: "evt_pool_created"
+    name: "PoolCreated"
+    description: "Liquidity pool has been created"
+    payload:
+      - name: "pool_id"
+        type: "UUID"
+      - name: "name"
+        type: "String"
+      - name: "pool_type"
+        type: "PoolType"
+      - name: "header_account_id"
+        type: "UUID"
+
+  - id: "evt_participant_added"
+    name: "PoolParticipantAdded"
+    description: "Participant added to liquidity pool"
+    payload:
+      - name: "pool_id"
+        type: "UUID"
+      - name: "participant_id"
+        type: "UUID"
+      - name: "account_id"
+        type: "UUID"
+
+  - id: "evt_pool_interest_calculated"
+    name: "PoolInterestCalculated"
+    description: "Pool interest has been calculated"
+    payload:
+      - name: "pool_id"
+        type: "UUID"
+      - name: "calculation_date"
+        type: "Date"
+      - name: "net_pool_balance"
+        type: "Money"
+      - name: "pooled_interest"
+        type: "Money"
+      - name: "advantage_interest"
+        type: "Money"
+
+  - id: "evt_advantage_distributed"
+    name: "AdvantageDistributed"
+    description: "Pool advantage interest has been distributed"
+    payload:
+      - name: "pool_id"
+        type: "UUID"
+      - name: "distribution_date"
+        type: "Date"
+      - name: "total_advantage"
+        type: "Money"
+      - name: "participant_allocations"
+        type: "Map<UUID, Money>"
+
+  # ---------------------------------------------------------------------------
+  # Virtual Account Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_virtual_account_created"
+    name: "VirtualAccountCreated"
+    description: "Virtual account has been created"
+    payload:
+      - name: "virtual_account_id"
+        type: "UUID"
+      - name: "virtual_account_number"
+        type: "VirtualAccountNumber"
+      - name: "physical_account_id"
+        type: "UUID"
+      - name: "purpose"
+        type: "VirtualAccountPurpose"
+
+  - id: "evt_payment_allocated_to_virtual"
+    name: "PaymentAllocatedToVirtual"
+    description: "Payment allocated to virtual account"
+    payload:
+      - name: "payment_id"
+        type: "UUID"
+      - name: "virtual_account_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "allocation_time"
+        type: "DateTime"
+
+  - id: "evt_reconciliation_matched"
+    name: "ReconciliationMatched"
+    description: "Payment automatically reconciled"
+    payload:
+      - name: "virtual_account_id"
+        type: "UUID"
+      - name: "payment_id"
+        type: "UUID"
+      - name: "invoice_reference"
+        type: "String"
+      - name: "match_confidence"
+        type: "Decimal"
+
+  # ---------------------------------------------------------------------------
+  # Credit Product Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_loan_disbursed"
+    name: "LoanDisbursed"
+    description: "Loan funds have been disbursed"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "disbursement_amount"
+        type: "Money"
+      - name: "disbursement_date"
+        type: "Date"
+
+  - id: "evt_schedule_generated"
+    name: "AmortizationScheduleGenerated"
+    description: "Amortization schedule has been generated"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "schedule_version"
+        type: "Integer"
+      - name: "number_of_installments"
+        type: "Integer"
+      - name: "first_payment_date"
+        type: "Date"
+      - name: "last_payment_date"
+        type: "Date"
+
+  - id: "evt_delinquency_bucket_changed"
+    name: "DelinquencyBucketChanged"
+    description: "Account delinquency bucket has changed"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "previous_bucket"
+        type: "DelinquencyBucket"
+      - name: "new_bucket"
+        type: "DelinquencyBucket"
+      - name: "days_past_due"
+        type: "Integer"
+      - name: "transition_date"
+        type: "Date"
+
+  - id: "evt_late_fee_assessed"
+    name: "LateFeeAssessed"
+    description: "Late fee has been assessed"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+      - name: "days_past_due"
+        type: "Integer"
+
+  # ---------------------------------------------------------------------------
+  # Term Deposit Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_maturity_processed"
+    name: "MaturityProcessed"
+    description: "Term deposit maturity has been processed"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "maturity_date"
+        type: "Date"
+      - name: "principal_at_maturity"
+        type: "Money"
+      - name: "interest_at_maturity"
+        type: "Money"
+      - name: "total_at_maturity"
+        type: "Money"
+
+  - id: "evt_rollover_executed"
+    name: "RolloverExecuted"
+    description: "Term deposit rollover has been executed"
+    payload:
+      - name: "original_account_id"
+        type: "UUID"
+      - name: "new_account_id"
+        type: "UUID"
+      - name: "rollover_instruction"
+        type: "RolloverInstruction"
+      - name: "rollover_amount"
+        type: "Money"
+      - name: "new_rate"
+        type: "InterestRate"
+      - name: "new_maturity_date"
+        type: "Date"
+
+  - id: "evt_initial_deposit_posted"
+    name: "InitialDepositPosted"
+    description: "Initial deposit has been posted to new account"
+    payload:
+      - name: "account_id"
+        type: "UUID"
+      - name: "transaction_id"
+        type: "UUID"
+      - name: "amount"
+        type: "Money"
+
+  # ---------------------------------------------------------------------------
+  # Posting Rule Events
+  # ---------------------------------------------------------------------------
+  - id: "evt_posting_rule_fired"
+    name: "PostingRuleFired"
+    description: "Posting rule has been executed"
+    payload:
+      - name: "posting_rule_id"
+        type: "UUID"
+      - name: "trigger_entry_id"
+        type: "UUID"
+      - name: "generated_transaction_id"
+        type: "UUID"
+      - name: "execution_time"
+        type: "DateTime"
+
+# =============================================================================
+# ENUMERATIONS
+# =============================================================================
+
+enumerations:
+  - id: "enum_account_status"
+    name: "AccountStatus"
+    values:
+      - "PENDING_APPROVAL"
+      - "APPROVED"
+      - "ACTIVE"
+      - "DORMANT"
+      - "BLOCKED"
+      - "MATURED"
+      - "CLOSED"
+
+  - id: "enum_product_category"
+    name: "ProductCategory"
+    values:
+      - "DEPOSIT"
+      - "CREDIT"
+      - "LIQUIDITY"
+
+  - id: "enum_product_sub_category"
+    name: "ProductSubCategory"
+    values:
+      - "DEMAND_DEPOSIT"
+      - "SAVINGS"
+      - "MONEY_MARKET"
+      - "TERM_DEPOSIT"
+      - "TERM_LOAN"
+      - "MORTGAGE"
+      - "CREDIT_CARD"
+      - "LINE_OF_CREDIT"
+      - "BNPL"
+      - "SWEEP_STRUCTURE"
+      - "CASH_POOL"
+      - "VIRTUAL_ACCOUNT"
+
+  - id: "enum_position_type"
+    name: "PositionType"
+    values:
+      - "PRINCIPAL"
+      - "CURRENT_BALANCE"
+      - "AVAILABLE_BALANCE"
+      - "ACCRUED_INTEREST"
+      - "CAPITALIZED_INTEREST"
+      - "INTEREST_RECEIVABLE"
+      - "FEES_RECEIVABLE"
+      - "LATE_FEES"
+      - "PENDING_DEPOSITS"
+      - "PENDING_WITHDRAWALS"
+      - "HOLD_AMOUNT"
+      - "ESCROW_BALANCE"
+      - "OVERDRAFT_BALANCE"
+      - "UNAPPLIED_PAYMENTS"
+
+  - id: "enum_transaction_operation"
+    name: "TransactionOperation"
+    values:
+      - "CREDIT"
+      - "DEBIT"
+      - "SET"
+
+  - id: "enum_transaction_status"
+    name: "TransactionStatus"
+    values:
+      - "PENDING"
+      - "POSTED"
+      - "REVERSED"
+      - "FAILED"
+
+  - id: "enum_fee_type"
+    name: "FeeType"
+    values:
+      - "MONTHLY_MAINTENANCE"
+      - "LATE_PAYMENT"
+      - "OVERDRAFT"
+      - "NSF"
+      - "ORIGINATION"
+      - "PREPAYMENT"
+      - "ANNUAL"
+      - "TRANSACTION"
+      - "DORMANCY"
+
+  - id: "enum_sweep_type"
+    name: "SweepType"
+    values:
+      - "ZERO_BALANCE"
+      - "TARGET_BALANCE"
+      - "THRESHOLD"
+      - "PERCENTAGE"
+
+  - id: "enum_sweep_direction"
+    name: "SweepDirection"
+    values:
+      - "CONCENTRATION"
+      - "FUNDING"
+      - "BIDIRECTIONAL"
+
+  - id: "enum_pool_type"
+    name: "PoolType"
+    values:
+      - "PHYSICAL"
+      - "NOTIONAL"
+      - "HYBRID"
+
+  - id: "enum_delinquency_bucket"
+    name: "DelinquencyBucket"
+    values:
+      - "CURRENT"
+      - "BUCKET_1_29_DPD"
+      - "BUCKET_30_59_DPD"
+      - "BUCKET_60_89_DPD"
+      - "BUCKET_90_119_DPD"
+      - "BUCKET_120_PLUS_DPD"
+      - "CHARGED_OFF"
+
+  - id: "enum_amortization_method"
+    name: "AmortizationMethod"
+    values:
+      - "EQUAL_PAYMENT"
+      - "EQUAL_PRINCIPAL"
+      - "BALLOON"
+      - "INTEREST_ONLY"
+      - "REVOLVING"
+
+  - id: "enum_rollover_instruction"
+    name: "RolloverInstruction"
+    values:
+      - "REINVEST_ALL"
+      - "REINVEST_PRINCIPAL"
+      - "TRANSFER_TO_SAVINGS"
+      - "WITHDRAW"
+      - "HOLD_AT_MATURITY"

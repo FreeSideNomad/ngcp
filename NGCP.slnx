@@ -1,0 +1,32 @@
+<Solution>
+  <Folder Name="/BoundedContexts/" />
+  <Folder Name="/BoundedContexts/AccountServicing/">
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Application/AccountServicing.Application.csproj" />
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Contracts/AccountServicing.Contracts.csproj" />
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Domain/AccountServicing.Domain.csproj" />
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Infrastructure/AccountServicing.Infrastructure.csproj" />
+    <Project Path="src/BoundedContexts/AccountServicing/AccountServicing.Module/AccountServicing.Module.csproj" />
+  </Folder>
+  <Folder Name="/Host/">
+    <Project Path="src/Host/NGCP.Api/NGCP.Api.csproj" />
+    <Project Path="src/Host/NGCP.Host/NGCP.Host.csproj" />
+    <Project Path="src/Host/NGCP.Web/NGCP.Web.csproj" />
+    <Project Path="src/Host/NGCP.Worker/NGCP.Worker.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="src/Shared/NGCP.ServiceDefaults/NGCP.ServiceDefaults.csproj" />
+    <Project Path="src/Shared/NGCP.SharedInfrastructure/NGCP.SharedInfrastructure.csproj" />
+    <Project Path="src/Shared/NGCP.SharedKernel/NGCP.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/Tests/Architecture/">
+    <Project Path="tests/Architecture/NGCP.Architecture.Tests/NGCP.Architecture.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/BoundedContexts/">
+    <Project Path="tests/BoundedContexts/AccountServicing.Application.Tests/AccountServicing.Application.Tests.csproj" />
+    <Project Path="tests/BoundedContexts/AccountServicing.Domain.Tests/AccountServicing.Domain.Tests.csproj" />
+  </Folder>
+  <Folder Name="/Tests/Integration/">
+    <Project Path="tests/Integration/NGCP.Integration.Tests/NGCP.Integration.Tests.csproj" />
+  </Folder>
+</Solution>

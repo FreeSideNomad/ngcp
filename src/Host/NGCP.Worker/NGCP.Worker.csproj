@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\BoundedContexts\AccountServicing\AccountServicing.Module\AccountServicing.Module.csproj" />
+    <ProjectReference Include="..\..\Shared\NGCP.SharedInfrastructure\NGCP.SharedInfrastructure.csproj" />
+    <ProjectReference Include="..\..\Shared\NGCP.ServiceDefaults\NGCP.ServiceDefaults.csproj" />
+  </ItemGroup>
+
+</Project>
