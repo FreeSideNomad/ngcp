@@ -3,6 +3,8 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <!-- Allow underscores in test method names (standard naming convention) -->
+    <NoWarn>$(NoWarn);CA1707</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +18,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\..\src\BoundedContexts\AccountServicing\AccountServicing.Domain\AccountServicing.Domain.csproj" />
+    <ProjectReference Include="..\..\..\src\BoundedContexts\AccountServicing\AccountServicing.Contracts\AccountServicing.Contracts.csproj" />
     <ProjectReference Include="..\..\..\src\BoundedContexts\AccountServicing\AccountServicing.Application\AccountServicing.Application.csproj" />
     <ProjectReference Include="..\..\..\src\BoundedContexts\AccountServicing\AccountServicing.Infrastructure\AccountServicing.Infrastructure.csproj" />
     <ProjectReference Include="..\..\..\src\Shared\NGCP.SharedKernel\NGCP.SharedKernel.csproj" />
