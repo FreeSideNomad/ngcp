@@ -69,7 +69,7 @@ jobs:
           fi
 
       - name: Publish Test Results
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v2
         if: always() && steps.check-tests.outputs.has_tests == 'true'
         with:
           name: Test Results
@@ -200,7 +200,7 @@ jobs:
           fi
 
       - name: Publish Architecture Test Results
-        uses: dorny/test-reporter@v1
+        uses: dorny/test-reporter@v2
         if: always() && steps.check-arch-tests.outputs.has_results == 'true'
         with:
           name: Architecture Test Results
