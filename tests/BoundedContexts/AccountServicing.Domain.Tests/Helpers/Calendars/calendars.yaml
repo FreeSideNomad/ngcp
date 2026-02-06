@@ -1,0 +1,6455 @@
+calendars:
+- name: Australia
+  isDefault: true
+  holidays:
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2000-01-03'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2000-01-26'
+  - description: GOOD FRIDAY
+    date: '2000-04-21'
+  - description: EASTER MONDAY
+    date: '2000-04-24'
+  - description: ANZAC DAY (25 APR)
+    date: '2000-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2000-06-12'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2000-08-07'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2000-10-02'
+  - description: CHRISTMAS DAY
+    date: '2000-12-25'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2001-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2001-01-26'
+  - description: GOOD FRIDAY
+    date: '2001-04-13'
+  - description: EASTER MONDAY
+    date: '2001-04-16'
+  - description: ANZAC DAY (25 APR)
+    date: '2001-04-25'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2001-08-06'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2001-10-01'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2001-11-06'
+  - description: CHRISTMAS DAY
+    date: '2001-12-25'
+  - description: BOXING DAY
+    date: '2001-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2002-01-01'
+  - description: GOOD FRIDAY
+    date: '2002-03-29'
+  - description: EASTER MONDAY
+    date: '2002-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2002-04-25'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2002-08-05'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2002-10-07'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2002-11-05'
+  - description: CHRISTMAS DAY
+    date: '2002-12-25'
+  - description: BOXING DAY
+    date: '2002-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2003-01-01'
+  - description: GOOD FRIDAY
+    date: '2003-04-18'
+  - description: EASTER MONDAY
+    date: '2003-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2003-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2003-06-09'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2003-08-04'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2003-10-06'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2003-11-05'
+  - description: CHRISTMAS DAY
+    date: '2003-12-25'
+  - description: BOXING DAY
+    date: '2003-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2004-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2004-01-26'
+  - description: GOOD FRIDAY
+    date: '2004-04-09'
+  - description: EASTER MONDAY
+    date: '2004-04-12'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2004-06-07'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2004-08-02'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2004-10-04'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2004-11-05'
+  - description: CHRISTMAS DAY
+    date: '2004-12-27'
+  - description: BOXING DAY
+    date: '2004-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2005-01-03'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2005-01-26'
+  - description: GOOD FRIDAY
+    date: '2005-03-25'
+  - description: EASTER MONDAY
+    date: '2005-03-28'
+  - description: ANZAC DAY (25 APR)
+    date: '2005-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2005-06-13'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2005-08-01'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2005-10-03'
+  - description: CHRISTMAS DAY
+    date: '2005-12-26'
+  - description: BOXING DAY
+    date: '2005-12-27'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2006-01-02'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2006-01-26'
+  - description: GOOD FRIDAY
+    date: '2006-04-14'
+  - description: EASTER MONDAY
+    date: '2006-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2006-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2006-06-12'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2006-08-07'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2006-10-02'
+  - description: CHRISTMAS DAY
+    date: '2006-12-25'
+  - description: BOXING DAY
+    date: '2006-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2007-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2007-01-26'
+  - description: GOOD FRIDAY
+    date: '2007-04-06'
+  - description: EASTER MONDAY
+    date: '2007-04-09'
+  - description: ANZAC DAY (25 APR)
+    date: '2007-04-25'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2007-08-06'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2007-10-01'
+  - description: CHRISTMAS DAY
+    date: '2007-12-25'
+  - description: BOXING DAY
+    date: '2007-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2008-01-01'
+  - description: GOOD FRIDAY
+    date: '2008-03-21'
+  - description: EASTER MONDAY
+    date: '2008-03-24'
+  - description: ANZAC DAY (25 APR)
+    date: '2008-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2008-06-09'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2008-08-04'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2008-10-06'
+  - description: CHRISTMAS DAY
+    date: '2008-12-25'
+  - description: BOXING DAY
+    date: '2008-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2009-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2009-01-26'
+  - description: GOOD FRIDAY
+    date: '2009-04-10'
+  - description: EASTER MONDAY
+    date: '2009-04-13'
+  - description: ANZAC DAY (25 APR)
+    date: '2009-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2009-06-08'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2009-08-03'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2009-10-05'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2009-11-02'
+  - description: CHRISTMAS DAY
+    date: '2009-12-25'
+  - description: BOXING DAY
+    date: '2009-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2010-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2010-01-26'
+  - description: GOOD FRIDAY
+    date: '2010-04-02'
+  - description: EASTER MONDAY
+    date: '2010-04-05'
+  - description: ANZAC DAY (25 APR)
+    date: '2010-04-26'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2010-06-14'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2010-08-02'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2010-10-04'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2010-11-02'
+  - description: CHRISTMAS DAY
+    date: '2010-12-27'
+  - description: BOXING DAY
+    date: '2010-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2011-01-03'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2011-01-26'
+  - description: GOOD FRIDAY
+    date: '2011-04-22'
+  - description: ANZAC DAY (25 APR)
+    date: '2011-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2011-06-13'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2011-08-01'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2011-10-03'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2011-11-01'
+  - description: CHRISTMAS DAY
+    date: '2011-12-25'
+  - description: BOXING DAY
+    date: '2011-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2012-01-02'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2012-01-26'
+  - description: GOOD FRIDAY
+    date: '2012-04-06'
+  - description: EASTER MONDAY
+    date: '2012-04-09'
+  - description: ANZAC DAY (25 APR)
+    date: '2012-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2012-06-11'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2012-08-06'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2012-10-01'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2012-11-06'
+  - description: CHRISTMAS DAY
+    date: '2012-12-25'
+  - description: BOXING DAY
+    date: '2012-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2013-01-01'
+  - description: GOOD FRIDAY
+    date: '2013-03-29'
+  - description: EASTER MONDAY
+    date: '2013-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2013-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2013-06-10'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2013-08-05'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2013-10-07'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2013-11-05'
+  - description: CHRISTMAS DAY
+    date: '2013-12-25'
+  - description: BOXING DAY
+    date: '2013-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2014-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2014-01-27'
+  - description: GOOD FRIDAY
+    date: '2014-04-18'
+  - description: EASTER MONDAY
+    date: '2014-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2014-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2014-06-09'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2014-08-04'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2014-10-06'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2014-11-04'
+  - description: CHRISTMAS DAY
+    date: '2014-12-25'
+  - description: BOXING DAY
+    date: '2014-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2015-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2015-01-26'
+  - description: GOOD FRIDAY
+    date: '2015-04-03'
+  - description: EASTER MONDAY
+    date: '2015-04-06'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2015-06-08'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2015-08-03'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2015-10-05'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2015-11-03'
+  - description: CHRISTMAS DAY
+    date: '2015-12-25'
+  - description: BOXING DAY
+    date: '2015-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2016-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2016-01-26'
+  - description: GOOD FRIDAY
+    date: '2016-03-25'
+  - description: EASTER MONDAY
+    date: '2016-03-28'
+  - description: ANZAC DAY (25 APR)
+    date: '2016-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2016-06-13'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2016-08-01'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2016-10-03'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2016-11-01'
+  - description: CHRISTMAS DAY
+    date: '2016-12-26'
+  - description: BOXING DAY
+    date: '2016-12-27'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2017-01-02'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2017-01-26'
+  - description: GOOD FRIDAY
+    date: '2017-04-14'
+  - description: EASTER MONDAY
+    date: '2017-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2017-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2017-06-12'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2017-08-07'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2017-10-02'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2017-11-07'
+  - description: CHRISTMAS DAY
+    date: '2017-12-25'
+  - description: BOXING DAY
+    date: '2017-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2018-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2018-01-26'
+  - description: GOOD FRIDAY
+    date: '2018-03-30'
+  - description: EASTER MONDAY
+    date: '2018-04-02'
+  - description: ANZAC DAY (25 APR)
+    date: '2018-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2018-06-11'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2018-08-06'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2018-10-01'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2018-11-06'
+  - description: CHRISTMAS DAY
+    date: '2018-12-25'
+  - description: BOXING DAY
+    date: '2018-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2019-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2019-01-26'
+  - description: GOOD FRIDAY
+    date: '2019-04-19'
+  - description: EASTER MONDAY
+    date: '2019-04-22'
+  - description: ANZAC DAY (25 APR)
+    date: '2019-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2019-06-10'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2019-08-05'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2019-10-07'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2019-11-05'
+  - description: CHRISTMAS DAY
+    date: '2019-12-25'
+  - description: BOXING DAY
+    date: '2019-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2020-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2020-01-27'
+  - description: GOOD FRIDAY
+    date: '2020-04-10'
+  - description: EASTER MONDAY
+    date: '2020-04-13'
+  - description: ANZAC DAY (25 APR)
+    date: '2020-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2020-06-08'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2020-08-03'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2020-10-05'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2020-11-03'
+  - description: CHRISTMAS DAY
+    date: '2020-12-25'
+  - description: BOXING DAY
+    date: '2020-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2021-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2021-01-26'
+  - description: GOOD FRIDAY
+    date: '2021-04-02'
+  - description: EASTER MONDAY
+    date: '2021-04-05'
+  - description: ANZAC DAY (25 APR)
+    date: '2021-04-26'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2021-06-14'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2021-08-02'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2021-10-04'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2021-11-02'
+  - description: CHRISTMAS DAY
+    date: '2021-12-27'
+  - description: BOXING DAY
+    date: '2021-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2022-01-03'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2022-01-26'
+  - description: GOOD FRIDAY
+    date: '2022-04-15'
+  - description: EASTER MONDAY
+    date: '2022-04-18'
+  - description: ANZAC DAY (25 APR)
+    date: '2022-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2022-06-13'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2022-08-01'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2022-10-03'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2022-11-01'
+  - description: CHRISTMAS DAY
+    date: '2022-12-26'
+  - description: BOXING DAY
+    date: '2022-12-27'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2023-01-02'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2023-01-26'
+  - description: GOOD FRIDAY
+    date: '2023-04-07'
+  - description: EASTER MONDAY
+    date: '2023-04-10'
+  - description: ANZAC DAY (25 APR)
+    date: '2023-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2023-06-12'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2023-08-07'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2023-10-02'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2023-11-07'
+  - description: CHRISTMAS DAY
+    date: '2023-12-25'
+  - description: BOXING DAY
+    date: '2023-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2024-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2024-01-26'
+  - description: GOOD FRIDAY
+    date: '2024-03-29'
+  - description: EASTER MONDAY
+    date: '2024-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2024-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2024-06-10'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2024-08-05'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2024-10-07'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2024-11-05'
+  - description: CHRISTMAS DAY
+    date: '2024-12-25'
+  - description: BOXING DAY
+    date: '2024-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2025-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2025-01-27'
+  - description: GOOD FRIDAY
+    date: '2025-04-18'
+  - description: EASTER MONDAY
+    date: '2025-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2025-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2025-06-09'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2025-08-04'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2025-10-06'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2025-11-04'
+  - description: CHRISTMAS DAY
+    date: '2025-12-25'
+  - description: BOXING DAY
+    date: '2025-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2026-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2026-01-26'
+  - description: GOOD FRIDAY
+    date: '2026-04-03'
+  - description: EASTER MONDAY
+    date: '2026-04-06'
+  - description: ANZAC DAY (25 APR)
+    date: '2026-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2026-06-08'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2026-08-03'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2026-10-05'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2026-11-03'
+  - description: CHRISTMAS DAY
+    date: '2026-12-25'
+  - description: BOXING DAY
+    date: '2026-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2027-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2027-01-26'
+  - description: GOOD FRIDAY
+    date: '2027-03-26'
+  - description: EASTER MONDAY
+    date: '2027-03-29'
+  - description: ANZAC DAY (25 APR)
+    date: '2027-04-26'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2027-06-14'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2027-08-02'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2027-10-04'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2027-11-02'
+  - description: CHRISTMAS DAY
+    date: '2027-12-27'
+  - description: BOXING DAY
+    date: '2027-12-28'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2028-01-03'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2028-01-26'
+  - description: GOOD FRIDAY
+    date: '2028-04-14'
+  - description: EASTER MONDAY
+    date: '2028-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2028-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2028-06-12'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2028-08-07'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2028-10-02'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2028-11-07'
+  - description: CHRISTMAS DAY
+    date: '2028-12-25'
+  - description: BOXING DAY
+    date: '2028-12-26'
+  - description: NEW YEARS DAY (1 JAN)
+    date: '2029-01-01'
+  - description: AUSTRALIA DAY (26 JAN)
+    date: '2029-01-26'
+  - description: GOOD FRIDAY
+    date: '2029-03-30'
+  - description: EASTER MONDAY
+    date: '2029-04-02'
+  - description: ANZAC DAY (25 APR)
+    date: '2029-04-25'
+  - description: QUEENS BIRTHDAY (9 JUNE)
+    date: '2029-06-11'
+  - description: BANK HOLIDAY (1ST MONDAY IN AUGUST)
+    date: '2029-08-06'
+  - description: LABOUR DAY (1ST MONDAY IN OCTOBER)
+    date: '2029-10-01'
+  - description: MELBOURNE CUP DAY (1ST TUESDAY IN NOVEMBER)
+    date: '2029-11-06'
+  - description: CHRISTMAS DAY
+    date: '2029-12-25'
+  - description: BOXING DAY
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-04-25'
+  - description: ''
+    date: '2030-06-10'
+  - description: ''
+    date: '2030-08-05'
+  - description: ''
+    date: '2030-10-07'
+  - description: ''
+    date: '2030-11-05'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: Canada
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2006-01-01'
+  - description: ''
+    date: '2006-04-14'
+  - description: ''
+    date: '2006-05-22'
+  - description: ''
+    date: '2006-07-02'
+  - description: ''
+    date: '2006-07-03'
+  - description: ''
+    date: '2006-09-04'
+  - description: ''
+    date: '2006-10-09'
+  - description: ''
+    date: '2006-11-13'
+  - description: ''
+    date: '2006-12-25'
+  - description: ''
+    date: '2006-12-26'
+  - description: ''
+    date: '2007-01-01'
+  - description: ''
+    date: '2007-04-06'
+  - description: ''
+    date: '2007-05-21'
+  - description: ''
+    date: '2007-09-03'
+  - description: ''
+    date: '2007-10-08'
+  - description: ''
+    date: '2007-11-12'
+  - description: ''
+    date: '2007-12-25'
+  - description: ''
+    date: '2007-12-26'
+  - description: ''
+    date: '2008-01-01'
+  - description: ''
+    date: '2008-03-21'
+  - description: ''
+    date: '2008-05-19'
+  - description: ''
+    date: '2008-07-01'
+  - description: ''
+    date: '2008-09-01'
+  - description: ''
+    date: '2008-10-13'
+  - description: ''
+    date: '2008-11-11'
+  - description: ''
+    date: '2008-12-25'
+  - description: ''
+    date: '2008-12-26'
+  - description: ''
+    date: '2009-01-01'
+  - description: ''
+    date: '2009-04-10'
+  - description: ''
+    date: '2009-05-18'
+  - description: ''
+    date: '2009-07-01'
+  - description: ''
+    date: '2009-09-07'
+  - description: ''
+    date: '2009-10-12'
+  - description: ''
+    date: '2009-11-11'
+  - description: ''
+    date: '2009-12-25'
+  - description: ''
+    date: '2009-12-26'
+  - description: ''
+    date: '2010-01-01'
+  - description: ''
+    date: '2010-04-02'
+  - description: ''
+    date: '2010-05-24'
+  - description: ''
+    date: '2010-07-01'
+  - description: ''
+    date: '2010-09-06'
+  - description: ''
+    date: '2010-10-11'
+  - description: ''
+    date: '2010-11-11'
+  - description: ''
+    date: '2010-12-25'
+  - description: ''
+    date: '2010-12-26'
+  - description: ''
+    date: '2011-01-03'
+  - description: ''
+    date: '2011-04-22'
+  - description: ''
+    date: '2011-05-23'
+  - description: ''
+    date: '2011-07-01'
+  - description: ''
+    date: '2011-09-05'
+  - description: ''
+    date: '2011-10-10'
+  - description: ''
+    date: '2011-11-11'
+  - description: ''
+    date: '2011-12-25'
+  - description: ''
+    date: '2011-12-26'
+  - description: ''
+    date: '2012-01-02'
+  - description: ''
+    date: '2012-04-06'
+  - description: ''
+    date: '2012-05-21'
+  - description: ''
+    date: '2012-07-02'
+  - description: ''
+    date: '2012-09-03'
+  - description: ''
+    date: '2012-10-08'
+  - description: ''
+    date: '2012-11-12'
+  - description: ''
+    date: '2012-12-25'
+  - description: ''
+    date: '2012-12-26'
+  - description: ''
+    date: '2013-01-01'
+  - description: ''
+    date: '2013-03-29'
+  - description: ''
+    date: '2013-04-07'
+  - description: ''
+    date: '2013-05-20'
+  - description: ''
+    date: '2013-07-01'
+  - description: ''
+    date: '2013-09-02'
+  - description: ''
+    date: '2013-10-14'
+  - description: ''
+    date: '2013-11-11'
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-04-18'
+  - description: ''
+    date: '2014-05-19'
+  - description: ''
+    date: '2014-07-01'
+  - description: ''
+    date: '2014-09-01'
+  - description: ''
+    date: '2014-10-13'
+  - description: ''
+    date: '2014-11-11'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-04-03'
+  - description: ''
+    date: '2015-05-18'
+  - description: ''
+    date: '2015-07-01'
+  - description: ''
+    date: '2015-09-07'
+  - description: ''
+    date: '2015-10-12'
+  - description: ''
+    date: '2015-11-11'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-03-25'
+  - description: ''
+    date: '2016-05-23'
+  - description: ''
+    date: '2016-07-01'
+  - description: ''
+    date: '2016-09-05'
+  - description: ''
+    date: '2016-10-10'
+  - description: ''
+    date: '2016-11-11'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2017-01-02'
+  - description: ''
+    date: '2017-04-14'
+  - description: ''
+    date: '2017-05-22'
+  - description: ''
+    date: '2017-07-03'
+  - description: ''
+    date: '2017-09-04'
+  - description: ''
+    date: '2017-10-09'
+  - description: ''
+    date: '2017-11-13'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-03-30'
+  - description: ''
+    date: '2018-05-21'
+  - description: ''
+    date: '2018-07-02'
+  - description: ''
+    date: '2018-09-03'
+  - description: ''
+    date: '2018-10-08'
+  - description: ''
+    date: '2018-11-12'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-04-19'
+  - description: ''
+    date: '2019-05-20'
+  - description: ''
+    date: '2019-07-01'
+  - description: ''
+    date: '2019-09-02'
+  - description: ''
+    date: '2019-10-14'
+  - description: ''
+    date: '2019-11-11'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-04-10'
+  - description: ''
+    date: '2020-05-18'
+  - description: ''
+    date: '2020-07-01'
+  - description: ''
+    date: '2020-09-07'
+  - description: ''
+    date: '2020-10-12'
+  - description: ''
+    date: '2020-11-11'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-05-24'
+  - description: ''
+    date: '2021-07-01'
+  - description: ''
+    date: '2021-09-06'
+  - description: ''
+    date: '2021-10-11'
+  - description: ''
+    date: '2021-11-11'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2022-01-03'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-05-23'
+  - description: ''
+    date: '2022-07-01'
+  - description: ''
+    date: '2022-09-05'
+  - description: ''
+    date: '2022-10-10'
+  - description: ''
+    date: '2022-11-11'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-02'
+  - description: ''
+    date: '2023-05-22'
+  - description: ''
+    date: '2023-07-03'
+  - description: ''
+    date: '2023-09-04'
+  - description: ''
+    date: '2023-10-09'
+  - description: ''
+    date: '2023-11-13'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-05-20'
+  - description: ''
+    date: '2024-07-01'
+  - description: ''
+    date: '2024-09-02'
+  - description: ''
+    date: '2024-10-14'
+  - description: ''
+    date: '2024-11-11'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-05-19'
+  - description: ''
+    date: '2025-07-01'
+  - description: ''
+    date: '2025-09-01'
+  - description: ''
+    date: '2025-10-13'
+  - description: ''
+    date: '2025-11-11'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-05-18'
+  - description: ''
+    date: '2026-07-01'
+  - description: ''
+    date: '2026-09-07'
+  - description: ''
+    date: '2026-10-12'
+  - description: ''
+    date: '2026-11-11'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-05-24'
+  - description: ''
+    date: '2027-07-01'
+  - description: ''
+    date: '2027-09-06'
+  - description: ''
+    date: '2027-10-11'
+  - description: ''
+    date: '2027-11-11'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2028-01-03'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-05-22'
+  - description: ''
+    date: '2028-07-03'
+  - description: ''
+    date: '2028-09-04'
+  - description: ''
+    date: '2028-10-09'
+  - description: ''
+    date: '2028-11-13'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-05-21'
+  - description: ''
+    date: '2029-07-02'
+  - description: ''
+    date: '2029-09-03'
+  - description: ''
+    date: '2029-10-08'
+  - description: ''
+    date: '2029-11-12'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-05-20'
+  - description: ''
+    date: '2030-07-01'
+  - description: ''
+    date: '2030-09-02'
+  - description: ''
+    date: '2030-10-14'
+  - description: ''
+    date: '2030-11-11'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: Chili
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2017-01-01'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+  - description: ''
+    date: '2031-01-01'
+  - description: ''
+    date: '2031-12-25'
+  - description: ''
+    date: '2031-12-26'
+  - description: ''
+    date: '2032-01-01'
+  - description: ''
+    date: '2032-12-25'
+  - description: ''
+    date: '2032-12-26'
+  - description: ''
+    date: '2033-01-01'
+  - description: ''
+    date: '2033-12-25'
+  - description: ''
+    date: '2033-12-26'
+  - description: ''
+    date: '2034-01-01'
+  - description: ''
+    date: '2034-12-25'
+  - description: ''
+    date: '2034-12-26'
+  - description: ''
+    date: '2035-01-01'
+  - description: ''
+    date: '2035-12-25'
+  - description: ''
+    date: '2035-12-26'
+  - description: ''
+    date: '2036-01-01'
+  - description: ''
+    date: '2036-12-25'
+  - description: ''
+    date: '2036-12-26'
+  - description: ''
+    date: '2037-01-01'
+  - description: ''
+    date: '2037-12-25'
+  - description: ''
+    date: '2037-12-26'
+  - description: ''
+    date: '2038-01-01'
+  - description: ''
+    date: '2038-12-25'
+  - description: ''
+    date: '2038-12-26'
+  - description: ''
+    date: '2039-01-01'
+  - description: ''
+    date: '2039-12-25'
+  - description: ''
+    date: '2039-12-26'
+  - description: ''
+    date: '2040-01-01'
+  - description: ''
+    date: '2040-12-25'
+  - description: ''
+    date: '2040-12-26'
+  - description: ''
+    date: '2041-01-01'
+  - description: ''
+    date: '2041-12-25'
+  - description: ''
+    date: '2041-12-26'
+  - description: ''
+    date: '2042-01-01'
+  - description: ''
+    date: '2042-12-25'
+  - description: ''
+    date: '2042-12-26'
+  - description: ''
+    date: '2043-01-01'
+  - description: ''
+    date: '2043-12-25'
+  - description: ''
+    date: '2043-12-26'
+  - description: ''
+    date: '2044-01-01'
+  - description: ''
+    date: '2044-12-25'
+  - description: ''
+    date: '2044-12-26'
+  - description: ''
+    date: '2045-01-01'
+  - description: ''
+    date: '2045-12-25'
+  - description: ''
+    date: '2045-12-26'
+  - description: ''
+    date: '2046-01-01'
+  - description: ''
+    date: '2046-12-25'
+  - description: ''
+    date: '2046-12-26'
+  - description: ''
+    date: '2047-01-01'
+  - description: ''
+    date: '2047-12-25'
+  - description: ''
+    date: '2047-12-26'
+  - description: ''
+    date: '2048-01-01'
+  - description: ''
+    date: '2048-12-25'
+  - description: ''
+    date: '2048-12-26'
+  - description: ''
+    date: '2049-01-01'
+  - description: ''
+    date: '2049-12-25'
+  - description: ''
+    date: '2049-12-26'
+  - description: ''
+    date: '2050-01-01'
+- name: CzechRepublik
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2005-01-01'
+  - description: ''
+    date: '2005-03-25'
+  - description: ''
+    date: '2005-03-28'
+  - description: ''
+    date: '2005-12-25'
+  - description: ''
+    date: '2005-12-26'
+  - description: ''
+    date: '2006-01-01'
+  - description: ''
+    date: '2006-04-14'
+  - description: ''
+    date: '2006-04-17'
+  - description: ''
+    date: '2006-12-25'
+  - description: ''
+    date: '2006-12-26'
+  - description: ''
+    date: '2007-01-01'
+  - description: ''
+    date: '2007-04-06'
+  - description: ''
+    date: '2007-04-09'
+  - description: ''
+    date: '2007-12-25'
+  - description: ''
+    date: '2007-12-26'
+  - description: ''
+    date: '2008-01-01'
+  - description: ''
+    date: '2008-03-21'
+  - description: ''
+    date: '2008-03-24'
+  - description: ''
+    date: '2008-12-25'
+  - description: ''
+    date: '2008-12-26'
+  - description: ''
+    date: '2009-01-01'
+  - description: ''
+    date: '2009-04-10'
+  - description: ''
+    date: '2009-04-13'
+  - description: ''
+    date: '2009-12-25'
+  - description: ''
+    date: '2009-12-26'
+  - description: ''
+    date: '2010-01-01'
+  - description: ''
+    date: '2010-04-02'
+  - description: ''
+    date: '2010-04-05'
+  - description: ''
+    date: '2010-12-25'
+  - description: ''
+    date: '2010-12-26'
+  - description: ''
+    date: '2011-01-01'
+  - description: ''
+    date: '2011-04-22'
+  - description: ''
+    date: '2011-04-25'
+  - description: ''
+    date: '2011-12-25'
+  - description: ''
+    date: '2011-12-26'
+  - description: ''
+    date: '2012-01-01'
+  - description: ''
+    date: '2012-04-06'
+  - description: ''
+    date: '2012-04-09'
+  - description: ''
+    date: '2012-12-25'
+  - description: ''
+    date: '2012-12-26'
+  - description: ''
+    date: '2013-01-01'
+  - description: ''
+    date: '2013-03-29'
+  - description: ''
+    date: '2013-04-01'
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-04-18'
+  - description: ''
+    date: '2014-04-21'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-04-03'
+  - description: ''
+    date: '2015-04-06'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-03-25'
+  - description: ''
+    date: '2016-03-28'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2017-01-01'
+  - description: ''
+    date: '2017-04-14'
+  - description: ''
+    date: '2017-04-17'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-03-30'
+  - description: ''
+    date: '2018-04-02'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-04-19'
+  - description: ''
+    date: '2019-04-22'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-04-10'
+  - description: ''
+    date: '2020-04-13'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-04-05'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-04-15'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-04-07'
+  - description: ''
+    date: '2023-04-10'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-04-01'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-04-21'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-04-06'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-03-29'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-04-17'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-04-02'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: Denmark
+  isDefault: true
+  holidays:
+  - description: MAUNDY THURSDAY
+    date: '2000-04-20'
+  - description: GOOD FRIDAY
+    date: '2000-04-21'
+  - description: EASTER MONDAY
+    date: '2000-04-24'
+  - description: GENERAL PRAYER DAY
+    date: '2000-05-19'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2000-06-01'
+  - description: CONSTITUTION DAY
+    date: '2000-06-05'
+  - description: WHIT MONDAY
+    date: '2000-06-12'
+  - description: CHRISTMAS DAY
+    date: '2000-12-25'
+  - description: BOXING DAY
+    date: '2000-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2001-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2001-04-12'
+  - description: GOOD FRIDAY
+    date: '2001-04-13'
+  - description: EASTER MONDAY
+    date: '2001-04-16'
+  - description: GENERAL PRAYER DAY
+    date: '2001-05-11'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2001-05-24'
+  - description: WHIT MONDAY
+    date: '2001-06-04'
+  - description: CONSTITUTION DAY
+    date: '2001-06-05'
+  - description: CHRISTMAS EVE
+    date: '2001-12-24'
+  - description: CHRISTMAS DAY
+    date: '2001-12-25'
+  - description: BOXING DAY
+    date: '2001-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2002-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2002-03-28'
+  - description: GOOD FRIDAY
+    date: '2002-03-29'
+  - description: EASTER MONDAY
+    date: '2002-04-01'
+  - description: GENERAL PRAYER DAY
+    date: '2002-04-26'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2002-05-09'
+  - description: WHIT MONDAY
+    date: '2002-05-20'
+  - description: CONSTITUTION DAY
+    date: '2002-06-05'
+  - description: CHRISTMAS EVE
+    date: '2002-12-24'
+  - description: CHRISTMAS DAY
+    date: '2002-12-25'
+  - description: BOXING DAY
+    date: '2002-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2003-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2003-04-17'
+  - description: GOOD FRIDAY
+    date: '2003-04-18'
+  - description: EASTER MONDAY
+    date: '2003-04-21'
+  - description: GENERAL PRAYER DAY
+    date: '2003-05-16'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2003-05-29'
+  - description: CONSTITUTION DAY
+    date: '2003-06-05'
+  - description: WHIT MONDAY
+    date: '2003-06-09'
+  - description: CHRISTMAS EVE
+    date: '2003-12-24'
+  - description: CHRISTMAS DAY
+    date: '2003-12-25'
+  - description: BOXING DAY
+    date: '2003-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2004-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2004-04-08'
+  - description: GOOD FRIDAY
+    date: '2004-04-09'
+  - description: EASTER MONDAY
+    date: '2004-04-12'
+  - description: GENERAL PRAYER DAY
+    date: '2004-05-07'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2004-05-20'
+  - description: WHIT MONDAY
+    date: '2004-05-31'
+  - description: CHRISTMAS EVE
+    date: '2004-12-24'
+  - description: MAUNDY THURSDAY
+    date: '2005-03-24'
+  - description: GOOD FRIDAY
+    date: '2005-03-25'
+  - description: EASTER MONDAY
+    date: '2005-03-28'
+  - description: GENERAL PRAYER DAY
+    date: '2005-04-22'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2005-05-05'
+  - description: WHIT MONDAY
+    date: '2005-05-16'
+  - description: BOXING DAY
+    date: '2005-12-26'
+  - description: MAUNDY THURSDAY
+    date: '2006-04-13'
+  - description: GOOD FRIDAY
+    date: '2006-04-14'
+  - description: EASTER MONDAY
+    date: '2006-04-17'
+  - description: GENERAL PRAYER DAY
+    date: '2006-05-12'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2006-05-25'
+  - description: CONSTITUTION DAY
+    date: '2006-06-05'
+  - description: CHRISTMAS DAY
+    date: '2006-12-25'
+  - description: BOXING DAY
+    date: '2006-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2007-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2007-04-05'
+  - description: GOOD FRIDAY
+    date: '2007-04-06'
+  - description: EASTER MONDAY
+    date: '2007-04-09'
+  - description: GENERAL PRAYER DAY
+    date: '2007-05-04'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2007-05-17'
+  - description: WHIT MONDAY
+    date: '2007-05-28'
+  - description: CONSTITUTION DAY
+    date: '2007-06-05'
+  - description: CHRISTMAS EVE
+    date: '2007-12-24'
+  - description: CHRISTMAS DAY
+    date: '2007-12-25'
+  - description: BOXING DAY
+    date: '2007-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2008-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2008-03-20'
+  - description: GOOD FRIDAY
+    date: '2008-03-21'
+  - description: EASTER MONDAY
+    date: '2008-03-24'
+  - description: GENERAL PRAYER DAY
+    date: '2008-04-18'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2008-05-01'
+  - description: WHIT MONDAY
+    date: '2008-05-12'
+  - description: CONSTITUTION DAY
+    date: '2008-06-05'
+  - description: CHRISTMAS EVE
+    date: '2008-12-24'
+  - description: CHRISTMAS DAY
+    date: '2008-12-25'
+  - description: BOXING DAY
+    date: '2008-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2009-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2009-04-09'
+  - description: GOOD FRIDAY
+    date: '2009-04-10'
+  - description: EASTER MONDAY
+    date: '2009-04-13'
+  - description: GENERAL PRAYER DAY
+    date: '2009-05-08'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2009-05-21'
+  - description: WHIT MONDAY
+    date: '2009-06-01'
+  - description: CONSTITUTION DAY
+    date: '2009-06-05'
+  - description: CHRISTMAS EVE
+    date: '2009-12-24'
+  - description: CHRISTMAS DAY
+    date: '2009-12-25'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2010-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2010-04-01'
+  - description: GOOD FRIDAY
+    date: '2010-04-02'
+  - description: EASTER MONDAY
+    date: '2010-04-05'
+  - description: GENERAL PRAYER DAY
+    date: '2010-04-30'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2010-05-13'
+  - description: WHIT MONDAY
+    date: '2010-05-24'
+  - description: CHRISTMAS EVE
+    date: '2010-12-24'
+  - description: MAUNDY THURSDAY
+    date: '2011-04-21'
+  - description: GOOD FRIDAY
+    date: '2011-04-22'
+  - description: EASTER MONDAY
+    date: '2011-04-25'
+  - description: GENERAL PRAYER DAY
+    date: '2011-05-20'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2011-06-02'
+  - description: WHIT MONDAY
+    date: '2011-06-13'
+  - description: BOXING DAY
+    date: '2011-12-26'
+  - description: MAUNDY THURSDAY
+    date: '2012-04-05'
+  - description: GOOD FRIDAY
+    date: '2012-04-06'
+  - description: EASTER MONDAY
+    date: '2012-04-09'
+  - description: GENERAL PRAYER DAY
+    date: '2012-05-04'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2012-05-17'
+  - description: WHIT MONDAY
+    date: '2012-05-28'
+  - description: CONSTITUTION DAY
+    date: '2012-06-05'
+  - description: CHRISTMAS EVE
+    date: '2012-12-24'
+  - description: CHRISTMAS DAY
+    date: '2012-12-25'
+  - description: BOXING DAY
+    date: '2012-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2013-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2013-03-28'
+  - description: GOOD FRIDAY
+    date: '2013-03-29'
+  - description: EASTER MONDAY
+    date: '2013-04-01'
+  - description: GENERAL PRAYER DAY
+    date: '2013-04-26'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2013-05-09'
+  - description: WHIT MONDAY
+    date: '2013-05-20'
+  - description: CONSTITUTION DAY
+    date: '2013-06-05'
+  - description: CHRISTMAS EVE
+    date: '2013-12-24'
+  - description: CHRISTMAS DAY
+    date: '2013-12-25'
+  - description: BOXING DAY
+    date: '2013-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2014-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2014-04-17'
+  - description: GOOD FRIDAY
+    date: '2014-04-18'
+  - description: EASTER MONDAY
+    date: '2014-04-21'
+  - description: GENERAL PRAYER DAY
+    date: '2014-05-16'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2014-05-29'
+  - description: CONSTITUTION DAY
+    date: '2014-06-05'
+  - description: WHIT MONDAY
+    date: '2014-06-09'
+  - description: CHRISTMAS EVE
+    date: '2014-12-24'
+  - description: CHRISTMAS DAY
+    date: '2014-12-25'
+  - description: BOXING DAY
+    date: '2014-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2015-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2015-04-02'
+  - description: GOOD FRIDAY
+    date: '2015-04-03'
+  - description: EASTER MONDAY
+    date: '2015-04-06'
+  - description: GENERAL PRAYER DAY
+    date: '2015-05-01'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2015-05-14'
+  - description: WHIT MONDAY
+    date: '2015-05-25'
+  - description: CONSTITUTION DAY
+    date: '2015-06-05'
+  - description: CHRISTMAS EVE
+    date: '2015-12-24'
+  - description: CHRISTMAS DAY
+    date: '2015-12-25'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2016-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2016-03-24'
+  - description: GOOD FRIDAY
+    date: '2016-03-25'
+  - description: EASTER MONDAY
+    date: '2016-03-28'
+  - description: GENERAL PRAYER DAY
+    date: '2016-04-22'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2016-05-05'
+  - description: WHIT MONDAY
+    date: '2016-05-16'
+  - description: BOXING DAY
+    date: '2016-12-26'
+  - description: GOOD FRIDAY
+    date: '2017-04-13'
+  - description: EASTER MONDAY
+    date: '2017-04-14'
+  - description: GENERAL PRAYER DAY
+    date: '2017-04-17'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2017-05-12'
+  - description: WHIT MONDAY
+    date: '2017-05-25'
+  - description: CONSTITUTION DAY
+    date: '2017-06-05'
+  - description: CHRISTMAS DAY
+    date: '2017-12-25'
+  - description: BOXING DAY
+    date: '2017-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2018-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2018-03-29'
+  - description: GOOD FRIDAY
+    date: '2018-03-30'
+  - description: EASTER MONDAY
+    date: '2018-04-02'
+  - description: GENERAL PRAYER DAY
+    date: '2018-04-27'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2018-05-10'
+  - description: WHIT MONDAY
+    date: '2018-05-21'
+  - description: CONSTITUTION DAY
+    date: '2018-06-05'
+  - description: CHRISTMAS EVE
+    date: '2018-12-24'
+  - description: CHRISTMAS DAY
+    date: '2018-12-25'
+  - description: BOXING DAY
+    date: '2018-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2019-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2019-04-18'
+  - description: GOOD FRIDAY
+    date: '2019-04-19'
+  - description: EASTER MONDAY
+    date: '2019-04-22'
+  - description: GENERAL PRAYER DAY
+    date: '2019-05-17'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2019-05-30'
+  - description: CONSTITUTION DAY
+    date: '2019-06-05'
+  - description: WHIT MONDAY
+    date: '2019-06-10'
+  - description: CHRISTMAS EVE
+    date: '2019-12-24'
+  - description: CHRISTMAS DAY
+    date: '2019-12-25'
+  - description: BOXING DAY
+    date: '2019-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2020-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2020-04-09'
+  - description: GOOD FRIDAY
+    date: '2020-04-10'
+  - description: EASTER MONDAY
+    date: '2020-04-13'
+  - description: GENERAL PRAYER DAY
+    date: '2020-05-08'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2020-05-21'
+  - description: WHIT MONDAY
+    date: '2020-06-01'
+  - description: CONSTITUTION DAY
+    date: '2020-06-05'
+  - description: CHRISTMAS EVE
+    date: '2020-12-24'
+  - description: CHRISTMAS DAY
+    date: '2020-12-25'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2021-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2021-04-01'
+  - description: GOOD FRIDAY
+    date: '2021-04-02'
+  - description: EASTER MONDAY
+    date: '2021-04-05'
+  - description: GENERAL PRAYER DAY
+    date: '2021-04-30'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2021-05-13'
+  - description: WHIT MONDAY
+    date: '2021-05-24'
+  - description: CHRISTMAS EVE
+    date: '2021-12-24'
+  - description: MAUNDY THURSDAY
+    date: '2022-04-14'
+  - description: GOOD FRIDAY
+    date: '2022-04-15'
+  - description: EASTER MONDAY
+    date: '2022-04-18'
+  - description: GENERAL PRAYER DAY
+    date: '2022-05-13'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2022-05-26'
+  - description: WHIT MONDAY
+    date: '2022-06-06'
+  - description: BOXING DAY
+    date: '2022-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2023-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2023-04-06'
+  - description: GOOD FRIDAY
+    date: '2023-04-07'
+  - description: EASTER MONDAY
+    date: '2023-04-10'
+  - description: GENERAL PRAYER DAY
+    date: '2023-05-05'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2023-05-18'
+  - description: WHIT MONDAY
+    date: '2023-05-29'
+  - description: CONSTITUTION DAY
+    date: '2023-06-05'
+  - description: CHRISTMAS DAY
+    date: '2023-12-25'
+  - description: BOXING DAY
+    date: '2023-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2024-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2024-03-28'
+  - description: GOOD FRIDAY
+    date: '2024-03-29'
+  - description: EASTER MONDAY
+    date: '2024-04-01'
+  - description: GENERAL PRAYER DAY
+    date: '2024-04-26'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2024-05-09'
+  - description: WHIT MONDAY
+    date: '2024-05-20'
+  - description: CONSTITUTION DAY
+    date: '2024-06-05'
+  - description: CHRISTMAS EVE
+    date: '2024-12-24'
+  - description: CHRISTMAS DAY
+    date: '2024-12-25'
+  - description: BOXING DAY
+    date: '2024-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2025-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2025-04-17'
+  - description: GOOD FRIDAY
+    date: '2025-04-18'
+  - description: EASTER MONDAY
+    date: '2025-04-21'
+  - description: GENERAL PRAYER DAY
+    date: '2025-05-16'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2025-05-29'
+  - description: CONSTITUTION DAY
+    date: '2025-06-05'
+  - description: WHIT MONDAY
+    date: '2025-06-09'
+  - description: CHRISTMAS EVE
+    date: '2025-12-24'
+  - description: CHRISTMAS DAY
+    date: '2025-12-25'
+  - description: BOXING DAY
+    date: '2025-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2026-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2026-04-02'
+  - description: GOOD FRIDAY
+    date: '2026-04-03'
+  - description: EASTER MONDAY
+    date: '2026-04-06'
+  - description: GENERAL PRAYER DAY
+    date: '2026-05-01'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2026-05-14'
+  - description: WHIT MONDAY
+    date: '2026-05-25'
+  - description: CONSTITUTION DAY
+    date: '2026-06-05'
+  - description: CHRISTMAS EVE
+    date: '2026-12-24'
+  - description: CHRISTMAS DAY
+    date: '2026-12-25'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2027-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2027-03-25'
+  - description: GOOD FRIDAY
+    date: '2027-03-26'
+  - description: EASTER MONDAY
+    date: '2027-03-29'
+  - description: GENERAL PRAYER DAY
+    date: '2027-04-23'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2027-05-06'
+  - description: WHIT MONDAY
+    date: '2027-05-17'
+  - description: CHRISTMAS EVE
+    date: '2027-12-24'
+  - description: MAUNDY THURSDAY
+    date: '2028-04-13'
+  - description: GOOD FRIDAY
+    date: '2028-04-14'
+  - description: EASTER MONDAY
+    date: '2028-04-17'
+  - description: GENERAL PRAYER DAY
+    date: '2028-05-12'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2028-05-25'
+  - description: CONSTITUTION DAY
+    date: '2028-06-05'
+  - description: CHRISTMAS DAY
+    date: '2028-12-25'
+  - description: BOXING DAY
+    date: '2028-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2029-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2029-03-29'
+  - description: GOOD FRIDAY
+    date: '2029-03-30'
+  - description: EASTER MONDAY
+    date: '2029-04-02'
+  - description: GENERAL PRAYER DAY
+    date: '2029-04-27'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2029-05-10'
+  - description: WHIT MONDAY
+    date: '2029-05-21'
+  - description: CONSTITUTION DAY
+    date: '2029-06-05'
+  - description: CHRISTMAS EVE
+    date: '2029-12-24'
+  - description: CHRISTMAS DAY
+    date: '2029-12-25'
+  - description: BOXING DAY
+    date: '2029-12-26'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2030-01-01'
+  - description: MAUNDY THURSDAY
+    date: '2030-04-18'
+  - description: GOOD FRIDAY
+    date: '2030-04-19'
+  - description: EASTER MONDAY
+    date: '2030-04-22'
+  - description: GENERAL PRAYER DAY
+    date: '2030-05-17'
+  - description: ASCENSION (HEMELVAARTSDAG)
+    date: '2030-05-30'
+  - description: CONSTITUTION DAY
+    date: '2030-06-05'
+  - description: WHIT MONDAY
+    date: '2030-06-10'
+  - description: CHRISTMAS EVE
+    date: '2030-12-24'
+  - description: CHRISTMAS DAY
+    date: '2030-12-25'
+  - description: BOXING DAY
+    date: '2030-12-26'
+- name: Dummy1
+  isDefault: true
+  holidays: []
+- name: EuroZone
+  isDefault: true
+  holidays:
+  - description: GOOD FRIDAY
+    date: '2000-04-21'
+  - description: EASTER MONDAY
+    date: '2000-04-24'
+  - description: LABOUR DAY (01 MAY)
+    date: '2000-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2000-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2000-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2001-01-01'
+  - description: GOOD FRIDAY
+    date: '2001-04-13'
+  - description: EASTER MONDAY
+    date: '2001-04-16'
+  - description: LABOUR DAY (01 MAY)
+    date: '2001-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2001-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2001-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2002-01-01'
+  - description: GOOD FRIDAY
+    date: '2002-03-29'
+  - description: EASTER MONDAY
+    date: '2002-04-01'
+  - description: LABOUR DAY (01 MAY)
+    date: '2002-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2002-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2002-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2003-01-01'
+  - description: GOOD FRIDAY
+    date: '2003-04-18'
+  - description: EASTER MONDAY
+    date: '2003-04-21'
+  - description: LABOUR DAY (01 MAY)
+    date: '2003-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2003-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2003-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2004-01-01'
+  - description: GOOD FRIDAY
+    date: '2004-04-09'
+  - description: EASTER MONDAY
+    date: '2004-04-12'
+  - description: GOOD FRIDAY
+    date: '2005-03-25'
+  - description: EASTER MONDAY
+    date: '2005-03-28'
+  - description: BOXING DAY (26 DEC)
+    date: '2005-12-26'
+  - description: GOOD FRIDAY
+    date: '2006-04-14'
+  - description: EASTER MONDAY
+    date: '2006-04-17'
+  - description: LABOUR DAY (01 MAY)
+    date: '2006-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2006-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2006-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2007-01-01'
+  - description: GOOD FRIDAY
+    date: '2007-04-06'
+  - description: EASTER MONDAY
+    date: '2007-04-09'
+  - description: LABOUR DAY (01 MAY)
+    date: '2007-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2007-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2007-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2008-01-01'
+  - description: GOOD FRIDAY
+    date: '2008-03-21'
+  - description: EASTER MONDAY
+    date: '2008-03-24'
+  - description: LABOUR DAY (01 MAY)
+    date: '2008-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2008-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2008-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2009-01-01'
+  - description: GOOD FRIDAY
+    date: '2009-04-10'
+  - description: EASTER MONDAY
+    date: '2009-04-13'
+  - description: LABOUR DAY (01 MAY)
+    date: '2009-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2009-12-25'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2010-01-01'
+  - description: GOOD FRIDAY
+    date: '2010-04-02'
+  - description: EASTER MONDAY
+    date: '2010-04-05'
+  - description: GOOD FRIDAY
+    date: '2011-04-22'
+  - description: EASTER MONDAY
+    date: '2011-04-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2011-12-26'
+  - description: GOOD FRIDAY
+    date: '2012-04-06'
+  - description: EASTER MONDAY
+    date: '2012-04-09'
+  - description: LABOUR DAY (01 MAY)
+    date: '2012-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2012-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2012-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2013-01-01'
+  - description: GOOD FRIDAY
+    date: '2013-03-29'
+  - description: EASTER MONDAY
+    date: '2013-04-01'
+  - description: LABOUR DAY (01 MAY)
+    date: '2013-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2013-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2013-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2014-01-01'
+  - description: GOOD FRIDAY
+    date: '2014-04-18'
+  - description: EASTER MONDAY
+    date: '2014-04-21'
+  - description: LABOUR DAY (01 MAY)
+    date: '2014-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2014-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2014-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2015-01-01'
+  - description: GOOD FRIDAY
+    date: '2015-04-03'
+  - description: EASTER MONDAY
+    date: '2015-04-06'
+  - description: LABOUR DAY (01 MAY)
+    date: '2015-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2015-12-25'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2016-01-01'
+  - description: GOOD FRIDAY
+    date: '2016-03-25'
+  - description: EASTER MONDAY
+    date: '2016-03-28'
+  - description: BOXING DAY (26 DEC)
+    date: '2016-12-26'
+  - description: GOOD FRIDAY
+    date: '2017-04-14'
+  - description: EASTER MONDAY
+    date: '2017-04-17'
+  - description: LABOUR DAY (01 MAY)
+    date: '2017-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2017-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2017-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2018-01-01'
+  - description: GOOD FRIDAY
+    date: '2018-03-30'
+  - description: EASTER MONDAY
+    date: '2018-04-02'
+  - description: LABOUR DAY (01 MAY)
+    date: '2018-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2018-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2018-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2019-01-01'
+  - description: GOOD FRIDAY
+    date: '2019-04-19'
+  - description: EASTER MONDAY
+    date: '2019-04-22'
+  - description: LABOUR DAY (01 MAY)
+    date: '2019-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2019-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2019-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2020-01-01'
+  - description: GOOD FRIDAY
+    date: '2020-04-10'
+  - description: EASTER MONDAY
+    date: '2020-04-13'
+  - description: LABOUR DAY (01 MAY)
+    date: '2020-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2020-12-25'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2021-01-01'
+  - description: GOOD FRIDAY
+    date: '2021-04-02'
+  - description: EASTER MONDAY
+    date: '2021-04-05'
+  - description: GOOD FRIDAY
+    date: '2022-04-15'
+  - description: EASTER MONDAY
+    date: '2022-04-18'
+  - description: BOXING DAY (26 DEC)
+    date: '2022-12-26'
+  - description: GOOD FRIDAY
+    date: '2023-04-07'
+  - description: EASTER MONDAY
+    date: '2023-04-10'
+  - description: LABOUR DAY (01 MAY)
+    date: '2023-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2023-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2023-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2024-01-01'
+  - description: GOOD FRIDAY
+    date: '2024-03-29'
+  - description: EASTER MONDAY
+    date: '2024-04-01'
+  - description: LABOUR DAY (01 MAY)
+    date: '2024-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2024-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2024-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2025-01-01'
+  - description: GOOD FRIDAY
+    date: '2025-04-18'
+  - description: EASTER MONDAY
+    date: '2025-04-21'
+  - description: LABOUR DAY (01 MAY)
+    date: '2025-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2025-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2025-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2026-01-01'
+  - description: GOOD FRIDAY
+    date: '2026-04-03'
+  - description: EASTER MONDAY
+    date: '2026-04-06'
+  - description: LABOUR DAY (01 MAY)
+    date: '2026-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2026-12-25'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2027-01-01'
+  - description: GOOD FRIDAY
+    date: '2027-03-26'
+  - description: EASTER MONDAY
+    date: '2027-03-29'
+  - description: GOOD FRIDAY
+    date: '2028-04-14'
+  - description: EASTER MONDAY
+    date: '2028-04-17'
+  - description: LABOUR DAY (01 MAY)
+    date: '2028-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2028-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2028-12-26'
+  - description: NEW YEARS DAY (01JAN)
+    date: '2029-01-01'
+  - description: GOOD FRIDAY
+    date: '2029-03-30'
+  - description: EASTER MONDAY
+    date: '2029-04-02'
+  - description: LABOUR DAY (01 MAY)
+    date: '2029-05-01'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2029-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-05-01'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: Japan
+  isDefault: true
+  holidays:
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2000-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2000-01-10'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2000-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2000-03-20'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2000-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2000-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2000-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2000-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2000-09-15'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2000-10-09'
+  - description: CULTURE DAY (3 NOV)
+    date: '2000-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2000-11-23'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2001-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2001-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2001-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2001-01-08'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2001-02-12'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2001-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2001-04-30'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2001-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2001-05-04'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2001-07-20'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2001-09-24'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2001-10-08'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2001-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2001-12-24'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2001-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2002-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2002-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2002-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2002-01-14'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2002-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2002-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2002-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2002-05-03'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2002-05-06'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2002-09-16'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2002-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2002-10-14'
+  - description: CULTURE DAY (3 NOV)
+    date: '2002-11-04'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2002-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2002-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2003-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2003-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2003-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2003-01-13'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2003-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2003-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2003-04-29'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2003-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2003-07-21'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2003-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2003-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2003-10-13'
+  - description: CULTURE DAY (3 NOV)
+    date: '2003-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2003-11-24'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2003-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2003-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2004-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2004-01-02'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2004-01-12'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2004-02-11'
+  - description: GREENERY DAY (29 APR)
+    date: '2004-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2004-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2004-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2004-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2004-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2004-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2004-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2004-10-11'
+  - description: CULTURE DAY (3 NOV)
+    date: '2004-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2004-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2004-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2004-12-31'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2005-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2005-01-10'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2005-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2005-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2005-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2005-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2005-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2005-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2005-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2005-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2005-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2005-10-10'
+  - description: CULTURE DAY (3 NOV)
+    date: '2005-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2005-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2005-12-23'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2006-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2006-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2006-01-09'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2006-03-21'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2006-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2006-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2006-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2006-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2006-09-15'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2006-10-09'
+  - description: CULTURE DAY (3 NOV)
+    date: '2006-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2006-11-23'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2007-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2007-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2007-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2007-01-08'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2007-02-12'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2007-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2007-04-30'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2007-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2007-05-04'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2007-07-20'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2007-09-24'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2007-10-08'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2007-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2007-12-24'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2007-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2008-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2008-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2008-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2008-01-14'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2008-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2008-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2008-04-29'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2008-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2008-07-21'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2008-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2008-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2008-10-13'
+  - description: CULTURE DAY (3 NOV)
+    date: '2008-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2008-11-24'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2008-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2008-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2009-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2009-01-02'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2009-01-12'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2009-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2009-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2009-04-29'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2009-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2009-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2009-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2009-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2009-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2009-10-12'
+  - description: CULTURE DAY (3 NOV)
+    date: '2009-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2009-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2009-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2009-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2010-01-01'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2010-01-11'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2010-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2010-03-22'
+  - description: GREENERY DAY (29 APR)
+    date: '2010-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2010-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2010-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2010-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2010-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2010-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2010-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2010-10-11'
+  - description: CULTURE DAY (3 NOV)
+    date: '2010-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2010-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2010-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2010-12-31'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2011-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2011-01-10'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2011-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2011-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2011-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2011-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2011-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2011-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2011-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2011-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2011-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2011-10-10'
+  - description: CULTURE DAY (3 NOV)
+    date: '2011-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2011-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2011-12-23'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2012-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2012-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2012-01-09'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2012-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2012-04-30'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2012-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2012-05-04'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2012-07-20'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2012-09-24'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2012-10-08'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2012-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2012-12-24'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2012-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2013-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2013-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2013-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2013-01-14'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2013-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2013-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2013-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2013-05-03'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2013-05-06'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2013-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2013-09-16'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2013-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2013-10-14'
+  - description: CULTURE DAY (3 NOV)
+    date: '2013-11-04'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2013-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2013-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2014-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2014-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2014-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2014-01-13'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2014-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2014-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2014-04-29'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2014-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2014-07-21'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2014-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2014-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2014-10-13'
+  - description: CULTURE DAY (3 NOV)
+    date: '2014-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2014-11-24'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2014-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2014-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2015-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2015-01-02'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2015-01-12'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2015-02-11'
+  - description: GREENERY DAY (29 APR)
+    date: '2015-04-29'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2015-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2015-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2015-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2015-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2015-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2015-10-12'
+  - description: CULTURE DAY (3 NOV)
+    date: '2015-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2015-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2015-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2015-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2016-01-01'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2016-01-11'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2016-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2016-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2016-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2016-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2016-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2016-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2016-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2016-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2016-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2016-10-10'
+  - description: CULTURE DAY (3 NOV)
+    date: '2016-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2016-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2016-12-23'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2017-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2017-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2017-01-09'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2017-03-20'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2017-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2017-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2017-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2017-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2017-09-15'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2017-10-09'
+  - description: CULTURE DAY (3 NOV)
+    date: '2017-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2017-11-23'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2018-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2018-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2018-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2018-01-08'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2018-02-12'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2018-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2018-04-30'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2018-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2018-05-04'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2018-07-20'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2018-09-24'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2018-10-08'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2018-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2018-12-24'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2018-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2019-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2019-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2019-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2019-01-14'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2019-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2019-03-21'
+  - description: GREENERY DAY (29 APR)
+    date: '2019-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2019-05-03'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2019-05-06'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2019-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2019-09-16'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2019-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2019-10-14'
+  - description: CULTURE DAY (3 NOV)
+    date: '2019-11-04'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2019-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2019-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2020-01-01'
+  - description: NEW YEAR'S HOLIDAY (2 JAN)
+    date: '2020-01-02'
+  - description: BANK HOLIDAY ( 3 JAN)
+    date: '2020-01-03'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2020-01-13'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2020-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2020-03-20'
+  - description: GREENERY DAY (29 APR)
+    date: '2020-04-29'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2020-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2020-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2020-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2020-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2020-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2020-10-12'
+  - description: CULTURE DAY (3 NOV)
+    date: '2020-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2020-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2020-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2020-12-31'
+  - description: NEW YEAR'S DAY ( 1 JAN)
+    date: '2021-01-01'
+  - description: COMING OF AGE DAY (15JAN)
+    date: '2021-01-11'
+  - description: NATIONAL FOUNDATION DAY (11 FEB)
+    date: '2021-02-11'
+  - description: VERNAL EQUINOX DAY (20 MAR)
+    date: '2021-03-22'
+  - description: GREENERY DAY (29 APR)
+    date: '2021-04-29'
+  - description: CONSTITUTION MEMORIAL DAY (3 MAY)
+    date: '2021-05-03'
+  - description: NATIONAL HOLIDAY (4 MAY)
+    date: '2021-05-04'
+  - description: CHILDREN'S DAY (5 MAY)
+    date: '2021-05-05'
+  - description: ' MARINE DAY (20JUL)'
+    date: '2021-07-20'
+  - description: RESPECT FOR THE AGE DAY (15SEP)
+    date: '2021-09-15'
+  - description: AUTUMNAL EQUINOX DAY (23SEP)
+    date: '2021-09-23'
+  - description: HEALTH SPORTS DAY (9OCT)
+    date: '2021-10-11'
+  - description: CULTURE DAY (3 NOV)
+    date: '2021-11-03'
+  - description: LABOR THANKSGIVING DAY (23NOV)
+    date: '2021-11-23'
+  - description: EMPEROR'S BIRTHDAY (23 DEC)
+    date: '2021-12-23'
+  - description: BANK HOLIDAY (31 DEC)
+    date: '2021-12-31'
+  - description: ''
+    date: '2022-01-03'
+  - description: ''
+    date: '2022-02-11'
+  - description: ''
+    date: '2022-03-21'
+  - description: ''
+    date: '2022-04-29'
+  - description: ''
+    date: '2022-05-03'
+  - description: ''
+    date: '2022-05-04'
+  - description: ''
+    date: '2022-05-05'
+  - description: ''
+    date: '2022-07-20'
+  - description: ''
+    date: '2022-09-15'
+  - description: ''
+    date: '2022-09-21'
+  - description: ''
+    date: '2022-10-10'
+  - description: ''
+    date: '2022-11-03'
+  - description: ''
+    date: '2022-11-23'
+  - description: ''
+    date: '2022-12-23'
+  - description: ''
+    date: '2023-01-02'
+  - description: ''
+    date: '2023-01-03'
+  - description: ''
+    date: '2023-03-21'
+  - description: ''
+    date: '2023-05-03'
+  - description: ''
+    date: '2023-05-04'
+  - description: ''
+    date: '2023-05-05'
+  - description: ''
+    date: '2023-07-20'
+  - description: ''
+    date: '2023-09-15'
+  - description: ''
+    date: '2023-09-21'
+  - description: ''
+    date: '2023-10-10'
+  - description: ''
+    date: '2023-11-03'
+  - description: ''
+    date: '2023-11-23'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-01-02'
+  - description: ''
+    date: '2024-01-03'
+  - description: ''
+    date: '2024-03-21'
+  - description: ''
+    date: '2024-04-29'
+  - description: ''
+    date: '2024-05-03'
+  - description: ''
+    date: '2024-10-10'
+  - description: ''
+    date: '2024-12-23'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-01-02'
+  - description: ''
+    date: '2025-01-03'
+  - description: ''
+    date: '2025-02-11'
+  - description: ''
+    date: '2025-03-21'
+  - description: ''
+    date: '2025-04-29'
+  - description: ''
+    date: '2025-05-05'
+  - description: ''
+    date: '2025-09-15'
+  - description: ''
+    date: '2025-10-10'
+  - description: ''
+    date: '2025-11-03'
+  - description: ''
+    date: '2025-12-23'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-01-02'
+  - description: ''
+    date: '2026-02-11'
+  - description: ''
+    date: '2026-04-29'
+  - description: ''
+    date: '2026-05-04'
+  - description: ''
+    date: '2026-05-05'
+  - description: ''
+    date: '2026-07-20'
+  - description: ''
+    date: '2026-09-15'
+  - description: ''
+    date: '2026-09-21'
+  - description: ''
+    date: '2026-11-03'
+  - description: ''
+    date: '2026-11-23'
+  - description: ''
+    date: '2026-12-23'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-02-11'
+  - description: ''
+    date: '2027-04-29'
+  - description: ''
+    date: '2027-05-03'
+  - description: ''
+    date: '2027-05-04'
+  - description: ''
+    date: '2027-05-05'
+  - description: ''
+    date: '2027-07-20'
+  - description: ''
+    date: '2027-09-15'
+  - description: ''
+    date: '2027-09-21'
+  - description: ''
+    date: '2027-11-03'
+  - description: ''
+    date: '2027-11-23'
+  - description: ''
+    date: '2027-12-23'
+  - description: ''
+    date: '2028-01-03'
+  - description: ''
+    date: '2028-02-11'
+  - description: ''
+    date: '2028-03-21'
+  - description: ''
+    date: '2028-05-03'
+  - description: ''
+    date: '2028-05-04'
+  - description: ''
+    date: '2028-05-05'
+  - description: ''
+    date: '2028-07-20'
+  - description: ''
+    date: '2028-09-15'
+  - description: ''
+    date: '2028-09-21'
+  - description: ''
+    date: '2028-10-10'
+  - description: ''
+    date: '2028-11-03'
+  - description: ''
+    date: '2028-11-23'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-01-02'
+  - description: ''
+    date: '2029-01-03'
+  - description: ''
+    date: '2029-03-21'
+  - description: ''
+    date: '2029-05-03'
+  - description: ''
+    date: '2029-05-04'
+  - description: ''
+    date: '2029-07-20'
+  - description: ''
+    date: '2029-09-21'
+  - description: ''
+    date: '2029-10-10'
+  - description: ''
+    date: '2029-11-23'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-01-02'
+  - description: ''
+    date: '2030-01-03'
+  - description: ''
+    date: '2030-02-11'
+  - description: ''
+    date: '2030-03-21'
+  - description: ''
+    date: '2030-04-29'
+  - description: ''
+    date: '2030-05-03'
+  - description: ''
+    date: '2030-10-10'
+  - description: ''
+    date: '2030-12-23'
+- name: NewZealand
+  isDefault: true
+  holidays:
+  - description: NEW YEAR'S DAY
+    date: '2000-01-03'
+  - description: DAY AFTER NEW YEAR
+    date: '2000-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2000-01-24'
+  - description: GOOD FRIDAY
+    date: '2000-04-21'
+  - description: EASTER MONDAY
+    date: '2000-04-24'
+  - description: ANZAC DAY (25 APR)
+    date: '2000-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2000-06-05'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2000-10-23'
+  - description: CHRISTMAS DAY
+    date: '2000-12-25'
+  - description: BOXING DAY
+    date: '2000-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2001-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2001-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2001-01-22'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2001-02-06'
+  - description: GOOD FRIDAY
+    date: '2001-04-13'
+  - description: EASTER MONDAY
+    date: '2001-04-16'
+  - description: ANZAC DAY (25 APR)
+    date: '2001-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2001-06-04'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2001-10-22'
+  - description: CHRISTMAS DAY
+    date: '2001-12-25'
+  - description: BOXING DAY
+    date: '2001-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2002-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2002-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2002-01-21'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2002-02-06'
+  - description: GOOD FRIDAY
+    date: '2002-03-29'
+  - description: EASTER MONDAY
+    date: '2002-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2002-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2002-06-03'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2002-10-28'
+  - description: CHRISTMAS DAY
+    date: '2002-12-25'
+  - description: BOXING DAY
+    date: '2002-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2003-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2003-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2003-01-20'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2003-02-06'
+  - description: GOOD FRIDAY
+    date: '2003-04-18'
+  - description: EASTER MONDAY
+    date: '2003-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2003-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2003-06-02'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2003-10-27'
+  - description: CHRISTMAS DAY
+    date: '2003-12-25'
+  - description: BOXING DAY
+    date: '2003-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2004-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2004-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2004-01-19'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2004-02-06'
+  - description: GOOD FRIDAY
+    date: '2004-04-09'
+  - description: EASTER MONDAY
+    date: '2004-04-12'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2004-06-07'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2004-10-25'
+  - description: CHRISTMAS DAY
+    date: '2004-12-27'
+  - description: BOXING DAY
+    date: '2004-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2005-01-03'
+  - description: DAY AFTER NEW YEAR
+    date: '2005-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2005-01-24'
+  - description: GOOD FRIDAY
+    date: '2005-03-25'
+  - description: EASTER MONDAY
+    date: '2005-03-28'
+  - description: ANZAC DAY (25 APR)
+    date: '2005-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2005-06-06'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2005-10-24'
+  - description: CHRISTMAS DAY
+    date: '2005-12-26'
+  - description: BOXING DAY
+    date: '2005-12-27'
+  - description: NEW YEAR'S DAY
+    date: '2006-01-02'
+  - description: DAY AFTER NEW YEAR
+    date: '2006-01-03'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2006-01-23'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2006-02-06'
+  - description: GOOD FRIDAY
+    date: '2006-04-14'
+  - description: EASTER MONDAY
+    date: '2006-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2006-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2006-06-05'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2006-10-23'
+  - description: CHRISTMAS DAY
+    date: '2006-12-25'
+  - description: BOXING DAY
+    date: '2006-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2007-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2007-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2007-01-22'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2007-02-06'
+  - description: GOOD FRIDAY
+    date: '2007-04-06'
+  - description: EASTER MONDAY
+    date: '2007-04-09'
+  - description: ANZAC DAY (25 APR)
+    date: '2007-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2007-06-04'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2007-10-22'
+  - description: CHRISTMAS DAY
+    date: '2007-12-25'
+  - description: BOXING DAY
+    date: '2007-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2008-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2008-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2008-01-21'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2008-02-06'
+  - description: GOOD FRIDAY
+    date: '2008-03-21'
+  - description: EASTER MONDAY
+    date: '2008-03-24'
+  - description: ANZAC DAY (25 APR)
+    date: '2008-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2008-06-02'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2008-10-27'
+  - description: CHRISTMAS DAY
+    date: '2008-12-25'
+  - description: BOXING DAY
+    date: '2008-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2009-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2009-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2009-01-19'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2009-02-06'
+  - description: GOOD FRIDAY
+    date: '2009-04-10'
+  - description: EASTER MONDAY
+    date: '2009-04-13'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2009-06-01'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2009-10-26'
+  - description: CHRISTMAS DAY
+    date: '2009-12-25'
+  - description: BOXING DAY
+    date: '2009-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2010-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2010-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2010-01-18'
+  - description: GOOD FRIDAY
+    date: '2010-04-02'
+  - description: ANZAC DAY (25 APR)
+    date: '2010-04-05'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2010-06-07'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2010-10-25'
+  - description: CHRISTMAS DAY
+    date: '2010-12-27'
+  - description: BOXING DAY
+    date: '2010-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2011-01-03'
+  - description: DAY AFTER NEW YEAR
+    date: '2011-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2011-01-24'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2011-02-06'
+  - description: GOOD FRIDAY
+    date: '2011-04-22'
+  - description: EASTER MONDAY
+    date: '2011-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2011-06-06'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2011-10-24'
+  - description: CHRISTMAS DAY
+    date: '2011-12-26'
+  - description: BOXING DAY
+    date: '2011-12-27'
+  - description: NEW YEAR'S DAY
+    date: '2012-01-02'
+  - description: DAY AFTER NEW YEAR
+    date: '2012-01-03'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2012-01-23'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2012-02-06'
+  - description: GOOD FRIDAY
+    date: '2012-04-06'
+  - description: EASTER MONDAY
+    date: '2012-04-09'
+  - description: ANZAC DAY (25 APR)
+    date: '2012-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2012-06-04'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2012-10-22'
+  - description: CHRISTMAS DAY
+    date: '2012-12-25'
+  - description: BOXING DAY
+    date: '2012-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2013-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2013-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2013-01-21'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2013-02-06'
+  - description: GOOD FRIDAY
+    date: '2013-03-29'
+  - description: EASTER MONDAY
+    date: '2013-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2013-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2013-06-03'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2013-10-28'
+  - description: CHRISTMAS DAY
+    date: '2013-12-25'
+  - description: BOXING DAY
+    date: '2013-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2014-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2014-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2014-01-20'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2014-02-06'
+  - description: GOOD FRIDAY
+    date: '2014-04-18'
+  - description: EASTER MONDAY
+    date: '2014-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2014-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2014-06-02'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2014-10-27'
+  - description: CHRISTMAS DAY
+    date: '2014-12-25'
+  - description: BOXING DAY
+    date: '2014-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2015-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2015-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2015-01-19'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2015-02-06'
+  - description: GOOD FRIDAY
+    date: '2015-04-03'
+  - description: EASTER MONDAY
+    date: '2015-04-06'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2015-06-01'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2015-10-26'
+  - description: CHRISTMAS DAY
+    date: '2015-12-25'
+  - description: BOXING DAY
+    date: '2015-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2016-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2016-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2016-01-25'
+  - description: GOOD FRIDAY
+    date: '2016-03-25'
+  - description: EASTER MONDAY
+    date: '2016-03-28'
+  - description: ANZAC DAY (25 APR)
+    date: '2016-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2016-06-06'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2016-10-24'
+  - description: CHRISTMAS DAY
+    date: '2016-12-26'
+  - description: BOXING DAY
+    date: '2016-12-27'
+  - description: NEW YEAR'S DAY
+    date: '2017-01-02'
+  - description: DAY AFTER NEW YEAR
+    date: '2017-01-03'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2017-01-23'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2017-02-06'
+  - description: GOOD FRIDAY
+    date: '2017-04-14'
+  - description: EASTER MONDAY
+    date: '2017-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2017-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2017-06-05'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2017-10-23'
+  - description: CHRISTMAS DAY
+    date: '2017-12-25'
+  - description: BOXING DAY
+    date: '2017-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2018-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2018-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2018-01-22'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2018-02-06'
+  - description: GOOD FRIDAY
+    date: '2018-03-30'
+  - description: EASTER MONDAY
+    date: '2018-04-02'
+  - description: ANZAC DAY (25 APR)
+    date: '2018-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2018-06-04'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2018-10-22'
+  - description: CHRISTMAS DAY
+    date: '2018-12-25'
+  - description: BOXING DAY
+    date: '2018-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2019-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2019-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2019-01-21'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2019-02-06'
+  - description: GOOD FRIDAY
+    date: '2019-04-19'
+  - description: EASTER MONDAY
+    date: '2019-04-22'
+  - description: ANZAC DAY (25 APR)
+    date: '2019-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2019-06-03'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2019-10-28'
+  - description: CHRISTMAS DAY
+    date: '2019-12-25'
+  - description: BOXING DAY
+    date: '2019-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2020-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2020-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2020-01-20'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2020-02-06'
+  - description: GOOD FRIDAY
+    date: '2020-04-10'
+  - description: EASTER MONDAY
+    date: '2020-04-13'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2020-06-01'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2020-10-26'
+  - description: CHRISTMAS DAY
+    date: '2020-12-25'
+  - description: BOXING DAY
+    date: '2020-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2021-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2021-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2021-01-25'
+  - description: GOOD FRIDAY
+    date: '2021-04-02'
+  - description: EASTER MONDAY
+    date: '2021-04-05'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2021-06-07'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2021-10-25'
+  - description: CHRISTMAS DAY
+    date: '2021-12-27'
+  - description: BOXING DAY
+    date: '2021-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2022-01-03'
+  - description: DAY AFTER NEW YEAR
+    date: '2022-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2022-01-24'
+  - description: GOOD FRIDAY
+    date: '2022-04-15'
+  - description: EASTER MONDAY
+    date: '2022-04-18'
+  - description: ANZAC DAY (25 APR)
+    date: '2022-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2022-06-06'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2022-10-24'
+  - description: CHRISTMAS DAY
+    date: '2022-12-26'
+  - description: BOXING DAY
+    date: '2022-12-27'
+  - description: NEW YEAR'S DAY
+    date: '2023-01-02'
+  - description: DAY AFTER NEW YEAR
+    date: '2023-01-03'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2023-01-23'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2023-02-06'
+  - description: GOOD FRIDAY
+    date: '2023-04-07'
+  - description: EASTER MONDAY
+    date: '2023-04-10'
+  - description: ANZAC DAY (25 APR)
+    date: '2023-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2023-06-05'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2023-10-23'
+  - description: CHRISTMAS DAY
+    date: '2023-12-25'
+  - description: BOXING DAY
+    date: '2023-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2024-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2024-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2024-01-22'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2024-02-06'
+  - description: GOOD FRIDAY
+    date: '2024-03-29'
+  - description: EASTER MONDAY
+    date: '2024-04-01'
+  - description: ANZAC DAY (25 APR)
+    date: '2024-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2024-06-03'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2024-10-28'
+  - description: CHRISTMAS DAY
+    date: '2024-12-25'
+  - description: BOXING DAY
+    date: '2024-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2025-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2025-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2025-01-20'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2025-02-06'
+  - description: GOOD FRIDAY
+    date: '2025-04-18'
+  - description: EASTER MONDAY
+    date: '2025-04-21'
+  - description: ANZAC DAY (25 APR)
+    date: '2025-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2025-06-02'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2025-10-27'
+  - description: CHRISTMAS DAY
+    date: '2025-12-25'
+  - description: BOXING DAY
+    date: '2025-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2026-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2026-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2026-01-19'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2026-02-06'
+  - description: GOOD FRIDAY
+    date: '2026-04-03'
+  - description: EASTER MONDAY
+    date: '2026-04-06'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2026-06-01'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2026-10-26'
+  - description: CHRISTMAS DAY
+    date: '2026-12-25'
+  - description: BOXING DAY
+    date: '2026-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2027-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2027-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2027-01-25'
+  - description: GOOD FRIDAY
+    date: '2027-03-26'
+  - description: EASTER MONDAY
+    date: '2027-03-29'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2027-06-07'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2027-10-25'
+  - description: CHRISTMAS DAY
+    date: '2027-12-27'
+  - description: BOXING DAY
+    date: '2027-12-28'
+  - description: NEW YEAR'S DAY
+    date: '2028-01-03'
+  - description: DAY AFTER NEW YEAR
+    date: '2028-01-04'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2028-01-24'
+  - description: GOOD FRIDAY
+    date: '2028-04-14'
+  - description: EASTER MONDAY
+    date: '2028-04-17'
+  - description: ANZAC DAY (25 APR)
+    date: '2028-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2028-06-05'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2028-10-23'
+  - description: CHRISTMAS DAY
+    date: '2028-12-25'
+  - description: BOXING DAY
+    date: '2028-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2029-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2029-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2029-01-22'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2029-02-06'
+  - description: GOOD FRIDAY
+    date: '2029-03-30'
+  - description: EASTER MONDAY
+    date: '2029-04-02'
+  - description: ANZAC DAY (25 APR)
+    date: '2029-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2029-06-04'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2029-10-22'
+  - description: CHRISTMAS DAY
+    date: '2029-12-25'
+  - description: BOXING DAY
+    date: '2029-12-26'
+  - description: NEW YEAR'S DAY
+    date: '2030-01-01'
+  - description: DAY AFTER NEW YEAR
+    date: '2030-01-02'
+  - description: WELLINGTON ANNIVERSARY DAY (22ND JAN OR THE NEARES
+    date: '2030-01-21'
+  - description: WAITANGI DAY (6 FEB)
+    date: '2030-02-06'
+  - description: GOOD FRIDAY
+    date: '2030-04-19'
+  - description: EASTER MONDAY
+    date: '2030-04-22'
+  - description: ANZAC DAY (25 APR)
+    date: '2030-04-25'
+  - description: QUEENS BIRTHDAY ( 1ST MONDAY IN JUNE)
+    date: '2030-06-03'
+  - description: LABOUR DAY ( 4TH MONDAY IN OCTOBER)
+    date: '2030-10-28'
+  - description: CHRISTMAS DAY
+    date: '2030-12-25'
+  - description: BOXING DAY
+    date: '2030-12-26'
+- name: Norway
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2005-01-01'
+  - description: ''
+    date: '2005-03-25'
+  - description: ''
+    date: '2005-03-28'
+  - description: ''
+    date: '2005-12-25'
+  - description: ''
+    date: '2005-12-26'
+  - description: ''
+    date: '2006-01-01'
+  - description: ''
+    date: '2006-04-14'
+  - description: ''
+    date: '2006-04-17'
+  - description: ''
+    date: '2006-12-25'
+  - description: ''
+    date: '2006-12-26'
+  - description: ''
+    date: '2007-01-01'
+  - description: ''
+    date: '2007-04-06'
+  - description: ''
+    date: '2007-04-09'
+  - description: ''
+    date: '2007-12-25'
+  - description: ''
+    date: '2007-12-26'
+  - description: ''
+    date: '2008-01-01'
+  - description: ''
+    date: '2008-03-21'
+  - description: ''
+    date: '2008-03-24'
+  - description: ''
+    date: '2008-12-25'
+  - description: ''
+    date: '2008-12-26'
+  - description: ''
+    date: '2009-01-01'
+  - description: ''
+    date: '2009-04-10'
+  - description: ''
+    date: '2009-04-13'
+  - description: ''
+    date: '2009-12-25'
+  - description: ''
+    date: '2009-12-26'
+  - description: ''
+    date: '2010-01-01'
+  - description: ''
+    date: '2010-04-02'
+  - description: ''
+    date: '2010-04-05'
+  - description: ''
+    date: '2010-12-25'
+  - description: ''
+    date: '2010-12-26'
+  - description: ''
+    date: '2011-01-01'
+  - description: ''
+    date: '2011-04-22'
+  - description: ''
+    date: '2011-04-25'
+  - description: ''
+    date: '2011-12-25'
+  - description: ''
+    date: '2011-12-26'
+  - description: ''
+    date: '2012-01-01'
+  - description: ''
+    date: '2012-04-06'
+  - description: ''
+    date: '2012-04-09'
+  - description: ''
+    date: '2012-12-25'
+  - description: ''
+    date: '2012-12-26'
+  - description: ''
+    date: '2013-01-01'
+  - description: ''
+    date: '2013-03-29'
+  - description: ''
+    date: '2013-04-01'
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-04-18'
+  - description: ''
+    date: '2014-04-21'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-04-03'
+  - description: ''
+    date: '2015-04-06'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-03-25'
+  - description: ''
+    date: '2016-03-28'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2017-01-01'
+  - description: ''
+    date: '2017-04-14'
+  - description: ''
+    date: '2017-04-17'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-03-30'
+  - description: ''
+    date: '2018-04-02'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-04-19'
+  - description: ''
+    date: '2019-04-22'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-04-10'
+  - description: ''
+    date: '2020-04-13'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-04-05'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-04-15'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-04-07'
+  - description: ''
+    date: '2023-04-10'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-04-01'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-04-21'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-04-06'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-03-29'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-04-17'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-04-02'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: Sweden
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2006-01-01'
+  - description: ''
+    date: '2006-01-06'
+  - description: ''
+    date: '2006-04-14'
+  - description: ''
+    date: '2006-04-17'
+  - description: ''
+    date: '2006-05-01'
+  - description: ''
+    date: '2006-05-25'
+  - description: ''
+    date: '2006-06-05'
+  - description: ''
+    date: '2006-06-23'
+  - description: ''
+    date: '2006-12-24'
+  - description: ''
+    date: '2006-12-25'
+  - description: ''
+    date: '2006-12-26'
+  - description: ''
+    date: '2006-12-31'
+  - description: ''
+    date: '2007-01-01'
+  - description: ''
+    date: '2007-01-06'
+  - description: ''
+    date: '2007-04-06'
+  - description: ''
+    date: '2007-04-09'
+  - description: ''
+    date: '2007-05-01'
+  - description: ''
+    date: '2007-05-17'
+  - description: ''
+    date: '2007-05-28'
+  - description: ''
+    date: '2007-06-22'
+  - description: ''
+    date: '2007-12-24'
+  - description: ''
+    date: '2007-12-25'
+  - description: ''
+    date: '2007-12-26'
+  - description: ''
+    date: '2007-12-31'
+  - description: ''
+    date: '2008-01-01'
+  - description: ''
+    date: '2008-01-06'
+  - description: ''
+    date: '2008-03-21'
+  - description: ''
+    date: '2008-03-24'
+  - description: ''
+    date: '2008-05-01'
+  - description: ''
+    date: '2008-05-01'
+  - description: ''
+    date: '2008-05-12'
+  - description: ''
+    date: '2008-06-20'
+  - description: ''
+    date: '2008-12-24'
+  - description: ''
+    date: '2008-12-25'
+  - description: ''
+    date: '2008-12-26'
+  - description: ''
+    date: '2008-12-31'
+  - description: ''
+    date: '2009-01-01'
+  - description: ''
+    date: '2009-01-06'
+  - description: ''
+    date: '2009-04-10'
+  - description: ''
+    date: '2009-04-13'
+  - description: ''
+    date: '2009-05-01'
+  - description: ''
+    date: '2009-05-21'
+  - description: ''
+    date: '2009-06-01'
+  - description: ''
+    date: '2009-06-19'
+  - description: ''
+    date: '2009-12-24'
+  - description: ''
+    date: '2009-12-25'
+  - description: ''
+    date: '2009-12-26'
+  - description: ''
+    date: '2009-12-31'
+  - description: ''
+    date: '2010-01-01'
+  - description: ''
+    date: '2010-01-06'
+  - description: ''
+    date: '2010-04-02'
+  - description: ''
+    date: '2010-04-05'
+  - description: ''
+    date: '2010-05-01'
+  - description: ''
+    date: '2010-05-13'
+  - description: ''
+    date: '2010-05-24'
+  - description: ''
+    date: '2010-06-25'
+  - description: ''
+    date: '2010-12-24'
+  - description: ''
+    date: '2010-12-25'
+  - description: ''
+    date: '2010-12-26'
+  - description: ''
+    date: '2010-12-31'
+  - description: ''
+    date: '2011-01-01'
+  - description: ''
+    date: '2011-01-06'
+  - description: ''
+    date: '2011-04-22'
+  - description: ''
+    date: '2011-04-25'
+  - description: ''
+    date: '2011-05-01'
+  - description: ''
+    date: '2011-06-02'
+  - description: ''
+    date: '2011-06-13'
+  - description: ''
+    date: '2011-12-24'
+  - description: ''
+    date: '2011-12-25'
+  - description: ''
+    date: '2011-12-26'
+  - description: ''
+    date: '2011-12-31'
+  - description: ''
+    date: '2012-01-01'
+  - description: ''
+    date: '2012-01-06'
+  - description: ''
+    date: '2012-04-06'
+  - description: ''
+    date: '2012-04-09'
+  - description: ''
+    date: '2012-05-01'
+  - description: ''
+    date: '2012-05-17'
+  - description: ''
+    date: '2012-05-28'
+  - description: ''
+    date: '2012-06-22'
+  - description: ''
+    date: '2012-12-24'
+  - description: ''
+    date: '2012-12-25'
+  - description: ''
+    date: '2012-12-26'
+  - description: ''
+    date: '2012-12-31'
+  - description: ''
+    date: '2013-01-01'
+  - description: ''
+    date: '2013-01-06'
+  - description: ''
+    date: '2013-03-29'
+  - description: ''
+    date: '2013-04-01'
+  - description: ''
+    date: '2013-05-01'
+  - description: ''
+    date: '2013-05-09'
+  - description: ''
+    date: '2013-05-20'
+  - description: ''
+    date: '2013-06-21'
+  - description: ''
+    date: '2013-12-24'
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2013-12-31'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-01-06'
+  - description: ''
+    date: '2014-04-18'
+  - description: ''
+    date: '2014-04-21'
+  - description: ''
+    date: '2014-05-01'
+  - description: ''
+    date: '2014-05-29'
+  - description: ''
+    date: '2014-06-09'
+  - description: ''
+    date: '2014-06-20'
+  - description: ''
+    date: '2014-12-24'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2014-12-31'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-01-06'
+  - description: ''
+    date: '2015-04-03'
+  - description: ''
+    date: '2015-04-06'
+  - description: ''
+    date: '2015-05-01'
+  - description: ''
+    date: '2015-05-14'
+  - description: ''
+    date: '2015-05-25'
+  - description: ''
+    date: '2015-06-19'
+  - description: ''
+    date: '2015-12-24'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2015-12-31'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-01-06'
+  - description: ''
+    date: '2016-03-25'
+  - description: ''
+    date: '2016-03-28'
+  - description: ''
+    date: '2016-05-01'
+  - description: ''
+    date: '2016-05-05'
+  - description: ''
+    date: '2016-05-16'
+  - description: ''
+    date: '2016-06-24'
+  - description: ''
+    date: '2016-12-24'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2016-12-31'
+  - description: ''
+    date: '2017-01-01'
+  - description: ''
+    date: '2017-01-06'
+  - description: ''
+    date: '2017-04-14'
+  - description: ''
+    date: '2017-04-17'
+  - description: ''
+    date: '2017-05-01'
+  - description: ''
+    date: '2017-05-25'
+  - description: ''
+    date: '2017-06-05'
+  - description: ''
+    date: '2017-06-23'
+  - description: ''
+    date: '2017-12-24'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2017-12-31'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-01-06'
+  - description: ''
+    date: '2018-03-30'
+  - description: ''
+    date: '2018-04-02'
+  - description: ''
+    date: '2018-05-01'
+  - description: ''
+    date: '2018-05-10'
+  - description: ''
+    date: '2018-05-21'
+  - description: ''
+    date: '2018-06-22'
+  - description: ''
+    date: '2018-12-24'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2018-12-31'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-01-06'
+  - description: ''
+    date: '2019-04-19'
+  - description: ''
+    date: '2019-04-22'
+  - description: ''
+    date: '2019-05-01'
+  - description: ''
+    date: '2019-05-30'
+  - description: ''
+    date: '2019-06-10'
+  - description: ''
+    date: '2019-06-21'
+  - description: ''
+    date: '2019-12-24'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2019-12-31'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-01-06'
+  - description: ''
+    date: '2020-04-10'
+  - description: ''
+    date: '2020-04-13'
+  - description: ''
+    date: '2020-05-01'
+  - description: ''
+    date: '2020-05-21'
+  - description: ''
+    date: '2020-06-01'
+  - description: ''
+    date: '2020-06-19'
+  - description: ''
+    date: '2020-12-24'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2020-12-31'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-01-06'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-04-05'
+  - description: ''
+    date: '2021-05-01'
+  - description: ''
+    date: '2021-05-13'
+  - description: ''
+    date: '2021-05-24'
+  - description: ''
+    date: '2021-06-25'
+  - description: ''
+    date: '2021-12-24'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2021-12-31'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-01-06'
+  - description: ''
+    date: '2022-04-15'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-05-01'
+  - description: ''
+    date: '2022-05-26'
+  - description: ''
+    date: '2022-06-06'
+  - description: ''
+    date: '2022-06-24'
+  - description: ''
+    date: '2022-12-24'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2022-12-31'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-01-06'
+  - description: ''
+    date: '2023-04-07'
+  - description: ''
+    date: '2023-04-10'
+  - description: ''
+    date: '2023-05-01'
+  - description: ''
+    date: '2023-05-18'
+  - description: ''
+    date: '2023-05-29'
+  - description: ''
+    date: '2023-06-23'
+  - description: ''
+    date: '2023-12-24'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2023-12-31'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-01-06'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-04-01'
+  - description: ''
+    date: '2024-05-01'
+  - description: ''
+    date: '2024-05-09'
+  - description: ''
+    date: '2024-05-20'
+  - description: ''
+    date: '2024-06-21'
+  - description: ''
+    date: '2024-12-24'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2024-12-31'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-01-06'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-04-21'
+  - description: ''
+    date: '2025-05-01'
+  - description: ''
+    date: '2025-05-29'
+  - description: ''
+    date: '2025-06-09'
+  - description: ''
+    date: '2025-06-20'
+  - description: ''
+    date: '2025-12-24'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2025-12-31'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-01-06'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-04-06'
+  - description: ''
+    date: '2026-05-01'
+  - description: ''
+    date: '2026-05-14'
+  - description: ''
+    date: '2026-05-25'
+  - description: ''
+    date: '2026-06-19'
+  - description: ''
+    date: '2026-12-24'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2026-12-31'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-01-06'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-03-29'
+  - description: ''
+    date: '2027-05-01'
+  - description: ''
+    date: '2027-05-06'
+  - description: ''
+    date: '2027-05-17'
+  - description: ''
+    date: '2027-06-25'
+  - description: ''
+    date: '2027-12-24'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2027-12-31'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-01-06'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-04-17'
+  - description: ''
+    date: '2028-05-01'
+  - description: ''
+    date: '2028-05-25'
+  - description: ''
+    date: '2028-06-05'
+  - description: ''
+    date: '2028-06-23'
+  - description: ''
+    date: '2028-12-24'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2028-12-31'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-01-06'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-04-02'
+  - description: ''
+    date: '2029-05-01'
+  - description: ''
+    date: '2029-05-10'
+  - description: ''
+    date: '2029-05-21'
+  - description: ''
+    date: '2029-06-22'
+  - description: ''
+    date: '2029-12-24'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2029-12-31'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-01-06'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-05-01'
+  - description: ''
+    date: '2030-05-30'
+  - description: ''
+    date: '2030-06-10'
+  - description: ''
+    date: '2030-06-21'
+  - description: ''
+    date: '2030-12-24'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+  - description: ''
+    date: '2030-12-31'
+- name: Switzerland
+  isDefault: true
+  holidays:
+  - description: ''
+    date: '2005-01-01'
+  - description: ''
+    date: '2005-01-02'
+  - description: ''
+    date: '2005-03-25'
+  - description: ''
+    date: '2005-03-28'
+  - description: ''
+    date: '2005-05-05'
+  - description: ''
+    date: '2005-05-16'
+  - description: ''
+    date: '2005-08-01'
+  - description: ''
+    date: '2005-12-25'
+  - description: ''
+    date: '2005-12-26'
+  - description: ''
+    date: '2006-01-01'
+  - description: ''
+    date: '2006-01-02'
+  - description: ''
+    date: '2006-04-14'
+  - description: ''
+    date: '2006-04-17'
+  - description: ''
+    date: '2006-05-25'
+  - description: ''
+    date: '2006-06-05'
+  - description: ''
+    date: '2006-08-01'
+  - description: ''
+    date: '2006-12-25'
+  - description: ''
+    date: '2006-12-26'
+  - description: ''
+    date: '2007-01-01'
+  - description: ''
+    date: '2007-01-02'
+  - description: ''
+    date: '2007-04-06'
+  - description: ''
+    date: '2007-04-09'
+  - description: ''
+    date: '2007-05-17'
+  - description: ''
+    date: '2007-05-28'
+  - description: ''
+    date: '2007-06-07'
+  - description: ''
+    date: '2007-08-01'
+  - description: ''
+    date: '2007-12-25'
+  - description: ''
+    date: '2007-12-26'
+  - description: ''
+    date: '2008-01-01'
+  - description: ''
+    date: '2008-01-02'
+  - description: ''
+    date: '2008-03-21'
+  - description: ''
+    date: '2008-03-24'
+  - description: ''
+    date: '2008-05-12'
+  - description: ''
+    date: '2008-05-22'
+  - description: ''
+    date: '2008-08-01'
+  - description: ''
+    date: '2008-12-25'
+  - description: ''
+    date: '2008-12-26'
+  - description: ''
+    date: '2009-01-01'
+  - description: ''
+    date: '2009-01-02'
+  - description: ''
+    date: '2009-04-10'
+  - description: ''
+    date: '2009-04-13'
+  - description: ''
+    date: '2009-05-21'
+  - description: ''
+    date: '2009-06-01'
+  - description: ''
+    date: '2009-06-11'
+  - description: ''
+    date: '2009-08-01'
+  - description: ''
+    date: '2009-12-25'
+  - description: ''
+    date: '2009-12-26'
+  - description: ''
+    date: '2010-01-01'
+  - description: ''
+    date: '2010-01-02'
+  - description: ''
+    date: '2010-04-02'
+  - description: ''
+    date: '2010-04-05'
+  - description: ''
+    date: '2010-05-13'
+  - description: ''
+    date: '2010-05-24'
+  - description: ''
+    date: '2010-06-03'
+  - description: ''
+    date: '2010-08-01'
+  - description: ''
+    date: '2010-12-25'
+  - description: ''
+    date: '2010-12-26'
+  - description: ''
+    date: '2011-01-01'
+  - description: ''
+    date: '2011-01-02'
+  - description: ''
+    date: '2011-04-22'
+  - description: ''
+    date: '2011-04-25'
+  - description: ''
+    date: '2011-06-02'
+  - description: ''
+    date: '2011-06-13'
+  - description: ''
+    date: '2011-08-01'
+  - description: ''
+    date: '2011-12-25'
+  - description: ''
+    date: '2011-12-26'
+  - description: ''
+    date: '2012-01-01'
+  - description: ''
+    date: '2012-01-02'
+  - description: ''
+    date: '2012-04-06'
+  - description: ''
+    date: '2012-04-09'
+  - description: ''
+    date: '2012-05-17'
+  - description: ''
+    date: '2012-05-28'
+  - description: ''
+    date: '2012-08-01'
+  - description: ''
+    date: '2012-12-25'
+  - description: ''
+    date: '2012-12-26'
+  - description: ''
+    date: '2013-01-01'
+  - description: ''
+    date: '2013-01-02'
+  - description: ''
+    date: '2013-03-29'
+  - description: ''
+    date: '2013-04-01'
+  - description: ''
+    date: '2013-05-09'
+  - description: ''
+    date: '2013-05-20'
+  - description: ''
+    date: '2013-08-01'
+  - description: ''
+    date: '2013-12-25'
+  - description: ''
+    date: '2013-12-26'
+  - description: ''
+    date: '2014-01-01'
+  - description: ''
+    date: '2014-01-02'
+  - description: ''
+    date: '2014-04-18'
+  - description: ''
+    date: '2014-04-21'
+  - description: ''
+    date: '2014-05-29'
+  - description: ''
+    date: '2014-06-09'
+  - description: ''
+    date: '2014-08-01'
+  - description: ''
+    date: '2014-12-25'
+  - description: ''
+    date: '2014-12-26'
+  - description: ''
+    date: '2015-01-01'
+  - description: ''
+    date: '2015-01-02'
+  - description: ''
+    date: '2015-04-03'
+  - description: ''
+    date: '2015-04-06'
+  - description: ''
+    date: '2015-05-14'
+  - description: ''
+    date: '2015-05-25'
+  - description: ''
+    date: '2015-08-01'
+  - description: ''
+    date: '2015-12-25'
+  - description: ''
+    date: '2015-12-26'
+  - description: ''
+    date: '2016-01-01'
+  - description: ''
+    date: '2016-01-02'
+  - description: ''
+    date: '2016-03-25'
+  - description: ''
+    date: '2016-03-28'
+  - description: ''
+    date: '2016-05-05'
+  - description: ''
+    date: '2016-05-16'
+  - description: ''
+    date: '2016-08-01'
+  - description: ''
+    date: '2016-12-25'
+  - description: ''
+    date: '2016-12-26'
+  - description: ''
+    date: '2017-01-01'
+  - description: ''
+    date: '2017-01-02'
+  - description: ''
+    date: '2017-04-14'
+  - description: ''
+    date: '2017-04-17'
+  - description: ''
+    date: '2017-05-25'
+  - description: ''
+    date: '2017-06-05'
+  - description: ''
+    date: '2017-08-01'
+  - description: ''
+    date: '2017-12-25'
+  - description: ''
+    date: '2017-12-26'
+  - description: ''
+    date: '2018-01-01'
+  - description: ''
+    date: '2018-01-02'
+  - description: ''
+    date: '2018-03-30'
+  - description: ''
+    date: '2018-04-02'
+  - description: ''
+    date: '2018-05-10'
+  - description: ''
+    date: '2018-05-21'
+  - description: ''
+    date: '2018-08-01'
+  - description: ''
+    date: '2018-12-25'
+  - description: ''
+    date: '2018-12-26'
+  - description: ''
+    date: '2019-01-01'
+  - description: ''
+    date: '2019-01-02'
+  - description: ''
+    date: '2019-04-19'
+  - description: ''
+    date: '2019-04-22'
+  - description: ''
+    date: '2019-05-30'
+  - description: ''
+    date: '2019-06-10'
+  - description: ''
+    date: '2019-08-01'
+  - description: ''
+    date: '2019-12-25'
+  - description: ''
+    date: '2019-12-26'
+  - description: ''
+    date: '2020-01-01'
+  - description: ''
+    date: '2020-01-02'
+  - description: ''
+    date: '2020-04-10'
+  - description: ''
+    date: '2020-04-13'
+  - description: ''
+    date: '2020-05-21'
+  - description: ''
+    date: '2020-06-01'
+  - description: ''
+    date: '2020-08-01'
+  - description: ''
+    date: '2020-12-25'
+  - description: ''
+    date: '2020-12-26'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-01-02'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-04-05'
+  - description: ''
+    date: '2021-05-13'
+  - description: ''
+    date: '2021-05-24'
+  - description: ''
+    date: '2021-08-01'
+  - description: ''
+    date: '2021-12-25'
+  - description: ''
+    date: '2021-12-26'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-01-02'
+  - description: ''
+    date: '2022-04-15'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-05-26'
+  - description: ''
+    date: '2022-06-06'
+  - description: ''
+    date: '2022-08-01'
+  - description: ''
+    date: '2022-12-25'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-01-02'
+  - description: ''
+    date: '2023-04-07'
+  - description: ''
+    date: '2023-04-10'
+  - description: ''
+    date: '2023-05-18'
+  - description: ''
+    date: '2023-05-29'
+  - description: ''
+    date: '2023-08-01'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-01-02'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-04-01'
+  - description: ''
+    date: '2024-05-09'
+  - description: ''
+    date: '2024-05-20'
+  - description: ''
+    date: '2024-08-01'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-01-02'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-04-21'
+  - description: ''
+    date: '2025-05-29'
+  - description: ''
+    date: '2025-06-09'
+  - description: ''
+    date: '2025-08-01'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-01-02'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-04-06'
+  - description: ''
+    date: '2026-05-14'
+  - description: ''
+    date: '2026-05-25'
+  - description: ''
+    date: '2026-08-01'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-26'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-01-02'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-03-29'
+  - description: ''
+    date: '2027-05-06'
+  - description: ''
+    date: '2027-05-17'
+  - description: ''
+    date: '2027-08-01'
+  - description: ''
+    date: '2027-12-25'
+  - description: ''
+    date: '2027-12-26'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-01-02'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-04-17'
+  - description: ''
+    date: '2028-05-25'
+  - description: ''
+    date: '2028-06-05'
+  - description: ''
+    date: '2028-08-01'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-01-02'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-04-02'
+  - description: ''
+    date: '2029-05-10'
+  - description: ''
+    date: '2029-05-21'
+  - description: ''
+    date: '2029-08-01'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-01-02'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-05-30'
+  - description: ''
+    date: '2030-06-10'
+  - description: ''
+    date: '2030-08-01'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: UnitedKingdom
+  isDefault: true
+  holidays:
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2000-01-03'
+  - description: GOOD FRIDAY
+    date: '2000-04-21'
+  - description: EASTER MONDAY
+    date: '2000-04-24'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2000-05-01'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2000-05-29'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2000-08-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2000-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2000-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2001-01-01'
+  - description: GOOD FRIDAY
+    date: '2001-04-13'
+  - description: EASTER MONDAY
+    date: '2001-04-16'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2001-05-07'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2001-05-28'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2001-08-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2001-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2001-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2002-01-01'
+  - description: GOOD FRIDAY
+    date: '2002-03-29'
+  - description: EASTER MONDAY
+    date: '2002-04-01'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2002-05-06'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2002-05-27'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2002-08-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2002-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2002-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2003-01-01'
+  - description: GOOD FRIDAY
+    date: '2003-04-18'
+  - description: EASTER MONDAY
+    date: '2003-04-21'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2003-05-05'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2003-05-26'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2003-08-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2003-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2003-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2004-01-01'
+  - description: GOOD FRIDAY
+    date: '2004-04-09'
+  - description: EASTER MONDAY
+    date: '2004-04-12'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2004-05-03'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2004-05-31'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2004-08-30'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2004-12-27'
+  - description: BOXING DAY (26 DEC)
+    date: '2004-12-28'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2005-01-03'
+  - description: GOOD FRIDAY
+    date: '2005-03-25'
+  - description: EASTER MONDAY
+    date: '2005-03-28'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2005-05-02'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2005-05-30'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2005-08-29'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2005-12-26'
+  - description: BOXING DAY (26 DEC)
+    date: '2005-12-27'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2006-01-02'
+  - description: GOOD FRIDAY
+    date: '2006-04-14'
+  - description: EASTER MONDAY
+    date: '2006-04-17'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2006-05-01'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2006-05-29'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2006-08-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2006-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2006-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2007-01-01'
+  - description: GOOD FRIDAY
+    date: '2007-04-06'
+  - description: EASTER MONDAY
+    date: '2007-04-09'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2007-05-07'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2007-05-28'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2007-08-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2007-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2007-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2008-01-01'
+  - description: GOOD FRIDAY
+    date: '2008-03-21'
+  - description: EASTER MONDAY
+    date: '2008-03-24'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2008-05-05'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2008-05-26'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2008-08-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2008-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2008-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2009-01-01'
+  - description: GOOD FRIDAY
+    date: '2009-04-10'
+  - description: EASTER MONDAY
+    date: '2009-04-13'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2009-05-04'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2009-05-25'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2009-08-31'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2009-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2009-12-28'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2010-01-01'
+  - description: GOOD FRIDAY
+    date: '2010-04-02'
+  - description: EASTER MONDAY
+    date: '2010-04-05'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2010-05-03'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2010-05-31'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2010-08-30'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2010-12-27'
+  - description: BOXING DAY (26 DEC)
+    date: '2010-12-28'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2011-01-03'
+  - description: GOOD FRIDAY
+    date: '2011-04-22'
+  - description: EASTER MONDAY
+    date: '2011-04-25'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2011-05-02'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2011-05-30'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2011-08-29'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2011-12-26'
+  - description: BOXING DAY (26 DEC)
+    date: '2011-12-27'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2012-01-02'
+  - description: GOOD FRIDAY
+    date: '2012-04-06'
+  - description: EASTER MONDAY
+    date: '2012-04-09'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2012-05-07'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2012-05-28'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2012-08-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2012-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2012-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2013-01-01'
+  - description: GOOD FRIDAY
+    date: '2013-03-29'
+  - description: EASTER MONDAY
+    date: '2013-04-01'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2013-05-06'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2013-05-27'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2013-08-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2013-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2013-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2014-01-01'
+  - description: GOOD FRIDAY
+    date: '2014-04-18'
+  - description: EASTER MONDAY
+    date: '2014-04-21'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2014-05-05'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2014-05-26'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2014-08-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2014-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2014-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2015-01-01'
+  - description: GOOD FRIDAY
+    date: '2015-04-03'
+  - description: EASTER MONDAY
+    date: '2015-04-06'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2015-05-04'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2015-05-25'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2015-08-31'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2015-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2015-12-28'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2016-01-01'
+  - description: GOOD FRIDAY
+    date: '2016-03-25'
+  - description: EASTER MONDAY
+    date: '2016-03-28'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2016-05-02'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2016-05-30'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2016-08-29'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2016-12-26'
+  - description: BOXING DAY (26 DEC)
+    date: '2016-12-27'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2017-01-02'
+  - description: GOOD FRIDAY
+    date: '2017-04-14'
+  - description: EASTER MONDAY
+    date: '2017-04-17'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2017-05-01'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2017-05-29'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2017-08-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2017-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2017-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2018-01-01'
+  - description: GOOD FRIDAY
+    date: '2018-03-30'
+  - description: EASTER MONDAY
+    date: '2018-04-02'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2018-05-07'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2018-05-28'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2018-08-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2018-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2018-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2019-01-01'
+  - description: GOOD FRIDAY
+    date: '2019-04-19'
+  - description: EASTER MONDAY
+    date: '2019-04-22'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2019-05-06'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2019-05-27'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2019-08-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2019-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2019-12-26'
+  - description: BANK HOLIDAY (1 JAN)
+    date: '2020-01-01'
+  - description: GOOD FRIDAY
+    date: '2020-04-10'
+  - description: EASTER MONDAY
+    date: '2020-04-13'
+  - description: MAY DAY (1ST MONDAY IN MAY)
+    date: '2020-05-04'
+  - description: SPRING BANK HOLIDAY ( LAST MONDAY IN MAY)
+    date: '2020-05-25'
+  - description: SUMMER BANK HOLIDAY (LAST MONDAY IN AUGUST)
+    date: '2020-08-31'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2020-12-25'
+  - description: BOXING DAY (26 DEC)
+    date: '2020-12-28'
+  - description: ''
+    date: '2021-01-01'
+  - description: ''
+    date: '2021-04-02'
+  - description: ''
+    date: '2021-04-05'
+  - description: ''
+    date: '2021-05-03'
+  - description: ''
+    date: '2021-05-31'
+  - description: ''
+    date: '2021-08-30'
+  - description: ''
+    date: '2021-12-24'
+  - description: ''
+    date: '2021-12-27'
+  - description: ''
+    date: '2022-04-15'
+  - description: ''
+    date: '2022-04-18'
+  - description: ''
+    date: '2022-05-02'
+  - description: ''
+    date: '2022-05-30'
+  - description: ''
+    date: '2022-08-29'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2022-12-27'
+  - description: ''
+    date: '2023-01-02'
+  - description: ''
+    date: '2023-04-07'
+  - description: ''
+    date: '2023-04-10'
+  - description: ''
+    date: '2023-05-01'
+  - description: ''
+    date: '2023-05-29'
+  - description: ''
+    date: '2023-08-28'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2023-12-26'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-03-29'
+  - description: ''
+    date: '2024-04-01'
+  - description: ''
+    date: '2024-05-06'
+  - description: ''
+    date: '2024-05-27'
+  - description: ''
+    date: '2024-08-26'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2024-12-26'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-04-18'
+  - description: ''
+    date: '2025-04-21'
+  - description: ''
+    date: '2025-05-05'
+  - description: ''
+    date: '2025-05-26'
+  - description: ''
+    date: '2025-08-25'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2025-12-26'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-04-03'
+  - description: ''
+    date: '2026-04-06'
+  - description: ''
+    date: '2026-05-04'
+  - description: ''
+    date: '2026-05-25'
+  - description: ''
+    date: '2026-08-31'
+  - description: ''
+    date: '2026-12-24'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2026-12-28'
+  - description: ''
+    date: '2026-12-29'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-03-26'
+  - description: ''
+    date: '2027-03-29'
+  - description: ''
+    date: '2027-05-03'
+  - description: ''
+    date: '2027-05-31'
+  - description: ''
+    date: '2027-08-30'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-04-14'
+  - description: ''
+    date: '2028-04-17'
+  - description: ''
+    date: '2028-05-01'
+  - description: ''
+    date: '2028-05-29'
+  - description: ''
+    date: '2028-08-28'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2028-12-26'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-03-30'
+  - description: ''
+    date: '2029-04-02'
+  - description: ''
+    date: '2029-05-07'
+  - description: ''
+    date: '2029-05-28'
+  - description: ''
+    date: '2029-08-27'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2029-12-26'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-04-19'
+  - description: ''
+    date: '2030-04-22'
+  - description: ''
+    date: '2030-05-06'
+  - description: ''
+    date: '2030-05-27'
+  - description: ''
+    date: '2030-08-26'
+  - description: ''
+    date: '2030-12-25'
+  - description: ''
+    date: '2030-12-26'
+- name: UnitedStates
+  isDefault: true
+  holidays:
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2000-01-17'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2000-02-21'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2000-05-29'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2000-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2000-09-04'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2000-10-09'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2000-11-23'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2000-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2001-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2001-01-15'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2001-02-19'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2001-05-28'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2001-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2001-09-03'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2001-10-08'
+  - description: VETERANS DAY (11 NOV)
+    date: '2001-11-12'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2001-11-22'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2001-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2002-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2002-01-21'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2002-02-18'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2002-05-27'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2002-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2002-09-02'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2002-10-14'
+  - description: VETERANS DAY (11 NOV)
+    date: '2002-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2002-11-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2002-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2003-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2003-01-20'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2003-02-17'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2003-05-26'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2003-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2003-09-01'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2003-10-13'
+  - description: VETERANS DAY (11 NOV)
+    date: '2003-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2003-11-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2003-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2004-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2004-01-19'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2004-02-16'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2004-05-31'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2004-07-05'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2004-09-06'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2004-10-11'
+  - description: VETERANS DAY (11 NOV)
+    date: '2004-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2004-11-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2004-12-24'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2005-01-17'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2005-02-21'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2005-05-30'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2005-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2005-09-05'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2005-10-10'
+  - description: VETERANS DAY (11 NOV)
+    date: '2005-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2005-11-24'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2005-12-26'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2006-01-02'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2006-01-16'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2006-02-20'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2006-05-29'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2006-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2006-09-04'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2006-10-09'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2006-11-23'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2006-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2007-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2007-01-15'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2007-02-19'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2007-05-28'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2007-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2007-09-03'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2007-10-08'
+  - description: VETERANS DAY (11 NOV)
+    date: '2007-11-12'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2007-11-22'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2007-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2008-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2008-01-21'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2008-02-18'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2008-05-26'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2008-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2008-09-01'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2008-10-13'
+  - description: VETERANS DAY (11 NOV)
+    date: '2008-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2008-11-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2008-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2009-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2009-01-19'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2009-02-16'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2009-05-25'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2009-07-03'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2009-09-07'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2009-10-12'
+  - description: VETERANS DAY (11 NOV)
+    date: '2009-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2009-11-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2009-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2010-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2010-01-18'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2010-02-15'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2010-05-31'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2010-07-05'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2010-09-06'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2010-10-11'
+  - description: VETERANS DAY (11 NOV)
+    date: '2010-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2010-11-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2010-12-24'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2011-01-17'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2011-02-21'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2011-05-30'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2011-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2011-09-05'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2011-10-10'
+  - description: VETERANS DAY (11 NOV)
+    date: '2011-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2011-11-24'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2011-12-26'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2012-01-02'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2012-01-16'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2012-02-20'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2012-05-28'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2012-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2012-09-03'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2012-10-08'
+  - description: VETERANS DAY (11 NOV)
+    date: '2012-11-12'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2012-11-29'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2012-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2013-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2013-01-21'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2013-02-18'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2013-05-27'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2013-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2013-09-02'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2013-10-14'
+  - description: VETERANS DAY (11 NOV)
+    date: '2013-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2013-11-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2013-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2014-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2014-01-20'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2014-02-17'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2014-05-26'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2014-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2014-09-01'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2014-10-13'
+  - description: VETERANS DAY (11 NOV)
+    date: '2014-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2014-11-27'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2014-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2015-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2015-01-19'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2015-02-16'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2015-05-25'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2015-07-03'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2015-09-07'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2015-10-12'
+  - description: VETERANS DAY (11 NOV)
+    date: '2015-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2015-11-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2015-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2016-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2016-01-18'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2016-02-15'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2016-05-30'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2016-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2016-09-05'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2016-10-10'
+  - description: VETERANS DAY (11 NOV)
+    date: '2016-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2016-11-24'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2016-12-26'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2017-01-02'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2017-01-16'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2017-02-20'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2017-05-29'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2017-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2017-09-04'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2017-10-09'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2017-11-23'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2017-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2018-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2018-01-15'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2018-02-19'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2018-05-28'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2018-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2018-09-03'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2018-10-08'
+  - description: VETERANS DAY (11 NOV)
+    date: '2018-11-12'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2018-11-22'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2018-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2019-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2019-01-21'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2019-02-18'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2019-05-27'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2019-07-04'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2019-09-02'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2019-10-14'
+  - description: VETERANS DAY (11 NOV)
+    date: '2019-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2019-11-28'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2019-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2020-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2020-01-20'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2020-02-17'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2020-05-25'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2020-07-03'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2020-09-07'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2020-10-12'
+  - description: VETERANS DAY (11 NOV)
+    date: '2020-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2020-11-26'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2020-12-25'
+  - description: NEW YEAR'S DAY (1 JAN)
+    date: '2021-01-01'
+  - description: MARTIN LUTHER KING DAY (3RD MONDAY IN JANUARY)
+    date: '2021-01-18'
+  - description: PRESIDENT'S DAY (3RD MONDAY IN FEBRUARY)
+    date: '2021-02-15'
+  - description: MEMORIAL DAY ( LAST MONDAY IN MAY)
+    date: '2021-05-31'
+  - description: INDEPENDENCE DAY (4 JUL)
+    date: '2021-07-05'
+  - description: LABOR DAY (1ST MONDAY IN SEPTEMBER)
+    date: '2021-09-06'
+  - description: COLUMBUS DAY (2ND MONDAY IN OCTOBER)
+    date: '2021-10-11'
+  - description: VETERANS DAY (11 NOV)
+    date: '2021-11-11'
+  - description: THANKSGIVING ( 4TH THURSDAY IN NOVEMBER)
+    date: '2021-11-25'
+  - description: CHRISTMAS DAY (25 DEC)
+    date: '2021-12-24'
+  - description: ''
+    date: '2022-01-01'
+  - description: ''
+    date: '2022-01-17'
+  - description: ''
+    date: '2022-02-21'
+  - description: ''
+    date: '2022-05-30'
+  - description: ''
+    date: '2022-07-04'
+  - description: ''
+    date: '2022-09-05'
+  - description: ''
+    date: '2022-10-10'
+  - description: ''
+    date: '2022-11-11'
+  - description: ''
+    date: '2022-11-24'
+  - description: ''
+    date: '2022-12-26'
+  - description: ''
+    date: '2023-01-01'
+  - description: ''
+    date: '2023-01-16'
+  - description: ''
+    date: '2023-02-20'
+  - description: ''
+    date: '2023-05-29'
+  - description: ''
+    date: '2023-07-04'
+  - description: ''
+    date: '2023-10-09'
+  - description: ''
+    date: '2023-11-10'
+  - description: ''
+    date: '2023-11-23'
+  - description: ''
+    date: '2023-12-25'
+  - description: ''
+    date: '2024-01-01'
+  - description: ''
+    date: '2024-01-15'
+  - description: ''
+    date: '2024-02-19'
+  - description: ''
+    date: '2024-05-27'
+  - description: ''
+    date: '2024-07-04'
+  - description: ''
+    date: '2024-10-14'
+  - description: ''
+    date: '2024-11-11'
+  - description: ''
+    date: '2024-11-28'
+  - description: ''
+    date: '2024-12-25'
+  - description: ''
+    date: '2025-01-01'
+  - description: ''
+    date: '2025-01-20'
+  - description: ''
+    date: '2025-02-17'
+  - description: ''
+    date: '2025-05-26'
+  - description: ''
+    date: '2025-07-04'
+  - description: ''
+    date: '2025-10-13'
+  - description: ''
+    date: '2025-11-11'
+  - description: ''
+    date: '2025-11-27'
+  - description: ''
+    date: '2025-12-25'
+  - description: ''
+    date: '2026-01-01'
+  - description: ''
+    date: '2026-01-19'
+  - description: ''
+    date: '2026-02-16'
+  - description: ''
+    date: '2026-05-25'
+  - description: ''
+    date: '2026-07-03'
+  - description: ''
+    date: '2026-10-12'
+  - description: ''
+    date: '2026-11-11'
+  - description: ''
+    date: '2026-11-26'
+  - description: ''
+    date: '2026-12-25'
+  - description: ''
+    date: '2027-01-01'
+  - description: ''
+    date: '2027-01-18'
+  - description: ''
+    date: '2027-02-15'
+  - description: ''
+    date: '2027-05-31'
+  - description: ''
+    date: '2027-07-05'
+  - description: ''
+    date: '2027-09-06'
+  - description: ''
+    date: '2027-10-11'
+  - description: ''
+    date: '2027-11-11'
+  - description: ''
+    date: '2027-11-25'
+  - description: ''
+    date: '2027-12-31'
+  - description: ''
+    date: '2028-01-01'
+  - description: ''
+    date: '2028-01-17'
+  - description: ''
+    date: '2028-02-21'
+  - description: ''
+    date: '2028-05-29'
+  - description: ''
+    date: '2028-07-04'
+  - description: ''
+    date: '2028-09-04'
+  - description: ''
+    date: '2028-10-09'
+  - description: ''
+    date: '2028-11-10'
+  - description: ''
+    date: '2028-11-23'
+  - description: ''
+    date: '2028-12-25'
+  - description: ''
+    date: '2029-01-01'
+  - description: ''
+    date: '2029-01-15'
+  - description: ''
+    date: '2029-02-19'
+  - description: ''
+    date: '2029-05-28'
+  - description: ''
+    date: '2029-07-04'
+  - description: ''
+    date: '2029-10-08'
+  - description: ''
+    date: '2029-11-12'
+  - description: ''
+    date: '2029-11-22'
+  - description: ''
+    date: '2029-12-25'
+  - description: ''
+    date: '2030-01-01'
+  - description: ''
+    date: '2030-01-21'
+  - description: ''
+    date: '2030-02-18'
+  - description: ''
+    date: '2030-05-27'
+  - description: ''
+    date: '2030-07-04'
+  - description: ''
+    date: '2030-09-02'
+  - description: ''
+    date: '2030-10-14'
+  - description: ''
+    date: '2030-11-11'
+  - description: ''
+    date: '2030-11-28'
+  - description: ''
+    date: '2030-12-25'

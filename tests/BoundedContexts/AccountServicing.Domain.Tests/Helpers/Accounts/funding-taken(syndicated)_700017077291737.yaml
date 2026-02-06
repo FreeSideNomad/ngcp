@@ -1,0 +1,101 @@
+account:
+  accountTypeName: FundingTaken(Syndicated)
+  startDate: '2003-07-01'
+  positions:
+    Principal:
+      amount: !!float '0'
+    InterestAccrued:
+      amount: -0.002
+  dates:
+    EndDate: '2005-02-28'
+    StartDate: '2003-06-30'
+    AccrualStart: '2003-06-30'
+  properties:
+    Advance: 6000000.0
+  valueDatedProperties:
+    fixedRate:
+      '2003-06-30': 0.04322
+      '2003-12-30': 0.04431
+      '2004-06-30': 0.04435
+      '2004-12-30': 0.04424
+      '2005-01-31': 0.04357
+  schedules:
+    Accrual:
+      startDate: '2003-06-30'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 30/6/03, No End Date, '
+    Interest:
+      startDate: '2003-12-30'
+      frequency: Monthly
+      interval: 6
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2005-02-28'
+      includeDates:
+      - '2005-01-31'
+      - '2005-02-28'
+      description: Occurs on 30 Dec 2003,30 Jun 2004,30 Dec 2004,31 Jan 2005,28 Feb 2005
+    Redemption:
+      startDate: '2003-06-30'
+      frequency: Monthly
+      interval: 6
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2005-02-28'
+      includeDates:
+      - '2005-02-28'
+      description: Day 30of Every 6 months, Starting on 6/30/03, Ending By 2/28/05
+    AdvanceSchedule:
+      startDate: '2003-06-30'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2003-06-30'
+  scheduledTransactions:
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Accrued Interest Expense
+    VariableAccrual:
+      name: VariableAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Principal * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      startDate: '2005-01-31'
+      endDate: '2005-02-27'
+      parmDesc: 0.00%
+    Advance:
+      name: Advance
+      scheduleName: AdvanceSchedule
+      timing: StartOfDay
+      generatedTransactionType: Advance
+      amountExpression: Advance
+      enabled: true
+  instalments:
+    '2003-06-30':
+      amount: 402985.07
+      isFixed: true
+    '2003-12-30':
+      amount: 564179.1
+      isFixed: true
+    '2004-06-30':
+      amount: 492537.31
+      isFixed: true
+    '2004-12-30':
+      amount: 492537.31
+      isFixed: true
+    '2005-02-28':
+      amount: 4047761.21
+      isFixed: false
+  calendarNames:
+  - EuroZone

@@ -1,0 +1,79 @@
+account:
+  accountTypeName: FeeIncome
+  startDate: '2002-07-23'
+  positions:
+    FeesAccrued:
+      amount: -0.0025
+    AccruingFeesNotional:
+      amount: !!float '0'
+  dates:
+    StartDate: '2002-07-01'
+    AccrualStart: '2002-07-01'
+    EndDate: '2003-01-02'
+  properties:
+    AccruingFeeNotional: 1047573000.0
+  valueDatedProperties:
+    fixedRate:
+      '2002-07-01': 0.0003
+  schedules:
+    NotionalRedemption:
+      startDate: '2003-01-02'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2003-01-02'
+      description: Occures once only on 2/1/03
+    Accrual:
+      startDate: '2002-07-01'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 1/7/02, No End Date, '
+    AccruingFeePay/Compound:
+      startDate: '2002-10-01'
+      frequency: Monthly
+      interval: 3
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2003-01-02'
+      description: Occurs on 01 Oct 2002,02 Jan 2003
+    AccruingFeeNotionalSchedule:
+      startDate: '2002-07-01'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2002-07-01'
+  scheduledTransactions:
+    Accrual:
+      name: Accrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: AccruingFee
+      amountExpression: (AccruingFeesNotional * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      parmDesc: 0.00%
+    AccruingFeePayment:
+      name: AccruingFeePayment
+      scheduleName: AccruingFeePay/Compound
+      timing: EndOfDay
+      generatedTransactionType: AccruingFeePayment
+      amountExpression: FeesAccrued
+      enabled: true
+      parmDesc: From Position Fees Accrued
+    AccruingFeeNotional:
+      name: AccruingFeeNotional
+      scheduleName: AccruingFeeNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: AccruingFeeNotional
+      amountExpression: AccruingFeeNotional
+      enabled: true
+  instalments:
+    '2003-01-02':
+      amount: !!float '1047573000'
+      isFixed: false
+  calendarNames:
+  - EuroZone
+  - UnitedStates

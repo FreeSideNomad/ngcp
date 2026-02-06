@@ -1,0 +1,96 @@
+account:
+  accountTypeName: SwapTaken
+  startDate: '2002-10-24'
+  positions:
+    ConversionInterest:
+      amount: -184506.43
+    Notional:
+      amount: !!float '0'
+    InterestAccrued:
+      amount: -0.0025
+  dates:
+    EndDate: '2004-11-08'
+    StartDate: '2001-12-10'
+    AccrualStartDate: '2002-08-08'
+  properties:
+    SwapNotional: 4500000.0
+    ConversionInterest: 184506.43
+  valueDatedProperties:
+    fixedRate:
+      '2001-12-10': 0.0677
+  schedules:
+    Accrual:
+      startDate: '2002-08-08'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 8/8/02, No End Date, '
+    Redemption:
+      startDate: '2004-11-08'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2004-11-08'
+      description: Occures once only on 8/11/04
+    Interest:
+      startDate: '2002-11-08'
+      frequency: Monthly
+      interval: 3
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2004-11-08'
+      description: Day 8of Every 3 months, Starting on 8/11/02, Ending By 8/11/04
+    SwapNotionalSchedule:
+      startDate: '2002-08-08'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2002-08-08'
+    ConversionInterestSchedule:
+      startDate: '2002-08-08'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2002-08-08'
+  scheduledTransactions:
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Accrued Interest Income
+    FixedAccrual:
+      name: FixedAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Notional * fixedRate.GetValue(valueDate)) / 365
+      enabled: true
+      parmDesc: 0.00%
+    SwapNotional:
+      name: SwapNotional
+      scheduleName: SwapNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: SwapNotional
+      amountExpression: SwapNotional
+      enabled: true
+    ConversionInterest:
+      name: ConversionInterest
+      scheduleName: ConversionInterestSchedule
+      timing: StartOfDay
+      generatedTransactionType: ConversionInterest
+      amountExpression: ConversionInterest
+      enabled: true
+  instalments:
+    '2004-11-08':
+      amount: !!float '4500000'
+      isFixed: false
+  calendarNames:
+  - EuroZone
+  - UnitedKingdom

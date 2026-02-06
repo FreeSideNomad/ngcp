@@ -1,0 +1,78 @@
+account:
+  accountTypeName: FeeExpense
+  startDate: '2014-03-25'
+  positions:
+    AccruingFeesNotional:
+      amount: !!float '0'
+    FeesAccrued:
+      amount: 0.003
+  dates:
+    StartDate: '2014-03-25'
+    EndDate: '2014-08-01'
+    AccrualStart: '2014-03-25'
+  properties:
+    AccruingFeeNotional: 9095788.6
+  valueDatedProperties:
+    fixedRate:
+      '2014-03-25': 0.002649
+  schedules:
+    NotionalRedemption:
+      startDate: '2014-08-01'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2014-08-01'
+      description: Occures once only on 8/1/2014
+    AccruingFeePay/Compound:
+      startDate: '2014-08-01'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2014-08-01'
+      description: Occures once only on 8/1/2014
+    Accrual:
+      startDate: '2014-03-25'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 3/25/2014, No End Date, '
+    AccruingFeeNotionalSchedule:
+      startDate: '2014-03-25'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2014-03-25'
+  scheduledTransactions:
+    Accrual:
+      name: Accrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: AccruingFee
+      amountExpression: (AccruingFeesNotional * fixedRate.GetValue(valueDate)) / 365
+      enabled: true
+      parmDesc: 0.00%
+    AccruingFeePayment:
+      name: AccruingFeePayment
+      scheduleName: AccruingFeePay/Compound
+      timing: EndOfDay
+      generatedTransactionType: AccruingFeePayment
+      amountExpression: FeesAccrued
+      enabled: true
+      parmDesc: From Position Fees Accrued
+    AccruingFeeNotional:
+      name: AccruingFeeNotional
+      scheduleName: AccruingFeeNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: AccruingFeeNotional
+      amountExpression: AccruingFeeNotional
+      enabled: true
+  instalments:
+    '2014-08-01':
+      amount: 9095788.6
+      isFixed: false
+  calendarNames:
+  - UnitedKingdom

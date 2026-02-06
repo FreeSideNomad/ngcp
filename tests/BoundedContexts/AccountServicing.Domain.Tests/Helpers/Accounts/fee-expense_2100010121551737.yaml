@@ -1,0 +1,80 @@
+account:
+  accountTypeName: FeeExpense
+  startDate: '2007-01-04'
+  positions:
+    AccruingFeesNotional:
+      amount: !!float '0'
+    FeesAccrued:
+      amount: 0.001
+  dates:
+    StartDate: '2006-09-12'
+    EndDate: '2007-06-29'
+    AccrualStart: '2006-09-12'
+  properties:
+    AccruingFeeNotional: 84949759.1
+  valueDatedProperties:
+    fixedRate:
+      '2006-09-12': 0.002
+  schedules:
+    NotionalRedemption:
+      startDate: '2007-06-29'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2007-06-29'
+      description: Occures once only on 6/29/2007
+    Accrual:
+      startDate: '2006-09-12'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 9/12/2006, No End Date, '
+    AccruingFeePay/Compound:
+      startDate: '2006-09-30'
+      frequency: Monthly
+      interval: 1
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2007-06-29'
+      excludeDates:
+      - '2016-10-12'
+      description: Day 31 every Month, Starting on 9/30/2006, Ending By 6/29/2007
+    AccruingFeeNotionalSchedule:
+      startDate: '2006-09-12'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2006-09-12'
+  scheduledTransactions:
+    Accrual:
+      name: Accrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: AccruingFee
+      amountExpression: (AccruingFeesNotional * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      parmDesc: 0.00%
+    AccruingFeePayment:
+      name: AccruingFeePayment
+      scheduleName: AccruingFeePay/Compound
+      timing: EndOfDay
+      generatedTransactionType: AccruingFeePayment
+      amountExpression: FeesAccrued
+      enabled: true
+      parmDesc: From Position Fees Accrued
+    AccruingFeeNotional:
+      name: AccruingFeeNotional
+      scheduleName: AccruingFeeNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: AccruingFeeNotional
+      amountExpression: AccruingFeeNotional
+      enabled: true
+  instalments:
+    '2007-06-29':
+      amount: 84949759.1
+      isFixed: true
+  calendarNames:
+  - EuroZone

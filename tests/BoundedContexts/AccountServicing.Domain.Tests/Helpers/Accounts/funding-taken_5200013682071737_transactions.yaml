@@ -1,0 +1,11 @@
+transactions:
+- transactionType: Advance
+  amount: !!float '22380357'
+  actionDate: '2017-03-22'
+  valueDate: '2017-03-20'
+  systemGenerated: true
+- transactionType: Redemption
+  amount: !!float '22380357'
+  actionDate: '2017-03-24'
+  valueDate: '2017-03-24'
+  systemGenerated: true

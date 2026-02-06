@@ -1,0 +1,85 @@
+account:
+  accountTypeName: SwapGiven
+  startDate: '2004-12-23'
+  positions:
+    InterestAccrued:
+      amount: 0.0034
+    Notional:
+      amount: !!float '0'
+    TotalInterest:
+      amount: 6460333.3334
+  dates:
+    EndDate: '2005-06-17'
+    StartDate: '2004-12-17'
+    AccrualStartDate: '2004-12-17'
+  properties:
+    SwapNotional: 600000000.0
+  valueDatedProperties:
+    fixedRate:
+      '2004-12-17': 0.0215
+      '2005-03-17': 0.0211
+  schedules:
+    Accrual:
+      startDate: '2004-12-17'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 12/17/04, No End Date, '
+    Redemption:
+      startDate: '2005-06-17'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2005-06-17'
+      description: Occures once only on 6/17/2005
+    Interest:
+      startDate: '2005-03-17'
+      frequency: Monthly
+      interval: 3
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2005-06-17'
+      description: Occurs on 17 Mar 2005,17 Jun 2005
+    SwapNotionalSchedule:
+      startDate: '2004-12-17'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2004-12-17'
+  scheduledTransactions:
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Interest Accrued
+    VariableAccrual:
+      name: VariableAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Notional * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      startDate: '2005-03-17'
+      endDate: '2005-06-16'
+      parmDesc: 0.00%
+    SwapNotional:
+      name: SwapNotional
+      scheduleName: SwapNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: SwapNotional
+      amountExpression: SwapNotional
+      enabled: true
+  instalments:
+    '2005-06-17':
+      amount: !!float '600000000'
+      isFixed: false
+  calendarNames:
+  - EuroZone
+  - UnitedKingdom
+  - Japan

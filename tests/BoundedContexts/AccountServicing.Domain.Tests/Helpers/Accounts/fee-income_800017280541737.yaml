@@ -1,0 +1,97 @@
+account:
+  accountTypeName: FeeIncome
+  startDate: '2004-03-02'
+  positions:
+    FeesAccrued:
+      amount: -0.0019
+    AccruingFeesNotional:
+      amount: !!float '0'
+  dates:
+    StartDate: '2003-11-18'
+    AccrualStart: '2003-11-18'
+    EndDate: '2006-12-06'
+  properties:
+    AccruingFeeNotional: 5874008.5
+  valueDatedProperties:
+    fixedRate:
+      '2003-11-18': 0.015
+  schedules:
+    NotionalRedemption:
+      startDate: '2006-12-06'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2006-12-06'
+      includeDates:
+      - '2004-06-24'
+      - '2004-11-16'
+      - '2005-02-18'
+      - '2006-06-14'
+      description: Occures once only on 12/6/2006
+    Accrual:
+      startDate: '2003-11-18'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 18/11/03, No End Date, '
+    AccruingFeePay/Compound:
+      startDate: '2004-02-18'
+      frequency: Monthly
+      interval: 3
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2006-12-06'
+      includeDates:
+      - '2006-12-06'
+      description: Day 18of Every 3 months, Starting on 2/18/2004, Ending By 12/6/2006
+    AccruingFeeNotionalSchedule:
+      startDate: '2003-11-18'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2003-11-18'
+  scheduledTransactions:
+    Accrual:
+      name: Accrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: AccruingFee
+      amountExpression: (AccruingFeesNotional * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      parmDesc: 0.00%
+    AccruingFeePayment:
+      name: AccruingFeePayment
+      scheduleName: AccruingFeePay/Compound
+      timing: EndOfDay
+      generatedTransactionType: AccruingFeePayment
+      amountExpression: FeesAccrued
+      enabled: true
+      parmDesc: From Position Fees Accrued
+    AccruingFeeNotional:
+      name: AccruingFeeNotional
+      scheduleName: AccruingFeeNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: AccruingFeeNotional
+      amountExpression: AccruingFeeNotional
+      enabled: true
+  instalments:
+    '2004-06-24':
+      amount: 3568608.23
+      isFixed: true
+    '2004-11-16':
+      amount: 1021245.01
+      isFixed: true
+    '2005-02-18':
+      amount: 2808147.39
+      isFixed: true
+    '2006-06-14':
+      amount: 700542.54
+      isFixed: true
+    '2006-12-06':
+      amount: 340896.99
+      isFixed: true
+  calendarNames:
+  - UnitedStates

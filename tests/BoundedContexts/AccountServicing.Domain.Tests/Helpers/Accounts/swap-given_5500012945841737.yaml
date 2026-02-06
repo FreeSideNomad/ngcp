@@ -1,0 +1,93 @@
+account:
+  accountTypeName: SwapGiven
+  startDate: '2006-12-05'
+  positions:
+    Notional:
+      amount: !!float '0'
+    InterestAccrued:
+      amount: 0.0005
+    TotalInterest:
+      amount: 1081878.8605
+  dates:
+    StartDate: '2006-09-12'
+    EndDate: '2007-06-29'
+    AccrualStartDate: '2006-09-12'
+  properties:
+    SwapNotional: 37125553.84
+  valueDatedProperties:
+    fixedRate:
+      '2006-09-12': 0.03121
+      '2006-09-29': 0.03242
+      '2006-10-31': 0.03381
+      '2006-11-30': 0.03494
+      '2006-12-29': 0.03672
+      '2007-01-31': 0.03614
+      '2007-02-28': 0.03732
+      '2007-03-30': 0.03865
+      '2007-04-27': 0.03859
+      '2007-05-31': 0.03992
+  schedules:
+    Redemption:
+      startDate: '2007-06-29'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2007-06-29'
+      description: Occures once only on 6/29/2007
+    Accrual:
+      startDate: '2006-09-12'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 9/12/2006, No End Date, '
+    Interest:
+      startDate: '2006-09-30'
+      frequency: Monthly
+      interval: 1
+      endType: EndDate
+      adjustment: ModifiedFollowing
+      endDate: '2007-06-29'
+      excludeDates:
+      - '2008-02-05'
+      description: Day 31 every Month, Starting on 9/30/2006, Ending By 6/29/2007
+    SwapNotionalSchedule:
+      startDate: '2006-09-12'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2006-09-12'
+  scheduledTransactions:
+    VariableAccrual:
+      name: VariableAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Notional * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      startDate: '2007-05-31'
+      endDate: '2007-06-28'
+      parmDesc: 0.00%
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Interest Accrued
+    SwapNotional:
+      name: SwapNotional
+      scheduleName: SwapNotionalSchedule
+      timing: StartOfDay
+      generatedTransactionType: SwapNotional
+      amountExpression: SwapNotional
+      enabled: true
+  instalments:
+    '2007-06-29':
+      amount: 37125553.84
+      isFixed: true
+  calendarNames:
+  - EuroZone

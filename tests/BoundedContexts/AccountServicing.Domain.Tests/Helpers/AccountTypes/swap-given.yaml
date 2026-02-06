@@ -1,0 +1,202 @@
+accountType:
+  name: SwapGiven
+  label: Swap Given
+  positionTypes:
+  - name: ConversionInterest
+    label: Conversion Interest
+  - name: EarlyRedemptionFee
+    label: Early Redemption Fee
+  - name: InterestAccrued
+    label: Interest Accrued
+  - name: Notional
+    label: Notional
+  - name: TotalInterest
+    label: Total Interest
+  transactionTypes:
+  - name: AdditionalSwapNotional
+    label: Additional Swap Notional
+    sequenceNumber: 13
+    positionRules:
+    - operation: Debit
+      positionTypeName: Notional
+  - name: ConversionInterest
+    label: Conversion Interest
+    sequenceNumber: 12
+    positionRules:
+    - operation: Debit
+      positionTypeName: ConversionInterest
+  - name: EarlyRedemptionFee
+    label: Early Redemption Fee
+    sequenceNumber: 11
+    positionRules:
+    - operation: Debit
+      positionTypeName: EarlyRedemptionFee
+  - name: FxResultInterest
+    label: FX Result (Interest)
+    maximumPrecision: true
+    sequenceNumber: 10
+    positionRules:
+    - operation: Debit
+      positionTypeName: InterestAccrued
+  - name: FxResultPrincipal
+    label: FX Result (Principal)
+    sequenceNumber: 8
+    positionRules:
+    - operation: Debit
+      positionTypeName: Notional
+  - name: InterestAccrued
+    label: Interest Accrued
+    maximumPrecision: true
+    sequenceNumber: 5
+    positionRules:
+    - operation: Debit
+      positionTypeName: InterestAccrued
+    - operation: Debit
+      positionTypeName: TotalInterest
+  - name: InterestCapitalised
+    label: Interest Capitalised
+    sequenceNumber: 3
+    positionRules:
+    - operation: Credit
+      positionTypeName: InterestAccrued
+    - operation: Debit
+      positionTypeName: Notional
+  - name: InterestPayment
+    label: Interest Payment
+    sequenceNumber: 2
+    positionRules:
+    - operation: Credit
+      positionTypeName: InterestAccrued
+  - name: NotionalRedemption
+    label: Notional Redemption
+    sequenceNumber: 4
+    positionRules:
+    - operation: Credit
+      positionTypeName: Notional
+  - name: SwapNotional
+    label: Swap Notional
+    sequenceNumber: 1
+    positionRules:
+    - operation: Debit
+      positionTypeName: Notional
+  dateTypes:
+  - name: AccrualStartDate
+    label: Accrual Start Date
+    defaultExpression: StartDate
+  - name: EndDate
+    label: End Date
+  - name: StartDate
+    label: Start Date
+  propertyTypes:
+  - name: AdditionalSwapNotional
+    label: Additional Swap Notional
+    dataType: Number
+  - name: ConversionInterest
+    label: Conversion Interest
+    dataType: Number
+  - name: NotionalRedemption
+    label: Notional Redemption
+    dataType: Number
+  scheduleTypes:
+  - name: Accrual
+    label: Accrual
+    frequency: Daily
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    startDateExpression: AccrualStartDate
+  - name: Interest
+    label: Interest
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the interest payment/compounding schedule are after the end date of the deal.  Either
+        correct the interest payment/compounding schedule or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The interest payment/compounding schedule must include the end date of the deal.  Either correct the interest
+        payment/compounding schedule or the end date. If the last period is a broken period, manually add the end date into
+        the schedule.
+      isError: true
+    - operator: GTE
+      dateType: AccrualStartDate
+      message: One or more of the dates in the interest payment/compounding schedule are before the start date of the deal.  Either
+        correct the interest payment/compounding schedule or the start date of the deal.
+      isError: true
+  - name: Redemption
+    label: Redemption
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - start
+    - end
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: Include
+      dateType: EndDate
+      message: The redemption schedule must include the end date of the deal.  Either correct the redemption schedule or the
+        end date. If the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+    - operator: GTE
+      dateType: AccrualStartDate
+      message: One or more of the dates in the redemption schedule are before the start date of the deal.  Either correct
+        the redemption schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the redemption schedule are after the end date of the deal.  Either correct the
+        redemption schedule or the end date of the deal.
+      isError: true
+  scheduledTransactions:
+  - name: FixedAccrual
+    label: Fixed Accrual
+    scheduleName: Accrual
+    timing: EndOfDay
+    generatedTransactionType: InterestAccrued
+    amountExpression: Notional * fixedRate
+    dayCountConvention: Actual365
+    createWithDeal: true
+    datesEnabled: false
+    percentageMin: 0.0
+    percentageMax: 100.0
+  - name: InterestTreatment
+    label: Interest Treatment
+    scheduleName: Interest
+    timing: EndOfDay
+    generatedTransactionType: InterestCapitalised
+    amountExpression: InterestAccrued
+    createWithDeal: true
+    datesEnabled: false
+  - name: VariableAccrual
+    label: Variable Accrual
+    scheduleName: Accrual
+    timing: EndOfDay
+    generatedTransactionType: InterestAccrued
+    amountExpression: Notional * rate.GetRate(valueDate)
+    dayCountConvention: Actual365
+    createWithDeal: true
+    datesEnabled: true
+    percentageMin: 0.0
+    percentageMax: 100.0
+  instalmentType:
+    name: Redemption
+    label: Redemption
+    timing: StartOfDay
+    transactionType: NotionalRedemption
+    scheduleName: Redemption
+    propertyName: Redemption
+    solveForZeroPosition: Notional
+    solveForDate: EndDate

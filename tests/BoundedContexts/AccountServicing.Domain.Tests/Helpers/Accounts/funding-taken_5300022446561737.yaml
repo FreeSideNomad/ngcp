@@ -1,0 +1,101 @@
+account:
+  accountTypeName: FundingTaken
+  startDate: '2007-09-03'
+  positions:
+    InterestAccrued:
+      amount: 0.0036
+    Principal:
+      amount: !!float '0'
+  dates:
+    StartDate: '2007-08-31'
+    EndDate: '2017-06-30'
+    AccrualStart: '2007-08-31'
+  properties:
+    Advance: 5434000.0
+  valueDatedProperties:
+    fixedRate:
+      '2007-08-31': 0.03481
+      '2008-01-01': 0.03454
+      '2009-01-01': 0.01785
+      '2010-01-01': !!float '1E-12'
+      '2011-01-01': 0.00214
+      '2012-01-01': 0.00655
+      '2013-01-01': !!float '1E-12'
+      '2014-01-01': !!float '1E-12'
+      '2015-01-01': !!float '1E-12'
+      '2016-01-01': !!float '1E-12'
+      '2017-01-01': !!float '1E-12'
+  schedules:
+    Accrual:
+      startDate: '2007-08-31'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 8/31/2007, No End Date, '
+    AdvanceSchedule:
+      startDate: '2007-08-31'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2007-08-31'
+  scheduledTransactions:
+    VariableAccrual:
+      name: VariableAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Principal * fixedRate.GetValue(valueDate)) / 360
+      enabled: true
+      startDate: '2015-01-01'
+      endDate: '2015-12-31'
+      parmDesc: 0.00%
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Accrued Interest Expense
+    Advance:
+      name: Advance
+      scheduleName: AdvanceSchedule
+      timing: StartOfDay
+      generatedTransactionType: Advance
+      amountExpression: Advance
+      enabled: true
+  instalments:
+    '2009-01-01':
+      amount: !!float '339625'
+      isFixed: true
+    '2010-01-01':
+      amount: !!float '339625'
+      isFixed: true
+    '2011-01-01':
+      amount: !!float '339625'
+      isFixed: true
+    '2012-01-01':
+      amount: !!float '339625'
+      isFixed: true
+    '2013-01-01':
+      amount: !!float '339625'
+      isFixed: false
+    '2014-01-01':
+      amount: !!float '339625'
+      isFixed: false
+    '2015-01-01':
+      amount: !!float '339625'
+      isFixed: false
+    '2016-01-01':
+      amount: !!float '339625'
+      isFixed: false
+    '2017-01-01':
+      amount: !!float '339625'
+      isFixed: false
+    '2017-06-30':
+      amount: !!float '2377375'
+      isFixed: true
+  calendarNames:
+  - EuroZone

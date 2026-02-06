@@ -1,0 +1,203 @@
+accountType:
+  name: FundingTakenSyndicated
+  label: Funding Taken (Syndicated)
+  positionTypes:
+  - name: ConversionInterest
+    label: Conversion Interest
+  - name: EarlyRedemptionFee
+    label: Early redemption Fee
+  - name: InterestAccrued
+    label: Interest Accrued
+  - name: InterestCapitalised
+    label: Interest Capitalised
+  - name: Principal
+    label: Principal
+  transactionTypes:
+  - name: AdditionalAdvance
+    label: Additional Advance
+    sequenceNumber: 12
+    positionRules:
+    - operation: Credit
+      positionTypeName: Principal
+  - name: Advance
+    label: Advance
+    sequenceNumber: 1
+    positionRules:
+    - operation: Credit
+      positionTypeName: Principal
+  - name: ConversionInterest
+    label: Conversion Interest
+    sequenceNumber: 13
+    positionRules:
+    - operation: Credit
+      positionTypeName: ConversionInterest
+  - name: EarlyRedemptionFee
+    label: Early Redemption Fee
+    sequenceNumber: 11
+    positionRules:
+    - operation: Credit
+      positionTypeName: EarlyRedemptionFee
+  - name: FxResultInterest
+    label: FX Result (Interest)
+    maximumPrecision: true
+    sequenceNumber: 10
+    positionRules:
+    - operation: Credit
+      positionTypeName: InterestAccrued
+  - name: FxResultPrincipal
+    label: FX Result (Principal)
+    sequenceNumber: 6
+    positionRules:
+    - operation: Credit
+      positionTypeName: Principal
+  - name: InterestAccrued
+    label: Interest Accrued
+    maximumPrecision: true
+    sequenceNumber: 5
+    positionRules:
+    - operation: Credit
+      positionTypeName: InterestAccrued
+  - name: InterestCapitalised
+    label: Interest Capitalised
+    sequenceNumber: 3
+    positionRules:
+    - operation: Debit
+      positionTypeName: InterestAccrued
+    - operation: Credit
+      positionTypeName: InterestCapitalised
+    - operation: Credit
+      positionTypeName: Principal
+  - name: InterestPayment
+    label: Interest Payment
+    sequenceNumber: 2
+    positionRules:
+    - operation: Debit
+      positionTypeName: InterestAccrued
+  - name: Redemption
+    label: Redemption
+    sequenceNumber: 4
+    positionRules:
+    - operation: Debit
+      positionTypeName: Principal
+  dateTypes:
+  - name: AccrualStart
+    label: Accrual Start
+    defaultExpression: StartDate
+  - name: EndDate
+    label: End Date
+  - name: StartDate
+    label: Start Date
+  propertyTypes:
+  - name: AdditionalAdvance
+    label: Additional Advance
+    dataType: Number
+  - name: Advance
+    label: Advance
+    dataType: Number
+  - name: ConversionInterest
+    label: Conversion Interest
+    dataType: Number
+  - name: Redemption
+    label: Redemption
+    dataType: Number
+  scheduleTypes:
+  - name: Accrual
+    label: Accrual
+    frequency: Daily
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    startDateExpression: AccrualStart
+  - name: Interest
+    label: Interest
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the interest payment/compounding schedule are before the start date of the deal.  Either
+        correct the interest payment/compounding schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the interest payment/compounding schedule are after the end date of the deal.  Either
+        correct the interest payment/compounding schedule or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The interest payment/compounding schedule must include the end date of the deal.  Either correct the interest
+        payment/compounding schedule or the end date. If the last period is a broken period, manually add the end date into
+        the schedule.
+      isError: true
+  - name: Redemption
+    label: Redemption
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the redemption schedule are after the end date of the deal.  Either correct the
+        redemption schedule or the end date of the deal.
+      isError: true
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the redemption schedule are before the start date of the deal.  Either correct
+        the redemption schedule or the start date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The redemption schedule must include the end date of the deal.  Either correct the redemption schedule or the
+        end date. If the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  scheduledTransactions:
+  - name: FixedAccrual
+    label: Fixed Accrual
+    scheduleName: Accrual
+    timing: EndOfDay
+    generatedTransactionType: InterestAccrued
+    amountExpression: Principal * fixedRate
+    dayCountConvention: Actual365
+    createWithDeal: false
+    datesEnabled: false
+    percentageMin: 0.0
+    percentageMax: 100.0
+  - name: InterestTreatment
+    label: Interest Treatment
+    scheduleName: Interest
+    timing: EndOfDay
+    generatedTransactionType: InterestPayment
+    amountExpression: InterestAccrued
+    createWithDeal: true
+    datesEnabled: false
+  - name: VariableAccrual
+    label: Variable Accrual
+    scheduleName: Accrual
+    timing: EndOfDay
+    generatedTransactionType: InterestAccrued
+    amountExpression: Principal * rate.GetRate(valueDate)
+    dayCountConvention: Actual365
+    createWithDeal: true
+    datesEnabled: true
+    percentageMin: 0.0
+    percentageMax: 100.0
+  instalmentType:
+    name: Redemption
+    label: Redemption
+    timing: StartOfDay
+    transactionType: Redemption
+    scheduleName: Redemption
+    propertyName: Redemption
+    solveForZeroPosition: Principal
+    solveForDate: EndDate

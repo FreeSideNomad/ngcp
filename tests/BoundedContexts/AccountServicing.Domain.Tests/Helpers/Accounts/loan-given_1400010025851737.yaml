@@ -1,0 +1,100 @@
+account:
+  accountTypeName: LoanGiven
+  startDate: '2001-09-18'
+  positions:
+    InterestCapitalised:
+      amount: 28672678.24
+    InterestAccrued:
+      amount: -0.0048
+    Principal:
+      amount: !!float '0'
+  dates:
+    StartDate: '1997-12-06'
+    AccrualStart: '2001-02-01'
+    EndDate: '2008-12-03'
+  properties:
+    Advance: 37608384.74
+    AdditionalAdvance: 1646104.34
+  valueDatedProperties:
+    fixedRate:
+      '1997-12-06': 0.0955
+  schedules:
+    Accrual:
+      startDate: '2001-02-01'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 1/2/01, No End Date, '
+    AdvanceSchedule:
+      startDate: '2001-02-01'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2001-02-01'
+    AdditionalAdvanceSchedule:
+      startDate: '2001-02-01'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2001-02-01'
+  scheduledTransactions:
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestCapitalised
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Accrued Interest Income
+    FixedAccrual:
+      name: FixedAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Principal * fixedRate.GetValue(valueDate)) / 360 * DayFactor30360(valueDate)
+      enabled: true
+      parmDesc: 0.00%
+    Advance:
+      name: Advance
+      scheduleName: AdvanceSchedule
+      timing: StartOfDay
+      generatedTransactionType: Advance
+      amountExpression: Advance
+      enabled: true
+    AdditionalAdvance:
+      name: AdditionalAdvance
+      scheduleName: AdditionalAdvanceSchedule
+      timing: StartOfDay
+      generatedTransactionType: AdditionalAdvance
+      amountExpression: AdditionalAdvance
+      enabled: true
+  instalments:
+    '2002-02-01':
+      amount: 3182735.02
+      isFixed: true
+    '2003-02-01':
+      amount: 3261323.53
+      isFixed: true
+    '2004-02-01':
+      amount: 6286881.54
+      isFixed: true
+    '2005-02-01':
+      amount: 3890290.74
+      isFixed: true
+    '2006-02-01':
+      amount: 3888319.83
+      isFixed: true
+    '2007-02-01':
+      amount: 3888325.32
+      isFixed: true
+    '2008-02-01':
+      amount: 3888325.3
+      isFixed: true
+    '2008-12-03':
+      amount: 39640966.04
+      isFixed: false
+  calendarNames:
+  - UnitedStates

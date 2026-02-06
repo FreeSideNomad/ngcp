@@ -1,0 +1,208 @@
+account:
+  accountTypeName: LoanGiven
+  startDate: '2001-09-12'
+  positions:
+    Principal:
+      amount: !!float '0'
+    InterestAccrued:
+      amount: -0.0032
+    ConversionInterest:
+      amount: 88917.17
+  dates:
+    EndDate: '2011-04-14'
+    StartDate: '2000-05-24'
+    AccrualStart: '2001-03-15'
+  properties:
+    Advance: 12524334.0
+    ConversionInterest: 88917.17
+    Redemption: 693421.0
+  valueDatedProperties:
+    fixedRate:
+      '2000-05-24': 0.0350265444
+      '2001-09-15': 0.03502723954
+      '2002-03-15': 0.0350282555
+      '2002-09-15': 0.03502924384
+      '2003-03-15': 0.05805116538
+      '2003-09-15': 0.05809901458
+      '2004-03-15': 0.05815176974
+      '2004-09-15': 0.05821046066
+      '2005-03-15': 0.05827593228
+      '2005-09-15': 0.05834953832
+      '2006-03-15': 0.0584327809
+      '2006-09-15': 0.05852738236
+      '2007-03-15': 0.05863621054
+      '2007-09-15': 0.05876281253
+      '2008-03-15': 0.05891139728
+      '2008-09-15': 0.05908788092
+      '2009-03-15': 0.05930186257
+      '2009-09-15': 0.05956587954
+      '2010-03-15': 0.05989964632
+      '2010-09-15': 0.06033505263
+      '2011-03-15': 0.06092628604
+      '2011-09-15': 0.06177566939
+      '2012-03-15': 0.06309671835
+      '2012-09-15': 0.06543705613
+      '2013-03-15': 0.07070206376
+  schedules:
+    Accrual:
+      startDate: '2001-03-15'
+      frequency: Daily
+      interval: 1
+      endType: NoEnd
+      adjustment: NoAdjustment
+      description: 'Daily, Starting on 15/3/01, No End Date, '
+    Interest:
+      startDate: '2001-09-15'
+      frequency: Monthly
+      interval: 6
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2011-04-14'
+      includeDates:
+      - '2011-04-14'
+      excludeDates:
+      - '2011-03-15'
+      description: Day 15of Every 6 months, Starting on 9/15/2001, Ending By 4/14/2011
+    Redemption:
+      startDate: '2001-09-15'
+      frequency: Monthly
+      interval: 6
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2011-04-14'
+      includeDates:
+      - '2011-04-14'
+      excludeDates:
+      - '2011-09-15'
+      - '2012-03-15'
+      - '2012-09-15'
+      - '2013-03-15'
+      - '2013-09-15'
+      description: Day 15of Every 6 months, Starting on 9/15/2001, Ending By 4/14/2011
+    AdvanceSchedule:
+      startDate: '2001-03-15'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2001-03-15'
+    ConversionInterestSchedule:
+      startDate: '2001-03-15'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2001-03-15'
+    RedemptionSchedule:
+      startDate: '2001-03-15'
+      frequency: Daily
+      interval: 1
+      endType: EndDate
+      adjustment: NoAdjustment
+      endDate: '2001-03-15'
+  scheduledTransactions:
+    VariableAccrual:
+      name: VariableAccrual
+      scheduleName: Accrual
+      timing: EndOfDay
+      generatedTransactionType: InterestAccrued
+      amountExpression: (Principal * fixedRate.GetValue(valueDate)) / 360 * DayFactor30360(valueDate)
+      enabled: true
+      startDate: '2007-03-15'
+      endDate: '2007-09-14'
+      parmDesc: 0.00%
+    InterestTreatment:
+      name: InterestTreatment
+      scheduleName: Interest
+      timing: EndOfDay
+      generatedTransactionType: InterestPayment
+      amountExpression: InterestAccrued
+      enabled: true
+      parmDesc: From Position Accrued Interest Income
+    Advance:
+      name: Advance
+      scheduleName: AdvanceSchedule
+      timing: StartOfDay
+      generatedTransactionType: Advance
+      amountExpression: Advance
+      enabled: true
+    ConversionInterest:
+      name: ConversionInterest
+      scheduleName: ConversionInterestSchedule
+      timing: StartOfDay
+      generatedTransactionType: ConversionInterest
+      amountExpression: ConversionInterest
+      enabled: true
+    Redemption:
+      name: Redemption
+      scheduleName: RedemptionSchedule
+      timing: StartOfDay
+      generatedTransactionType: Redemption
+      amountExpression: Redemption
+      enabled: true
+  instalments:
+    '2001-09-15':
+      amount: !!float '360640'
+      isFixed: true
+    '2002-03-15':
+      amount: !!float '366951'
+      isFixed: true
+    '2002-09-15':
+      amount: !!float '373373'
+      isFixed: true
+    '2003-03-15':
+      amount: !!float '379907'
+      isFixed: true
+    '2003-09-15':
+      amount: !!float '353900'
+      isFixed: true
+    '2004-03-15':
+      amount: !!float '363933'
+      isFixed: true
+    '2004-09-15':
+      amount: !!float '374251'
+      isFixed: true
+    '2005-03-15':
+      amount: !!float '384861'
+      isFixed: true
+    '2005-09-15':
+      amount: !!float '395772'
+      isFixed: true
+    '2006-03-15':
+      amount: !!float '406992'
+      isFixed: true
+    '2006-09-15':
+      amount: !!float '418530'
+      isFixed: true
+    '2007-03-15':
+      amount: !!float '430395'
+      isFixed: true
+    '2007-09-15':
+      amount: !!float '442597'
+      isFixed: true
+    '2008-03-15':
+      amount: !!float '455145'
+      isFixed: true
+    '2008-09-15':
+      amount: !!float '468048'
+      isFixed: true
+    '2009-03-15':
+      amount: !!float '481317'
+      isFixed: true
+    '2009-09-15':
+      amount: !!float '494963'
+      isFixed: true
+    '2010-03-15':
+      amount: !!float '508995'
+      isFixed: true
+    '2010-09-15':
+      amount: !!float '523425'
+      isFixed: true
+    '2011-03-15':
+      amount: !!float '0'
+      isFixed: true
+    '2011-04-14':
+      amount: !!float '3846918'
+      isFixed: false
+  calendarNames:
+  - EuroZone

@@ -1,0 +1,334 @@
+accountType:
+  name: FeeExpense
+  label: Fee Expense
+  positionTypes:
+  - name: AccruingFeesNotional
+    label: Accruing Fees Notional
+  - name: FeeDue
+    label: Fee Due
+  - name: Fees
+    label: Fees
+  - name: FeesAccrued
+    label: Fees Accrued
+  - name: RecurringFeePayment
+    label: Recurring Fee Payment
+  - name: RecurringFeeSuspense
+    label: Recurring Fee Suspense
+  - name: ReservedFeeExpense
+    label: Reserved Fee Expense
+  - name: ReservedFeeSuspense
+    label: Reserved Fee Suspense
+  - name: Vat
+    label: VAT
+  transactionTypes:
+  - name: AccruingFee
+    label: Accruing Fee
+    maximumPrecision: true
+    sequenceNumber: 4
+    positionRules:
+    - operation: Credit
+      positionTypeName: FeesAccrued
+  - name: AccruingFeeCapitalised
+    label: Accruing Fee Capitalised
+    sequenceNumber: 11
+    positionRules:
+    - operation: Credit
+      positionTypeName: AccruingFeesNotional
+    - operation: Credit
+      positionTypeName: Fees
+    - operation: Debit
+      positionTypeName: FeesAccrued
+  - name: AccruingFeeNotional
+    label: Accruing Fee Notional
+    sequenceNumber: 1
+    positionRules:
+    - operation: Credit
+      positionTypeName: AccruingFeesNotional
+  - name: AccruingFeeNotionalRedemption
+    label: Accruing Fee Notional Redemption
+    sequenceNumber: 3
+    positionRules:
+    - operation: Debit
+      positionTypeName: AccruingFeesNotional
+  - name: AccruingFeePayment
+    label: Accruing Fee Payment
+    sequenceNumber: 2
+    positionRules:
+    - operation: Debit
+      positionTypeName: FeesAccrued
+  - name: CompoundingFeePayment
+    label: Compounding Fee Payment
+    sequenceNumber: 12
+    positionRules:
+    - operation: Debit
+      positionTypeName: Fees
+  - name: ConversionFees
+    label: Conversion Fees
+    sequenceNumber: 13
+    positionRules:
+    - operation: Credit
+      positionTypeName: Fees
+  - name: FxResultFee
+    label: FX Result (Fee)
+    maximumPrecision: true
+    sequenceNumber: 5
+    positionRules:
+    - operation: Credit
+      positionTypeName: FeesAccrued
+  - name: RecurringFeePayment
+    label: Recurring Fee Payment
+    sequenceNumber: 7
+    positionRules:
+    - operation: Credit
+      positionTypeName: RecurringFeePayment
+    - operation: Debit
+      positionTypeName: RecurringFeeSuspense
+  - name: RecurringFeeSuspense
+    label: Recurring Fee Suspense
+    sequenceNumber: 8
+    positionRules:
+    - operation: Credit
+      positionTypeName: RecurringFeeSuspense
+  - name: ReservedFeeExpense
+    label: Reserved Fee Expense
+    sequenceNumber: 9
+    positionRules:
+    - operation: Credit
+      positionTypeName: ReservedFeeExpense
+    - operation: Debit
+      positionTypeName: ReservedFeeSuspense
+  - name: ReservedFeeSuspense
+    label: Reserved Fee Suspense
+    sequenceNumber: 14
+    positionRules:
+    - operation: Credit
+      positionTypeName: ReservedFeeSuspense
+  - name: UpFrontFeeExVat
+    label: Up Front Fee (ex VAT)
+    sequenceNumber: 6
+    positionRules:
+    - operation: Credit
+      positionTypeName: Fees
+  - name: UpFrontFeeVat
+    label: Up Front Fee VAT
+    sequenceNumber: 10
+    positionRules:
+    - operation: Credit
+      positionTypeName: Vat
+  dateTypes:
+  - name: AccrualStart
+    label: Accrual Start
+    defaultExpression: StartDate
+  - name: EndDate
+    label: End Date
+  - name: StartDate
+    label: Start Date
+  propertyTypes:
+  - name: AccruingFeeNotional
+    label: Accruing Fee Notional
+    dataType: Number
+  - name: ConversionFees
+    label: Conversion Fees
+    dataType: Number
+  - name: RecurringFeeSuspense
+    label: Recurring Fee Suspense
+    dataType: Number
+  - name: ReservedFeeSuspense
+    label: Reserved Fee Suspense
+    dataType: Number
+  - name: UpFrontFeeVat
+    label: Up Front Fee VAT
+    dataType: Number
+  scheduleTypes:
+  - name: Accrual
+    label: Accrual
+    frequency: Daily
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    startDateExpression: AccrualStart
+  - name: AccruingFeePaycompound
+    label: Accruing Fee Pay/Compound
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the fee schedule are before the start date of the deal.  Either correct the fee
+        schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the fee schedule are after the end date of the deal.  Either correct the fee schedule
+        or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The fee schedule must include the end date of the deal.  Either correct the fee schedule or the end date. If
+        the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  - name: EiFeeIncome
+    label: EI Fee Income
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the fee schedule are before the start date of the deal.  Either correct the fee
+        schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the fee schedule are after the end date of the deal.  Either correct the fee schedule
+        or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The fee schedule must include the end date of the deal.  Either correct the fee schedule or the end date. If
+        the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  - name: Maturity
+    label: Maturity
+    frequency: Daily
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: EndDate
+    startDateExpression: EndDate
+    endDateExpression: EndDate
+  - name: NotionalRedemption
+    label: Notional Redemption
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - start
+    - end
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the redemption schedule are before the start date of the deal.  Either correct
+        the redemption schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the redemption schedule are after the end date of the deal.  Either correct the
+        redemption schedule or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The redemption schedule must include the end date of the deal.  Either correct the redemption schedule or the
+        end date. If the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  - name: RecurringFee
+    label: Recurring Fee
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the fee schedule are before the start date of the deal.  Either correct the fee
+        schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the fee schedule are after the end date of the deal.  Either correct the fee schedule
+        or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The fee schedule must include the end date of the deal.  Either correct the fee schedule or the end date. If
+        the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  - name: ReservedFeeIncome
+    label: Reserved Fee Income
+    frequency: Monthly
+    intervalExpression: '1'
+    businessDayAdjustment: NoAdjustment
+    endType: NoEnd
+    editableFields:
+    - frequency
+    - interval
+    - workingDayAdjustment
+    validations:
+    - operator: GTE
+      dateType: StartDate
+      message: One or more of the dates in the fee schedule are before the start date of the deal.  Either correct the fee
+        schedule or the start date of the deal.
+      isError: true
+    - operator: LTE
+      dateType: EndDate
+      message: One or more of the dates in the fee schedule are after the end date of the deal.  Either correct the fee schedule
+        or the end date of the deal.
+      isError: true
+    - operator: Include
+      dateType: EndDate
+      message: The fee schedule must include the end date of the deal.  Either correct the fee schedule or the end date. If
+        the last period is a broken period, manually add the end date into the schedule.
+      isError: true
+  scheduledTransactions:
+  - name: Accrual
+    label: Accrual
+    scheduleName: Accrual
+    timing: EndOfDay
+    generatedTransactionType: AccruingFee
+    amountExpression: AccruingFeesNotional * fixedRate
+    dayCountConvention: Actual365
+    createWithDeal: false
+    datesEnabled: false
+    percentageMin: 0.0
+    percentageMax: 100.0
+  - name: AccruingFeePayment
+    label: Accruing Fee Payment
+    scheduleName: AccruingFeePaycompound
+    timing: EndOfDay
+    generatedTransactionType: AccruingFeePayment
+    amountExpression: FeesAccrued
+    createWithDeal: false
+    datesEnabled: false
+  - name: FeeCapitalised
+    label: Fee Capitalised
+    scheduleName: AccruingFeePaycompound
+    timing: EndOfDay
+    generatedTransactionType: AccruingFeeCapitalised
+    amountExpression: FeesAccrued
+    createWithDeal: false
+    datesEnabled: false
+  - name: FeePaymentOnMaturity
+    label: Fee Payment on Maturity
+    scheduleName: Maturity
+    timing: EndOfDay
+    generatedTransactionType: CompoundingFeePayment
+    amountExpression: Fees
+    createWithDeal: false
+    datesEnabled: false
+  instalmentType:
+    name: Redemption
+    label: Redemption
+    timing: StartOfDay
+    transactionType: AccruingFeeNotionalRedemption
+    scheduleName: NotionalRedemption
+    propertyName: Redemption
+    solveForZeroPosition: AccruingFeesNotional
+    solveForDate: EndDate
