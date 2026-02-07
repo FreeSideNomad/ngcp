@@ -15,7 +15,7 @@ public sealed class Account
     public Dictionary<string, object?> Properties { get; } = new();
     public Dictionary<string, DateOnly> Dates { get; } = new();
     public Dictionary<string, Schedule> Schedules { get; } = new();
-    public Dictionary<string, AccountScheduledTransaction> ScheduledTransactions { get; } = new();
+    public List<AccountScheduledTransaction> ScheduledTransactions { get; } = [];
     public List<Transaction> Transactions { get; set; } = [];
     public Dictionary<string, Instalment> Instalments { get; } = new();
 
@@ -127,7 +127,8 @@ public sealed class Account
     {
         foreach (var st in accountType.ScheduledTransactions)
         {
-            if (ScheduledTransactions.ContainsKey(st.Name))
+            // For template-based transactions without date limits, skip if already exists
+            if (ScheduledTransactions.Any(x => x.Name == st.Name))
             {
                 continue;
             }
@@ -142,7 +143,7 @@ public sealed class Account
                 Enabled = true
             };
 
-            ScheduledTransactions[st.Name] = accountSt;
+            ScheduledTransactions.Add(accountSt);
         }
     }
 
@@ -227,8 +228,14 @@ public sealed class Account
                 context = context with { AccountType = accountType };
             }
 
-            if (locals.TryGetValue("value_date", out var valueDateObj) && valueDateObj is DateOnly valueDate)
+            if (locals.TryGetValue("valueDate", out var valueDateObj))
             {
+                var valueDate = valueDateObj switch
+                {
+                    DateOnly d => d,
+                    DateTime dt => DateOnly.FromDateTime(dt),
+                    _ => DateOnly.MinValue
+                };
                 context = context with { ValueDate = valueDate };
             }
 

@@ -24,6 +24,16 @@ public sealed class AccountValuation
 
     public void InitAccount()
     {
+        // Ensure all position types from the account type exist
+        foreach (var positionType in AccountType.PositionTypes)
+        {
+            if (!Account.Positions.ContainsKey(positionType.Name))
+            {
+                Account.Positions[positionType.Name] = new Position { Amount = 0m };
+            }
+        }
+
+        // Zero out all positions
         foreach (var position in Account.Positions.Values)
         {
             position.Amount = 0m;
@@ -66,7 +76,7 @@ public sealed class AccountValuation
     public void StartOfDay(DateOnly valueDate)
     {
         // Sort scheduled transactions by their generated transaction type's sequence number
-        var sortedTransactions = Account.ScheduledTransactions.Values
+        var sortedTransactions = Account.ScheduledTransactions
             .Where(st => st.Timing == ScheduledTransactionTiming.StartOfDay)
             .OrderBy(st => AccountType.GetTransactionType(st.GeneratedTransactionType).SequenceNumber);
 
@@ -105,12 +115,56 @@ public sealed class AccountValuation
             return;
         }
 
-        var schedule = Account.Schedules[scheduledTransaction.ScheduleName];
+        // Skip if schedule doesn't exist (may not have been extracted)
+        if (!Account.Schedules.TryGetValue(scheduledTransaction.ScheduleName, out var schedule))
+        {
+            return;
+        }
 
         if (schedule.IsDue(valueDate))
         {
+            // Check condition expression if present
+            if (!string.IsNullOrEmpty(scheduledTransaction.ConditionExpression))
+            {
+                if (!EvaluateCondition(valueDate, scheduledTransaction.ConditionExpression))
+                {
+                    return; // Condition not met, skip this transaction
+                }
+            }
+
             var transactionType = AccountType.GetTransactionType(scheduledTransaction.GeneratedTransactionType);
             CreateCalculatedTransaction(valueDate, transactionType, scheduledTransaction.AmountExpression);
+        }
+    }
+
+    private bool EvaluateCondition(DateOnly valueDate, string conditionExpression)
+    {
+        try
+        {
+            var locals = new Dictionary<string, object?>
+            {
+                ["accountType"] = AccountType,
+                ["account"] = Account,
+                ["valueDate"] = valueDate.ToDateTime(TimeOnly.MinValue)
+            };
+
+            var result = Account.Evaluate(conditionExpression, locals);
+
+            // Handle various truthy values
+            return result switch
+            {
+                bool b => b,
+                int i => i != 0,
+                double d => d != 0,
+                decimal dec => dec != 0,
+                _ => Convert.ToBoolean(result, CultureInfo.InvariantCulture)
+            };
+        }
+        catch (Exception ex)
+        {
+            throw new InvalidOperationException(
+                $"Error evaluating condition '{conditionExpression}' on {valueDate}",
+                ex);
         }
     }
 
@@ -125,7 +179,7 @@ public sealed class AccountValuation
             {
                 ["accountType"] = AccountType,
                 ["account"] = Account,
-                ["value_date"] = valueDate
+                ["valueDate"] = valueDate.ToDateTime(TimeOnly.MinValue)
             };
 
             var amountResult = Account.Evaluate(amountExpression, locals);
@@ -137,7 +191,12 @@ public sealed class AccountValuation
             // but CreditPlus stores the absolute value.
             amount = Math.Abs(amount);
 
-            if (!transactionType.MaximumPrecision)
+            if (transactionType.MaximumPrecision)
+            {
+                // VB6 CreditPlus stores "maximum precision" transactions at 4 decimal places in DB
+                amount = Math.Round(amount, 4, MidpointRounding.AwayFromZero);
+            }
+            else
             {
                 amount = Math.Round(amount, 2, MidpointRounding.AwayFromZero);
             }
@@ -184,7 +243,7 @@ public sealed class AccountValuation
                 ["transaction"] = transaction,
                 ["accountType"] = AccountType,
                 ["account"] = Account,
-                ["value_date"] = valueDate
+                ["valueDate"] = valueDate.ToDateTime(TimeOnly.MinValue)
             };
 
             var triggerAmountResult = Account.Evaluate(triggeredTransaction.AmountExpression, locals);
@@ -200,7 +259,7 @@ public sealed class AccountValuation
     public void EndOfDay(DateOnly valueDate)
     {
         // Sort scheduled transactions by their generated transaction type's sequence number
-        var sortedTransactions = Account.ScheduledTransactions.Values
+        var sortedTransactions = Account.ScheduledTransactions
             .Where(st => st.Timing == ScheduledTransactionTiming.EndOfDay)
             .OrderBy(st => AccountType.GetTransactionType(st.GeneratedTransactionType).SequenceNumber);
 

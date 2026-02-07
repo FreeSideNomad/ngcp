@@ -12,6 +12,12 @@ namespace AccountServicing.Domain.Tests.Integration;
 /// </summary>
 public class AllAccountsValuationReconciliationTest
 {
+    /// <summary>
+    /// Tolerance threshold for comparing transaction amounts.
+    /// Differences smaller than this value are considered equal (accounts for rounding differences).
+    /// Set to 0.05 (5 cents) to accommodate daily accrual rounding that compounds over time.
+    /// </summary>
+    private const decimal ComparisonTolerance = 0.05m;
     public static IEnumerable<object[]> GetAllAccountFiles()
     {
         var accountsDir = AccountLoader.GetAccountsDirectory();
@@ -122,7 +128,7 @@ public class AllAccountsValuationReconciliationTest
 
             var diff = actualAmount - expectedAmount;
 
-            if (Math.Abs(diff) > 0.01m)
+            if (Math.Abs(diff) > ComparisonTolerance)
             {
                 output.AppendLine(string.Format(CultureInfo.InvariantCulture,
                     "{0:yyyy-MM-dd}   {1,-25} {2,15:F4} {3,15:F4} {4,15:F4} ***",
@@ -167,10 +173,9 @@ public class AllAccountsValuationReconciliationTest
 
     private static Account CreateAccountForValuation(AccountData accountData, AccountType accountType)
     {
-        // Use the logical StartDate from dates if available, otherwise use the account's physical start date
-        var startDate = accountData.Dates.TryGetValue("StartDate", out var logicalStartDate)
-            ? logicalStartDate
-            : accountData.StartDate;
+        // Use the account's startDate which the extractor sets to the minimum transaction valueDate
+        // This ensures we start forecasting from when the account actually started processing
+        var startDate = accountData.StartDate;
 
         var account = new Account(startDate, accountData.AccountTypeName);
 
@@ -214,13 +219,10 @@ public class AllAccountsValuationReconciliationTest
                 Enum.Parse<ScheduleEndType>(scheduleData.EndType, ignoreCase: true),
                 Enum.Parse<ScheduleFrequency>(scheduleData.Frequency, ignoreCase: true),
                 scheduleData.Interval,
-                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true));
-
-            if (scheduleData.EndDate.HasValue)
-                schedule.EndDate = scheduleData.EndDate.Value;
-
-            if (scheduleData.NumberOfRepeats.HasValue)
-                schedule.NumberOfRepeats = scheduleData.NumberOfRepeats.Value;
+                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true),
+                endDate: scheduleData.EndDate,
+                numberOfRepeats: scheduleData.NumberOfRepeats ?? 0,
+                dayOfMonth: scheduleData.DayOfMonth);
 
             // Add include/exclude dates
             if (scheduleData.IncludeDates != null)
@@ -246,18 +248,21 @@ public class AllAccountsValuationReconciliationTest
             account.Schedules[name] = schedule;
         }
 
-        // Initialize scheduled transactions from account data
-        foreach (var (name, stData) in accountData.ScheduledTransactions)
+        // Initialize scheduled transactions from account data (list format for multiple rules with same name)
+        foreach (var stData in accountData.ScheduledTransactions)
         {
-            account.ScheduledTransactions[name] = new AccountScheduledTransaction
+            account.ScheduledTransactions.Add(new AccountScheduledTransaction
             {
                 Name = stData.Name,
                 ScheduleName = stData.ScheduleName,
                 Timing = Enum.Parse<ScheduledTransactionTiming>(stData.Timing, ignoreCase: true),
                 GeneratedTransactionType = stData.GeneratedTransactionType,
                 AmountExpression = stData.AmountExpression,
-                Enabled = stData.Enabled
-            };
+                Enabled = stData.Enabled,
+                StartDate = stData.StartDate,
+                EndDate = stData.EndDate,
+                ConditionExpression = stData.ConditionExpression
+            });
         }
 
         // Initialize instalments

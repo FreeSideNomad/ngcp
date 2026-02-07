@@ -178,13 +178,10 @@ public class SingleDealValuationReconciliationTest
                 Enum.Parse<ScheduleEndType>(scheduleData.EndType, ignoreCase: true),
                 Enum.Parse<ScheduleFrequency>(scheduleData.Frequency, ignoreCase: true),
                 scheduleData.Interval,
-                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true));
-
-            if (scheduleData.EndDate.HasValue)
-                schedule.EndDate = scheduleData.EndDate.Value;
-
-            if (scheduleData.NumberOfRepeats.HasValue)
-                schedule.NumberOfRepeats = scheduleData.NumberOfRepeats.Value;
+                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true),
+                scheduleData.EndDate,
+                scheduleData.NumberOfRepeats ?? 0,
+                scheduleData.DayOfMonth);
 
             // Add include/exclude dates
             if (scheduleData.IncludeDates != null)
@@ -210,21 +207,24 @@ public class SingleDealValuationReconciliationTest
             account.Schedules[name] = schedule;
         }
 
-        // Initialize scheduled transactions from account data
+        // Initialize scheduled transactions from account data (list format for multiple rules with same name)
         // Note: The extractor now generates ngcp-compatible expressions with:
         // - fixedRate.GetValue(valueDate) for value-dated properties
         // - Day count divisor included (e.g., / 360 or / DateUtility.DaysInYear(valueDate))
-        foreach (var (name, stData) in accountData.ScheduledTransactions)
+        foreach (var stData in accountData.ScheduledTransactions)
         {
-            account.ScheduledTransactions[name] = new AccountScheduledTransaction
+            account.ScheduledTransactions.Add(new AccountScheduledTransaction
             {
                 Name = stData.Name,
                 ScheduleName = stData.ScheduleName,
                 Timing = Enum.Parse<ScheduledTransactionTiming>(stData.Timing, ignoreCase: true),
                 GeneratedTransactionType = stData.GeneratedTransactionType,
                 AmountExpression = stData.AmountExpression,
-                Enabled = stData.Enabled
-            };
+                Enabled = stData.Enabled,
+                StartDate = stData.StartDate,
+                EndDate = stData.EndDate,
+                ConditionExpression = stData.ConditionExpression
+            });
         }
 
         // Initialize instalments

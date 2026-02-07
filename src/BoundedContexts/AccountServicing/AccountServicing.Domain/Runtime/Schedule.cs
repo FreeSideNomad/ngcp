@@ -14,6 +14,7 @@ public sealed class Schedule
     public BusinessDayAdjustment Adjustment { get; init; }
     public DateOnly? EndDate { get; set; }
     public int NumberOfRepeats { get; set; }
+    public int? DayOfMonth { get; init; }
     public List<DateOnly> IncludeDates { get; init; } = [];
     public List<DateOnly> ExcludeDates { get; init; } = [];
 
@@ -41,7 +42,8 @@ public sealed class Schedule
         int interval = 0,
         BusinessDayAdjustment adjustment = BusinessDayAdjustment.NoAdjustment,
         DateOnly? endDate = null,
-        int numberOfRepeats = 0)
+        int numberOfRepeats = 0,
+        int? dayOfMonth = null)
     {
         StartDate = startDate;
         EndType = endType;
@@ -50,6 +52,7 @@ public sealed class Schedule
         Adjustment = adjustment;
         EndDate = endDate;
         NumberOfRepeats = numberOfRepeats;
+        DayOfMonth = dayOfMonth;
     }
 
     private bool IsSimpleDailySchedule()
@@ -133,9 +136,36 @@ public sealed class Schedule
 
     private DateOnly GetNext(int repeats)
     {
-        return Frequency == ScheduleFrequency.Daily
-            ? StartDate.AddDays(Interval * repeats)
-            : StartDate.AddMonths(Interval * repeats);
+        if (Frequency == ScheduleFrequency.Daily)
+        {
+            return StartDate.AddDays(Interval * repeats);
+        }
+
+        if (Frequency == ScheduleFrequency.Yearly)
+        {
+            // Yearly frequency - add years
+            return StartDate.AddYears(Interval * repeats);
+        }
+
+        // Monthly frequency
+        var targetDate = StartDate.AddMonths(Interval * repeats);
+
+        // If DayOfMonth is specified, use it instead of the start date's day
+        if (DayOfMonth.HasValue)
+        {
+            var targetDay = DayOfMonth.Value;
+            var daysInMonth = DateTime.DaysInMonth(targetDate.Year, targetDate.Month);
+
+            // If target day exceeds days in month, use last day of month
+            if (targetDay > daysInMonth)
+            {
+                targetDay = daysInMonth;
+            }
+
+            return new DateOnly(targetDate.Year, targetDate.Month, targetDay);
+        }
+
+        return targetDate;
     }
 
     private bool IsCompleted(int repeats, DateOnly testDate, DateOnly lastDate)

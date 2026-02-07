@@ -146,13 +146,10 @@ public static class AccountLoader
                 Enum.Parse<ScheduleEndType>(scheduleData.EndType, ignoreCase: true),
                 Enum.Parse<ScheduleFrequency>(scheduleData.Frequency, ignoreCase: true),
                 scheduleData.Interval,
-                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true));
-
-            if (scheduleData.EndDate.HasValue)
-                schedule.EndDate = scheduleData.EndDate.Value;
-
-            if (scheduleData.NumberOfRepeats.HasValue)
-                schedule.NumberOfRepeats = scheduleData.NumberOfRepeats.Value;
+                Enum.Parse<BusinessDayAdjustment>(scheduleData.Adjustment, ignoreCase: true),
+                scheduleData.EndDate,
+                scheduleData.NumberOfRepeats ?? 0,
+                scheduleData.DayOfMonth);
 
             // Set calendar for business day adjustments
             if (calendar != null)
@@ -161,18 +158,21 @@ public static class AccountLoader
             account.Schedules[name] = schedule;
         }
 
-        // Initialize scheduled transactions
-        foreach (var (name, stData) in data.ScheduledTransactions)
+        // Initialize scheduled transactions (list format to support multiple rules with same name)
+        foreach (var stData in data.ScheduledTransactions)
         {
-            account.ScheduledTransactions[name] = new AccountScheduledTransaction
+            account.ScheduledTransactions.Add(new AccountScheduledTransaction
             {
                 Name = stData.Name,
                 ScheduleName = stData.ScheduleName,
                 Timing = Enum.Parse<ScheduledTransactionTiming>(stData.Timing, ignoreCase: true),
                 GeneratedTransactionType = stData.GeneratedTransactionType,
                 AmountExpression = stData.AmountExpression,
-                Enabled = stData.Enabled
-            };
+                Enabled = stData.Enabled,
+                StartDate = stData.StartDate,
+                EndDate = stData.EndDate,
+                ConditionExpression = stData.ConditionExpression
+            });
         }
 
         // Initialize instalments
@@ -226,7 +226,7 @@ public sealed class AccountData
     public Dictionary<string, decimal> Properties { get; set; } = new();
     public Dictionary<string, Dictionary<DateOnly, decimal>> ValueDatedProperties { get; set; } = new();
     public Dictionary<string, ScheduleData> Schedules { get; set; } = new();
-    public Dictionary<string, ScheduledTransactionData> ScheduledTransactions { get; set; } = new();
+    public List<ScheduledTransactionData> ScheduledTransactions { get; set; } = [];
     public Dictionary<string, InstalmentData> Instalments { get; set; } = new();
     public List<string> CalendarNames { get; set; } = [];
 }
@@ -251,6 +251,7 @@ public sealed class ScheduleData
     public string Adjustment { get; set; } = "NoAdjustment";
     public string EndType { get; set; } = "NoEnd";
     public int? NumberOfRepeats { get; set; }
+    public int? DayOfMonth { get; set; }
     public string? Description { get; set; }
     public List<DateOnly>? IncludeDates { get; set; }
     public List<DateOnly>? ExcludeDates { get; set; }
@@ -268,6 +269,9 @@ public sealed class ScheduledTransactionData
     public string AmountExpression { get; set; } = string.Empty;
     public bool Enabled { get; set; } = true;
     public string? ParmDesc { get; set; }
+    public DateOnly? StartDate { get; set; }
+    public DateOnly? EndDate { get; set; }
+    public string? ConditionExpression { get; set; }
 }
 
 /// <summary>

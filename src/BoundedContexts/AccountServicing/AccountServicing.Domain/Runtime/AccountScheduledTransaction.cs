@@ -46,4 +46,11 @@ public sealed class AccountScheduledTransaction
     /// Enable/disable this scheduled transaction for this account.
     /// </summary>
     public bool Enabled { get; set; } = true;
+
+    /// <summary>
+    /// Boolean expression that must evaluate to true for the transaction to fire.
+    /// Example: "Principal >= -0.5" means only fire when Principal is at least -0.5.
+    /// If null or empty, the transaction always fires (when schedule is due).
+    /// </summary>
+    public string? ConditionExpression { get; set; }
 }
