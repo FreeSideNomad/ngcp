@@ -11,8 +11,8 @@
     <PackageVersion Include="Aspire.Npgsql" Version="13.1.0" />
 
     <!-- Persistence -->
-    <PackageVersion Include="Marten" Version="8.20.0" />
-    <PackageVersion Include="Npgsql" Version="10.0.1" />
+    <PackageVersion Include="Marten" Version="8.24.0" />
+    <PackageVersion Include="Npgsql" Version="10.0.2" />
 
     <!-- Expression Engine -->
     <PackageVersion Include="Flee" Version="2.0.0" />
@@ -41,6 +41,6 @@
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.10.0" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.10.1" />
     <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.10.0" />
-    <PackageVersion Include="Npgsql.OpenTelemetry" Version="10.0.1" />
+    <PackageVersion Include="Npgsql.OpenTelemetry" Version="10.0.2" />
   </ItemGroup>
 </Project>
