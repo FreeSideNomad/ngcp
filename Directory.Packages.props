@@ -9,6 +9,7 @@
     <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="9.1.0" />
     <PackageVersion Include="Aspire.Hosting.Testing" Version="13.1.0" />
     <PackageVersion Include="Aspire.Npgsql" Version="13.1.0" />
+    <PackageVersion Include="KubernetesClient" Version="17.0.14" />
 
     <!-- Persistence -->
     <PackageVersion Include="Marten" Version="8.20.0" />
