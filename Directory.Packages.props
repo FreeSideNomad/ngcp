@@ -7,8 +7,8 @@
     <!-- .NET Aspire -->
     <PackageVersion Include="Aspire.Hosting" Version="9.1.0" />
     <PackageVersion Include="Aspire.Hosting.PostgreSQL" Version="9.1.0" />
-    <PackageVersion Include="Aspire.Hosting.Testing" Version="13.1.0" />
-    <PackageVersion Include="Aspire.Npgsql" Version="13.1.0" />
+    <PackageVersion Include="Aspire.Hosting.Testing" Version="13.3.3" />
+    <PackageVersion Include="Aspire.Npgsql" Version="13.3.3" />
 
     <!-- Persistence -->
     <PackageVersion Include="Marten" Version="8.20.0" />
